@@ -36,6 +36,9 @@ buscas:
   beleza: [base liquida, batom, mascara de cilios, paleta de sombras, serum facial, protetor solar facial, creme anti idade, kit unhas, depilador, escova alisadora, difusor de cabelo, hidratante corporal, secador de cabelo, chapinha, kit skincare, perfume feminino]
   moda: [bolsa feminina, bolsa tiracolo, sandalia feminina, tenis feminino, oculos de sol feminino, relogio feminino, bijuteria, conjunto fitness feminino]
 
+# o garimpo diário só busca nestas categorias (foco: beleza e moda feminina). Apague a linha para voltar a buscar em todas.
+garimpo_foco: [beleza, moda]
+
 # foco do site: mulher e beleza. Peso maior = a categoria tem que ter mais produtos que as outras
 pesos_categoria: {beleza: 3, moda: 2.5, casa: 1.5}
 
@@ -67,4 +70,4 @@ textos:
     corpo: "{curto} é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio."
 
 # Instagram: feed e Reels priorizam estas categorias (stories continuam variados)
-instagram_foco: [beleza]
+instagram_foco: [beleza, moda]

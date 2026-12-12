@@ -1,0 +1,42 @@
+name: Renovar token do Instagram
+
+# O token de longa duração do Instagram vale 60 dias. Este workflow o renova a cada 10 dias
+# e grava o novo valor no segredo IG_ACCESS_TOKEN.
+# Para gravar o segredo, precisa do segredo GH_SECRETS_TOKEN: um token fine-grained do GitHub,
+# só para este repositório, com permissão "Secrets: Read and write".
+on:
+  schedule:
+    - cron: "0 13 */10 * *"
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renovar e guardar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          resp=$(curl -sS -G "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" \
+            --data-urlencode "access_token=$IG_ACCESS_TOKEN")
+          novo=$(echo "$resp" | jq -r '.access_token // empty')
+          if [ -z "$novo" ]; then
+            echo "::error::A Meta recusou a renovação: $(echo "$resp" | jq -c '.error // .')"
+            exit 1
+          fi
+          echo "::add-mask::$novo"
+          dias=$(( $(echo "$resp" | jq -r '.expires_in') / 86400 ))
+          echo "Token renovado: vale mais $dias dias."
+          if [ "$novo" = "$IG_ACCESS_TOKEN" ]; then
+            echo "A Meta manteve o mesmo valor; o segredo não precisa mudar."
+          elif [ -n "$GH_TOKEN" ]; then
+            printf '%s' "$novo" | gh secret set IG_ACCESS_TOKEN -R "$REPO"
+            echo "Segredo IG_ACCESS_TOKEN atualizado."
+          else
+            echo "::error::A Meta devolveu um token novo, mas falta o segredo GH_SECRETS_TOKEN para guardá-lo."
+            exit 1
+          fi

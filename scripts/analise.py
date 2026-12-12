@@ -28,7 +28,7 @@ def metricas(midia: str, nomes: list[str]) -> dict:
     try:
         r = ig.chamar("GET", f"{midia}/insights", metric=",".join(nomes))
         return {d["name"]: (d["values"][0]["value"] if d.get("values") else d.get("total_value", {}).get("value", 0)) for d in r.get("data", [])}
-    except Exception as e:  # permissão, mídia antiga, story expirado
+    except (Exception, SystemExit) as e:  # permissão, mídia antiga, story expirado ou apagado (ErroInstagram é SystemExit)
         return {"_erro": str(e)[:80]}
 
 
