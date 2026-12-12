@@ -3,11 +3,11 @@ titulo: Carregador Portátil 20000 Turbo 22.5w Power Bank Premium Universal Ráp
 categoria: tecnologia
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_614937-MLA96889123348_112025-O.webp
-preco: 96
+preco: 106.9
 preco_antigo: 159.9
 link_afiliado: https://meli.la/2dDSbcM
 codigo: EQMTUP-YFTX
-atualizado: '2026-10-29'
+atualizado: '2026-12-12'
 data: '2026-10-20'
 resumo: Carregador Portátil 20000 Turbo 22.5w Power Bank Premium por R$ 96,00, com nota 4.8 e mais de 50 mil vendidos.
 pros:

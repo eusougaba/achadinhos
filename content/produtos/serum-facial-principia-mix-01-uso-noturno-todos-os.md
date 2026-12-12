@@ -7,6 +7,7 @@ preco: 30.38
 link_afiliado: https://meli.la/1YwMaFr
 codigo: EQMTUP-WS3A
 atualizado: '2026-10-29'
+ativo: false
 data: '2026-10-25'
 resumo: Sérum Facial Principia Mix-01 Uso Noturno Para Todos os Tipos por R$ 35,00, com nota 4.8 e mais de 100 mil vendidos.
 pros:

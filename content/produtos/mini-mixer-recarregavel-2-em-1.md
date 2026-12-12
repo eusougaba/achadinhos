@@ -3,11 +3,11 @@ titulo: Mini Mixer Misturador de Bebidas Elétrico Recarregável 2 em 1
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_896126-MLA115949165434_092026-O.webp
-preco: 19.99
+preco: 19.98
 preco_antigo: 49.99
 link_afiliado: https://meli.la/1qkvNu6
 codigo: EQMTUP-JC92
-atualizado: '2026-10-29'
+atualizado: '2026-12-12'
 data: '2026-10-17'
 resumo: Mini mixer recarregável para bater whey, café, leite e ovos, por menos de R$ 20.
 pros:

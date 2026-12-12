@@ -8,6 +8,7 @@ preco_antigo: 59.99
 link_afiliado: https://meli.la/2fhF3v1
 codigo: EQMTUP-8KTP
 atualizado: '2026-10-29'
+ativo: false
 data: '2026-10-18'
 resumo: Sandália Chinelo Confortável Antiderrapante Mahayana Preta por R$ 49,99, com nota 4.8 e mais de 10 mil vendidos.
 pros:

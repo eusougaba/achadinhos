@@ -8,6 +8,7 @@ preco_antigo: 77.9
 link_afiliado: https://meli.la/2MonKeu
 codigo: EQMTUP-3Z8H
 atualizado: '2026-10-29'
+ativo: false
 data: '2026-10-17'
 resumo: Kit com 15 esmaltes Risqué hipoalergênicos de 8 ml, cores variadas.
 pros:

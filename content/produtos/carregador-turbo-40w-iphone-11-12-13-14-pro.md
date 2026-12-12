@@ -3,11 +3,11 @@ titulo: Carregador Turbo 40w Para iPhone 11 12 13 14 Pro Max Usb Branco
 categoria: tecnologia
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_999053-MLA112935055303_062026-O.webp
-preco: 36.9
-preco_antigo: 49.99
+preco: 44
+preco_antigo: 99.9
 link_afiliado: https://meli.la/1KUFXD4
 codigo: EQMTUP-43CP
-atualizado: '2026-10-29'
+atualizado: '2026-12-12'
 data: '2026-10-23'
 resumo: Carregador Turbo 40w Para iPhone 11 12 13 14 Pro Max Usb por R$ 36,90, com nota 4.9 e mais de 10 mil vendidos.
 pros:

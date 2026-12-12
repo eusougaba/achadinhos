@@ -3,11 +3,11 @@ titulo: Kit 3 Cestos Organizadores de Bambu com Forro
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_820185-MLA99595328578_122025-O.webp
-preco: 38.79
+preco: 41.9
 link_afiliado: https://meli.la/1EodsXB
 codigo: EQMTUP-WATD
-atualizado: '2026-10-29'
-preco_antigo: 49.99
+atualizado: '2026-12-12'
+preco_antigo: 63.5
 data: '2026-10-17'
 resumo: Kit com 3 cestos organizadores de bambu com forro, para armários e prateleiras.
 pros:

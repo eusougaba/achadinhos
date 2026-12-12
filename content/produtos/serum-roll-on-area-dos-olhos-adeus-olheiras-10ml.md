@@ -8,6 +8,7 @@ link_afiliado: https://meli.la/1fuQ7JB
 codigo: EQMTUP-ZUXG
 atualizado: '2026-10-29'
 preco_antigo: 43.9
+ativo: false
 data: '2026-10-19'
 resumo: Sérum Roll-on Área Dos Olhos Adeus Olheiras 10ml Kokeshi Todo por R$ 34,90, com nota 4.7 e mais de 10 mil vendidos.
 pros:

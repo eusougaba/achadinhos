@@ -3,11 +3,11 @@ titulo: Secador de cabelos Britânia Tourmaline Íons 2100W BSC2150 Bivolt
 categoria: beleza
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_690704-MLA99523589964_122025-O.webp
-preco: 105.45
+preco: 109.9
 preco_antigo: 124.32
 link_afiliado: https://meli.la/14vpjDV
 codigo: EQMTUP-CQ8E
-atualizado: '2026-10-29'
+atualizado: '2026-12-12'
 data: 2026-10-17
 resumo: "Secador de 2100W da Britânia, bivolt e com íons, vendido pelo próprio Mercado Livre por menos de R$ 100."
 pros:

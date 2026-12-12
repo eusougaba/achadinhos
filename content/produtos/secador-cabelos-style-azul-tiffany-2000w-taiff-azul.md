@@ -3,10 +3,10 @@ titulo: Secador De Cabelos Style Azul Tiffany 2000w Taiff Azul
 categoria: beleza
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_612568-MLA113216391522_072026-O.webp
-preco: 215.8
-preco_antigo: 299.9
+preco: 202.95
 link_afiliado: https://meli.la/1vZS3r8
 codigo: EQMTUP-391N
+atualizado: '2026-12-12'
 data: '2026-10-29'
 resumo: Secador De Cabelos Style Azul Tiffany 2000w Taiff Azul por R$ 215,80, com nota 4.9 e mais de 50 mil vendidos.
 pros:
