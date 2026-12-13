@@ -22,13 +22,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        espera: [2h, 4h, 6h, 8h, 10h, 12h, 14h]
+        espera: [1h, 2h, 3h, 4h, 5h, 6h, 7h, 8h, 9h, 10h, 11h, 12h, 13h, 14h]
     name: ${{ matrix.espera }} depois
     runs-on: ubuntu-latest
     environment: agenda-${{ matrix.espera }}
     steps:
       - run: |
-          gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main -f acao=auto
+          # nas horas ímpares só confere quem pediu o link; nas pares também publica
+          case "${{ matrix.espera }}" in 2h|4h|6h|8h|10h|12h|14h)
+          gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main -f acao=auto ;; esac
           gh workflow run comentarios.yml -R "$GITHUB_REPOSITORY" --ref main -f modo=responder
         env:
           GH_TOKEN: ${{ github.token }}

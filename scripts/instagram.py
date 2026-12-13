@@ -183,7 +183,8 @@ def gerar_story(p: dict, site: dict, card: Path, destino: Path) -> None:
         d.text((540, 1638), p["codigo"], font=fonte(800, 54), fill=LARANJA, anchor="mm")
     # a API não aceita o adesivo de link: a chamada leva à bio, onde /links abre com os produtos dos stories
     # (sem desenhar botão: quem toca num botão falso só pula o story)
-    d.text((540, 1740), "Link na bio do nosso perfil", font=fonte(800, 46), fill=PAPEL, anchor="mm")
+    d.text((540, 1724), "Responda QUERO e receba o link", font=fonte(800, 50), fill=PAPEL, anchor="mm")
+    d.text((540, 1788), "ou toque no link da bio", font=fonte(400, 38), fill=(201, 205, 214), anchor="mm")
     destino.parent.mkdir(parents=True, exist_ok=True)
     img.save(destino, "JPEG", quality=90, optimize=True)
 
