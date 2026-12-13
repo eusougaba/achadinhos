@@ -286,5 +286,14 @@
   "story:conjunto-gkd-zero-transparencia-legging-cos-alto-top-duplo": {
     "midia": "18118493054179868",
     "data": "2026-12-13 19:28"
+  },
+  "reel:serie-2026-12-13-duelo": {
+    "midia": "18646048234014207",
+    "data": "2026-12-13 20:02",
+    "formato": "duelo",
+    "slugs": [
+      "secador-cabelo-2000-watts-style-pro-taiff",
+      "secador-cabelos-motor-ac-profissional-easy-1700w-taiff-preto"
+    ]
   }
 }
