@@ -19,6 +19,9 @@ TAGS = {"p", "h2", "h3", "h4", "ul", "ol", "li", "strong", "em", "b", "i", "br",
         "table", "thead", "tbody", "tr", "th", "td", "a"}
 SOME = {"script", "style", "iframe", "object", "svg", "h1"}   # h1 repete o título da página
 
+# o texto vem do Holo; aqui corrigimos o que não é verdade (os produtos são pesquisados, não testados)
+TROCAS = {"A gente testa, compara e separa": "A gente pesquisa, compara e separa"}
+
 
 class _Limpa(HTMLParser):
     """Deixa passar só marcação de texto; atributos caem, menos href http(s) dos links."""
@@ -50,6 +53,8 @@ class _Limpa(HTMLParser):
 
 
 def limpar(conteudo: str) -> str:
+    for de, para in TROCAS.items():
+        conteudo = conteudo.replace(de, para)
     p = _Limpa()
     p.feed(conteudo)
     p.close()
