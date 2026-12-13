@@ -114,12 +114,15 @@ def responder_stories(ig: str, minha: str, base: str, estado: dict, ver: bool) -
         time.sleep(4)
 
 
+UTM = "?utm_source=instagram&utm_medium=dm&utm_campaign=quero"   # o Google Analytics mostra quem veio das mensagens
+
+
 def mensagem(site_url: str, slug: str, nome: str) -> str:
     if "," in slug:
-        paginas = "\n".join(f"{i}. {site_url}/produto/{s}/" for i, s in enumerate(slug.split(","), 1))
+        paginas = "\n".join(f"{i}. {site_url}/produto/{s}/{UTM}" for i, s in enumerate(slug.split(","), 1))
         inicio = f"Aqui estão os achadinhos do vídeo:\n{paginas}"
     else:
-        inicio = "Aqui está o achadinho: " + (f"{site_url}/produto/{slug}/" if slug else f"{site_url}/links/")
+        inicio = "Aqui está o achadinho: " + (f"{site_url}/produto/{slug}/{UTM}" if slug else f"{site_url}/links/{UTM}")
     return (f"Oi{', ' + nome if nome else ''}! 💛 {inicio}\n\n"
             "É só tocar no botão da loja, na página do produto.\n\n"
             f"⚠️ {ig_mod.AVISO_PRECO}\n{ig_mod.SELO}. {ig_mod.AVISO_AFILIADO}\n\n"
