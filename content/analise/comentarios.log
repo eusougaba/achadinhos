@@ -1,16 +1,16 @@
 Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
 token: token de login do Instagram, 157 caracteres impressão 06275a52
   link da bio: http://achadoteca.com.br/links?utm_source=instagram&utm_medium=bio
-  me/conversations: 0 itens 
-  sem platform: 0 itens 
-  pasta de pedidos: 0 itens 
-  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"AemCF12c0Yy4lT447YbKGMy"}}
+  me/conversations: 2 itens 
+  sem platform: 2 itens 
+  pasta de pedidos: 2 itens 
+  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"A1elF-7oSJtDum3gg-Zwu9-"}}
   webhooks: 0 itens 
-  bruto: {"data": [], "paging": {"cursors": {"before": "QVFIVGc0bHVYbVdsOFJoTjFmcG1nY0FSb25oRDlBYXROYUUwRU8yZAzNpRVJSd054WS1TOUVFQ1ZAaWHpLbkpTWWQxTzFzV2FVTWt2NDU2ekJhdC1KLTdMQnRn", "after": "QVFIVGc0bHVYbVdsOFJoTjFmcG1nY0FSb25oRDlBYXROYUUwRU8yZAzNpRVJSd054WS1TOUVFQ1ZAaWHpLbkpTWWQxTzFzV2FVTWt2NDU2ekJhdC1KLTdMQnRn"}}}
-  mensagens (permissão): OK 0 conversas
-  comments{} no post: {"id": "18061877333810593"}
+  bruto: {"data": [{"id": "18021927233748172", "timestamp": "2026-12-13T18:17:12+0000"}], "paging": {"cursors": {"before": "QVFIVGc0bHVYbVdsOFJoTjFmcG1nY0FSb25oRDlBYXROYUUwRU8yZAzNpRVJSd054WS1TOUVFQ1ZAaWHpLbkpTWWQxTzFzV2FVTWt2NDU2ekJhdC1KLTdMQnRn", "after": "QVFIVGc0bHVYbVdsOFJoTjFmcG1nY0FSb25oRDlBYXROYUUwRU8yZAzNpRVJSd054WS1TOUVFQ1ZAaWHpLbkpTWWQxTzFzV2FVTWt2NDU2ekJhdC1KLTdMQnRn"}}}
+  mensagens (permissão): OK 1 conversas
+  comments{} no post: {"comments": {"data": [{"id": "18021927233748172"}], "paging": {"cursors": {"before": "QVFIVGc0bHVYbVdsOFJoTjFmcG1nY0FSb25oRDlBYXROYUUwRU8yZAzNpRVJSd054WS1TOUVFQ1ZAaWHpLbkpTWWQxTzFzV2FVTWt2NDU2ekJhdC1KLTdMQnRn", "after": "QVFIVGc0bHVYbVdsOFJoTjFmcG1nY0FSb25oRDlBYXROYUUwRU8yZAzNpRVJSd054WS1TOUVFQ1ZAa
 mídia 18061877333810593 2026-12-13T12:16:52+0000 comentários=1
-  leitura: 0 comentários
+  leitura: 1 comentários
 mídia 18115015868230926 2026-12-13T00:14:05+0000 comentários=0
   leitura: 0 comentários
 mídia 18428352025154449 2026-12-10T22:02:49+0000 comentários=0
@@ -25,7 +25,11 @@ mídia 18092517212265831 2026-11-24T15:11:59+0000 comentários=0
   leitura: 0 comentários
 mídia 18114461306524124 2026-11-18T15:08:13+0000 comentários=0
   leitura: 0 comentários
-Respostas aos stories: 0 conversas, 0 pedindo o link.
-0 para responder; modo ver: nada enviado.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
+Respostas aos stories: 2 conversas, 1 pedindo o link.
+[18061877333810593] comentário 18021927233748172 -> PEDE LINK
+[17938684971125527] comentário 18109087595188410 -> PEDE LINK
+[17938684971125527] comentário 18105011429569700 -> PEDE LINK
+[17966320833210727] comentário 17994714816020393 -> PEDE LINK
+[18634877026003553] comentário 18114373490150612 -> PEDE LINK
+[18118011494000068] comentário 17950942926299477 -> ignora
+1 para responder; modo ver: nada enviado.
