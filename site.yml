@@ -99,3 +99,8 @@ categorias:
     nome: Pets
     hashtags: [pets, dog, cachorro, gato, petshop]
     descricao: Caminhas, acessórios e cuidados para cães e gatos.
+  - slug: livros
+    curto: Livros
+    nome: Livros e papelaria
+    hashtags: [livros, leitura, papelaria, estudos, voltaasaulas]
+    descricao: Livros, cadernos e itens de papelaria para ler, estudar e organizar a rotina.

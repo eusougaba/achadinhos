@@ -73,6 +73,9 @@ textos:
   moda:
     contras: ["Confira a tabela de medidas antes de escolher o tamanho", "Cores podem variar um pouco da foto"]
     corpo: "{curto} é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio."
+  livros:
+    contras: ["Confira no anúncio a edição, o formato e o número de páginas", "Capa e estampa podem variar"]
+    corpo: "{curto} é uma opção para ler, estudar ou dar de presente. Confira os detalhes no anúncio."
 
 # Instagram: feed e Reels priorizam estas categorias (stories continuam variados)
 instagram_foco: [beleza, moda]

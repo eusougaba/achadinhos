@@ -80,7 +80,7 @@ def escrever(c: dict) -> str:
     contras.append("Confira o vendedor, o prazo e a política de troca no anúncio")
     titulo = " ".join(c["t"].split())
     curto = titulo if len(titulo) <= 62 else titulo[:61].rsplit(" ", 1)[0] + "…"
-    resumo = f"{curto}, vendido {loja['em']}."
+    resumo = f"{curto}, à venda {loja['em']}."
     if c.get("p") and not sem_preco:
         resumo = f"{curto} por {brl(c['p'])}, vendido {loja['em']}."
     fm = {
