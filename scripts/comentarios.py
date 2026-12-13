@@ -143,6 +143,19 @@ def main(ver: bool) -> None:
             print('  link da bio:', chamar('GET', 'me', fields='website').get('website', '(vazio)'))
         except ErroInstagram as e:
             print('  link da bio: ERRO', str(e)[:200])
+        # diagnóstico das mensagens: só contagens e erros, nunca nome ou texto
+        for rotulo, caminho, extra in [
+                ("me/conversations", "me/conversations", {"platform": "instagram"}),
+                ("sem platform", "me/conversations", {}),
+                ("pasta de pedidos", "me/conversations", {"platform": "instagram", "folder": "other"}),
+                ("permissões", "me/permissions", {}),
+                ("webhooks", "me/subscribed_apps", {})]:
+            try:
+                r = chamar("GET", caminho, **extra)
+                dados = r.get("data", [])
+                print(f"  {rotulo}: {len(dados)} itens", [d for d in dados if "permission" in d] or "")
+            except ErroInstagram as e:
+                print(f"  {rotulo}: ERRO {str(e)[:250]}")
         for m in recentes[:1]:
             print('  bruto:', json.dumps(chamar('GET', f"{m['id']}/comments", fields='id,text,username,timestamp,from'), ensure_ascii=False)[:400])
         try:
