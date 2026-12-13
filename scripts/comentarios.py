@@ -5,6 +5,10 @@
 
 Primeira execução: marca os comentários que já existem como vistos, sem responder (evita repetir o que foi feito à mão).
 Resposta privada: o Instagram só permite 1 por comentário e até 7 dias depois dele.
+
+Respostas aos stories: quem responde um story pedindo o link recebe a página do produto, uma vez por mensagem
+e só dentro das 24 horas que o Instagram permite. Liga e desliga em content/regras.yml (responder_stories).
+O repositório é público: nome e texto das mensagens particulares nunca vão para o log.
 """
 from __future__ import annotations
 
@@ -51,6 +55,65 @@ def comentarios(ig: str, midia: str) -> list[dict]:
     return r.get("data", [])
 
 
+def mapa_stories() -> dict[str, tuple[str, dt.datetime]]:
+    """id do story -> (slug do produto, quando saiu)."""
+    reg = json.loads(REGISTRO.read_text()) if REGISTRO.exists() else {}
+    return {str(v["midia"]): (k.split(":", 1)[1], dt.datetime.strptime(v["data"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc))
+            for k, v in reg.items() if k.startswith("story:")}
+
+
+def _quando(texto: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(texto.replace("+0000", "+00:00"))
+
+
+def pedidos_dos_stories(conversas: list[dict], minha: str, ig: str, estado: dict, agora: dt.datetime) -> list[dict]:
+    """Última mensagem de cada conversa, quando é uma resposta a story pedindo o link e ainda dá para responder."""
+    stories = mapa_stories()
+    fila = []
+    for conv in conversas:
+        msgs = sorted((conv.get("messages") or {}).get("data", []), key=lambda m: m["created_time"], reverse=True)
+        if not msgs:
+            continue
+        m = msgs[0]
+        de = m.get("from") or {}
+        if not de.get("id") or de.get("username") == minha or str(de["id"]) == ig:
+            continue   # a última palavra já foi nossa
+        quando = _quando(m["created_time"])
+        original = ((m.get("story") or {}).get("reply_to") or {})
+        if f"msg:{m['id']}" in estado or agora - quando > dt.timedelta(hours=23) or not original:
+            continue
+        if not PEDIDO.search(norm(m.get("message") or "")):
+            continue
+        slug = stories.get(str(original.get("id")), ("", None))[0]
+        fila.append({"id": m["id"], "para": str(de["id"]), "slug": slug})
+    return fila
+
+
+def responder_stories(ig: str, minha: str, base: str, estado: dict, ver: bool) -> None:
+    try:
+        conversas = chamar("GET", f"{ig}/conversations", platform="instagram", limit=25,
+                           fields="updated_time,messages.limit(5){id,created_time,from,message,story}").get("data", [])
+    except ErroInstagram as e:
+        print(f"Respostas aos stories: não consegui ler as mensagens ({str(e)[:200]})")
+        return
+    fila = pedidos_dos_stories(conversas, minha, ig, estado, dt.datetime.now(dt.timezone.utc))
+    print(f"Respostas aos stories: {len(conversas)} conversas, {len(fila)} pedindo o link.")
+    if ver:
+        return
+    for f in fila[:MAX_POR_RODADA]:
+        chave = f"msg:{f['id']}"
+        try:
+            chamar("POST", f"{ig}/messages", recipient=json.dumps({"id": f["para"]}),
+                   message=json.dumps({"text": mensagem(base, f["slug"], "")}))
+            estado[chave] = {"status": "dm", "data": time.strftime("%Y-%m-%d %H:%M")}
+            print(f"  link enviado ({f['slug'] or 'links'})")
+        except ErroInstagram as e:
+            # uma tentativa só: se o Instagram recusou, insistir não ajuda e pode parecer spam
+            estado[chave] = {"status": "falhou", "erro": str(e)[:200], "data": time.strftime("%Y-%m-%d %H:%M")}
+            print(f"  FALHOU: {str(e)[:200]}")
+        time.sleep(4)
+
+
 def mensagem(site_url: str, slug: str, nome: str) -> str:
     if "," in slug:
         paginas = "\n".join(f"{i}. {site_url}/produto/{s}/" for i, s in enumerate(slug.split(","), 1))
@@ -76,6 +139,10 @@ def main(ver: bool) -> None:
     if ver:
         import hashlib
         print('token:', ig_mod.descrever_token(), 'impressão', hashlib.sha256(ig_mod.token().encode()).hexdigest()[:8])
+        try:
+            print('  link da bio:', chamar('GET', 'me', fields='website').get('website', '(vazio)'))
+        except ErroInstagram as e:
+            print('  link da bio: ERRO', str(e)[:200])
         for m in recentes[:1]:
             print('  bruto:', json.dumps(chamar('GET', f"{m['id']}/comments", fields='id,text,username,timestamp,from'), ensure_ascii=False)[:400])
         try:
@@ -94,6 +161,9 @@ def main(ver: bool) -> None:
                 print('  leitura:', len(comentarios(ig, m['id'])), 'comentários')
             except ErroInstagram as e:
                 print('  erro:', e)
+    regras = yaml.safe_load((RAIZ / "content" / "regras.yml").read_text(encoding="utf-8")) or {}
+    if ver or regras.get("responder_stories"):
+        responder_stories(ig, minha, base, estado, ver)
     corte = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=6)
     fila = []
     for m in recentes:

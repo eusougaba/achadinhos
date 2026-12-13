@@ -177,12 +177,13 @@ def gerar_story(p: dict, site: dict, card: Path, destino: Path) -> None:
     mascara = Image.new("L", c.size, 0)
     ImageDraw.Draw(mascara).rounded_rectangle([0, 0, *c.size], radius=36, fill=255)
     img.paste(c, (80, 380), mascara)
-    rodape = "Link na bio: " + endereco_curto(site)
     if p.get("codigo"):
         artigo = "da" if p["lj"]["em"].startswith("na") else "do"
-        d.text((540, 1600), f"Busque no app {artigo} {p['lj']['nome']}:", font=fonte(400, 40), fill=(201, 205, 214), anchor="mm")
-        d.text((540, 1665), p["codigo"], font=fonte(800, 64), fill=LARANJA, anchor="mm")
-    d.text((540, 1760), rodape, font=fonte(600, 40), fill=PAPEL, anchor="mm")
+        d.text((540, 1580), f"Ou busque no app {artigo} {p['lj']['nome']}:", font=fonte(400, 40), fill=(201, 205, 214), anchor="mm")
+        d.text((540, 1638), p["codigo"], font=fonte(800, 54), fill=LARANJA, anchor="mm")
+    # a API não aceita o adesivo de link: a chamada leva à bio, onde /links abre com os produtos dos stories
+    # (sem desenhar botão: quem toca num botão falso só pula o story)
+    d.text((540, 1740), "Link na bio do nosso perfil", font=fonte(800, 46), fill=PAPEL, anchor="mm")
     destino.parent.mkdir(parents=True, exist_ok=True)
     img.save(destino, "JPEG", quality=90, optimize=True)
 

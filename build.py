@@ -164,6 +164,9 @@ def main() -> None:
     por_slug_ig = {p["slug"]: p for p in produtos}
     no_insta = [por_slug_ig[k] for k, v in sorted(postados.items(), key=lambda kv: kv[1]["data"], reverse=True)
                 if not k.startswith(("story:", "reel:")) and k in por_slug_ig][:12]
+    # página da bio: quem vem do story acha o produto no topo, do mais novo para o mais antigo
+    nos_stories = [por_slug_ig[k[6:]] for k, v in sorted(postados.items(), key=lambda kv: kv[1]["data"], reverse=True)
+                   if k.startswith("story:") and k[6:] in por_slug_ig][:13]
     render("index.html", "", no_insta=no_insta, produtos=produtos, destaques=[p for p in produtos if p.get("destaque")][:3], listas=listas)
     for c in site["categorias"]:
         itens = [p for p in produtos if p.get("categoria") == c["slug"]]
@@ -178,7 +181,7 @@ def main() -> None:
     render("blog.html", "blog/")
     render("busca.html", "busca/", produtos=produtos)
     contagem = {c["slug"]: sum(1 for p in produtos if p.get("categoria") == c["slug"]) for c in site["categorias"]}
-    render("links.html", "links/", listas=listas, total=len(produtos), contagem=contagem, no_insta=no_insta)
+    render("links.html", "links/", listas=listas, total=len(produtos), contagem=contagem, no_insta=no_insta, nos_stories=nos_stories)
 
     # admin: config do CMS gerada a partir do site.yml
     (SAIDA / "admin" / "config.yml").write_text(
