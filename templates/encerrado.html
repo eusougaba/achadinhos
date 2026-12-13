@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, aviso %}
+
+{% block titulo %}{{ titulo }}: {{ "oferta encerrada" if tipo == "produto" else "lista em atualização" }} | {{ site.nome }}{% endblock %}
+{% block descricao %}{{ "Este achadinho não está mais disponível. Veja opções parecidas que estão à venda." if tipo == "produto" else "Esta lista está sendo renovada. Veja os achadinhos que estão à venda." }}{% endblock %}
+
+{% block conteudo %}
+<section class="abertura abertura--compacta">
+  <h1>{{ "Esta oferta acabou" if tipo == "produto" else "Lista em atualização" }}</h1>
+  <p><strong>{{ titulo }}</strong> {{ "não está mais disponível por aqui. Separamos opções parecidas que estão à venda." if tipo == "produto" else "está sendo renovada com produtos à venda. Enquanto isso, veja estes achadinhos." }}</p>
+</section>
+{{ aviso() }}
+<div class="grade">{% for r in relacionados %}{{ card(r, raiz, img) }}{% endfor %}</div>
+<p class="vazio">{% if cat %}<a href="{{ raiz }}categoria/{{ cat.slug }}/">Ver tudo em {{ cat.nome }}</a> · {% endif %}<a href="{{ raiz }}">Ver todos os achadinhos</a></p>
+{% endblock %}

@@ -3,7 +3,8 @@
 
 {% block titulo %}{{ lista.titulo }} | {{ site.nome }}{% endblock %}
 {% block descricao %}{{ lista.descricao }}{% endblock %}
-{% block og_extra %}<meta property="og:type" content="article">{% endblock %}
+{% block og_extra %}<meta property="og:type" content="article">
+<meta property="og:image" content="{{ site.url }}/pin/{{ lista.slug }}.jpg">{% endblock %}
 
 {% block schema %}
 {% set itens = [] %}
@@ -18,7 +19,7 @@
   <header class="abertura abertura--compacta">
     <h1>{{ lista.titulo }}</h1>
     <p>{{ lista.descricao }}</p>
-    <p class="lista__data">Atualizada em {{ lista.data | data_br }}</p>
+    <p class="lista__data">Preços conferidos em {{ lista.visto | data_br }}</p>
     {{ aviso() }}
   </header>
 

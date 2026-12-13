@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo_seo }}{% endblock %}
+{% block descricao %}{{ artigo.descricao }}{% endblock %}
+{% block og_extra %}<meta property="og:type" content="article">
+<meta property="og:image" content="{{ artigo.imagem or site.url ~ '/img/marca/compartilhar.jpg' }}">{% endblock %}
+
+{% block schema %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "BlogPosting", "headline": artigo.titulo, "description": artigo.descricao,
+  "datePublished": artigo.data.isoformat(), "url": canonico, "image": artigo.imagem or site.url ~ "/img/marca/compartilhar.jpg",
+  "author": {"@type": "Organization", "name": site.nome, "url": site.url ~ "/"}
+} | tojson_safe | safe }}</script>
+{% endblock %}
+
+{% block conteudo %}
+<nav class="trilha" aria-label="Você está em"><a href="{{ raiz }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ raiz }}blog/">Blog</a></nav>
+<article class="artigo">
+  <header class="abertura abertura--compacta">
+    <h1>{{ artigo.titulo }}</h1>
+    <time class="artigo__data" datetime="{{ artigo.data.isoformat() }}">{{ artigo.data | data_br }}</time>
+  </header>
+  {% if artigo.imagem %}<img class="artigo__foto" src="{{ artigo.imagem }}" alt="" width="800" height="360">{% endif %}
+  <div class="texto">{{ artigo.html | safe }}</div>
+</article>
+
+<section class="secao" aria-labelledby="t-outros">
+  <div class="secao__cab"><h2 id="t-outros">Leia também</h2><a class="secao__mais" href="{{ raiz }}blog/">Ver todos</a></div>
+  <div class="blog-grade">
+    {% for a in outros %}<a class="blog-card" href="{{ raiz }}blog/{{ a.slug }}/"><h3>{{ a.titulo }}</h3><p>{{ a.descricao }}</p></a>{% endfor %}
+  </div>
+</section>
+{% endblock %}

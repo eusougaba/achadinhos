@@ -2,6 +2,7 @@
 titulo: "Achadinhos até R$ 50"
 descricao: "Os achadinhos mais baratos do site, todos abaixo de R$ 50."
 data: 2026-10-17
+ordem: desconto
 produtos:
   - balanca-bioimpedancia-bluetooth-180kg
   - mini-mixer-recarregavel-2-em-1

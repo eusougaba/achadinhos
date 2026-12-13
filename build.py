@@ -14,6 +14,8 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from scripts.textos import acertar, acertar_itens, teto_do_titulo, titulo_curto
+
 RAIZ = Path(__file__).parent
 SAIDA = RAIZ / "public"
 
@@ -74,21 +76,28 @@ def data_br(d) -> str:
 
 # ---------------------------------------------------------------- build
 
-def carregar() -> tuple[dict, list[dict]]:
-    """Lê o site.yml e os produtos, já com desconto, categoria e data tratados."""
+def carregar(retirados: bool = False) -> tuple[dict, list[dict]]:
+    """Lê o site.yml e os produtos, já com desconto, categoria e data tratados.
+
+    retirados=True devolve só os que saíram do ar (ativo: false), para a página "oferta encerrada".
+    """
     site = yaml.safe_load((RAIZ / "site.yml").read_text(encoding="utf-8"))
     site["url"] = site["url"].rstrip("/")
     categorias = {c["slug"]: c for c in site["categorias"]}
     lojas = {l["slug"]: l for l in site.get("lojas", [])}
 
-    produtos = [p for p in ler_pasta("produtos") if p.get("ativo", True) is not False]  # ativo: false = fora do site e do Instagram
+    produtos = [p for p in ler_pasta("produtos") if (p.get("ativo", True) is False) == retirados]  # ativo: false = fora do site e do Instagram
     for p in produtos:
         p["data"] = para_data(p.get("data")) or dt.date.today()
         p["visto"] = para_data(p.get("atualizado")) or p["data"]
         p["desconto"] = desconto(p)
         p["cat"] = categorias.get(p.get("categoria"), {"slug": "outros", "nome": "Outros"})
-        p["pros"] = p.get("pros") or []
-        p["contras"] = p.get("contras") or []
+        # números citados nos textos acompanham o preço atual
+        p["resumo"] = acertar(p.get("resumo"), p.get("preco"), p["desconto"])
+        p["corpo_html"] = acertar(p["corpo_html"], p.get("preco"), p["desconto"])
+        p["pros"] = acertar_itens(p.get("pros") or [], p.get("preco"), p["desconto"])
+        p["contras"] = acertar_itens(p.get("contras") or [], p.get("preco"), p["desconto"])
+        p["com_foto"] = bool(p.get("imagem")) and not str(p["imagem"]).endswith("sem-foto.svg")
         p["loja"] = p.get("loja") or "mercadolivre"
         p["lj"] = lojas.get(p["loja"], {"slug": p["loja"], "nome": p["loja"].title(), "em": f"na {p['loja'].title()}", "hashtag": "achadinhos"})
         p["sem_preco"] = bool(p.get("sem_preco", p["lj"].get("sem_preco", False)))
@@ -120,7 +129,18 @@ def main() -> None:
     for lst in listas:
         lst["data"] = para_data(lst.get("data")) or dt.date.today()
         lst["itens"] = [por_slug[s] for s in (lst.get("produtos") or []) if s in por_slug]
+        teto = teto_do_titulo(lst["titulo"])
+        if teto:   # "até R$ 50" só mostra o que hoje custa até R$ 50
+            lst["itens"] = [p for p in lst["itens"] if not p["sem_preco"] and p.get("preco") and float(p["preco"]) <= teto]
+        if lst.get("ordem") == "desconto":
+            lst["itens"].sort(key=lambda p: -(p["desconto"] or 0))
+        elif lst.get("ordem") == "preco":
+            lst["itens"].sort(key=lambda p: float(p.get("preco") or 0))
+        lst["visto"] = max((p["visto"] for p in lst["itens"]), default=lst["data"])
     listas.sort(key=lambda x: x["data"], reverse=True)
+    # lista com menos de 2 produtos à venda sai do menu, do sitemap e do Pinterest; o endereço continua abrindo
+    listas_vazias = [lst for lst in listas if len(lst["itens"]) < 2]
+    listas = [lst for lst in listas if len(lst["itens"]) >= 2]
 
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
@@ -132,19 +152,19 @@ def main() -> None:
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    env.filters.update(brl=brl, data_br=data_br, tojson_safe=lambda v: json.dumps(v, ensure_ascii=False))
+    env.filters.update(brl=brl, data_br=data_br, tojson_safe=lambda v: json.dumps(v, ensure_ascii=False).replace("<", "\\u003c"))
 
     # avisos exigidos por lojas com produto ativo (ex.: Amazon)
     lojas_ativas = {p["loja"] for p in produtos}
     avisos_lojas = [l["aviso"] for l in site.get("lojas", []) if l.get("aviso") and (l.get("tag") or l["slug"] in lojas_ativas)]
 
-    paginas: list[str] = []
+    paginas: list[tuple[str, dt.date]] = []   # (endereço, última mudança) para o sitemap
     # muda a cada alteração do CSS, para o navegador não usar a versão antiga em cache
     import hashlib
     versao = hashlib.sha1((RAIZ / "static" / "css" / "style.css").read_bytes()).hexdigest()[:8]
 
-    def render(modelo: str, caminho: str, **ctx) -> None:
-        """caminho é a URL da página, ex.: '' ou 'produto/fone/'."""
+    def render(modelo: str, caminho: str, mudou: dt.date | None = None, indexar: bool = True, **ctx) -> None:
+        """caminho é a URL da página, ex.: '' ou 'produto/fone/'. indexar=False: noindex e fora do sitemap."""
         profundidade = caminho.count("/")
         raiz = "../" * profundidade or "./"
 
@@ -155,12 +175,13 @@ def main() -> None:
 
         html = env.get_template(modelo).render(
             versao=versao, site=site, listas_menu=listas[:4], categorias=site["categorias"], raiz=raiz, img=img,
-            canonico=f"{site['url']}/{caminho}", avisos_lojas=avisos_lojas, ano=dt.date.today().year, **ctx,
+            canonico=f"{site['url']}/{caminho}", indexar=indexar, avisos_lojas=avisos_lojas, ano=dt.date.today().year, **ctx,
         )
         destino = SAIDA / caminho / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html, encoding="utf-8")
-        paginas.append(caminho)
+        if indexar:
+            paginas.append((caminho, mudou or dt.date.today()))
 
     # últimos posts do feed do Instagram, para a pessoa tocar na foto e ir ao produto
     reg_ig = RAIZ / "content" / "instagram-postados.json"
@@ -171,20 +192,45 @@ def main() -> None:
     # página da bio: quem vem do story acha o produto no topo, do mais novo para o mais antigo
     nos_stories = [por_slug_ig[k[6:]] for k, v in sorted(postados.items(), key=lambda kv: kv[1]["data"], reverse=True)
                    if k.startswith("story:") and k[6:] in por_slug_ig][:13]
-    render("index.html", "", no_insta=no_insta, produtos=produtos, destaques=[p for p in produtos if p.get("destaque")][:3], listas=listas)
+    # nas vitrines, quem tem foto vem primeiro (a Amazon não permite usar as fotos dela); a ordem por data continua em cada grupo
+    vitrine = sorted(produtos, key=lambda p: not p["com_foto"])
+    render("index.html", "", no_insta=no_insta, produtos=vitrine, destaques=[p for p in produtos if p.get("destaque")][:3], listas=listas)
     for c in site["categorias"]:
-        itens = [p for p in produtos if p.get("categoria") == c["slug"]]
+        itens = [p for p in vitrine if p.get("categoria") == c["slug"]]
         render("categoria.html", f"categoria/{c['slug']}/", categoria=c, produtos=itens)
+    sufixo = f" | {site['nome']}"
+    titulos: set[str] = set()
     for p in produtos:
-        relacionados = [o for o in produtos if o["cat"] is p["cat"] and o is not p][:4]
+        relacionados = [o for o in vitrine if o["cat"] is p["cat"] and o is not p][:4]
         listas_do_produto = [lst for lst in listas if p in lst["itens"]]
-        render("produto.html", f"produto/{p['slug']}/", p=p, relacionados=relacionados, listas_do_produto=listas_do_produto)
+        # título de até 60 caracteres no Google; se dois ficarem iguais, o segundo ganha mais espaço
+        pergunta = ": vale a pena?"
+        seo = p["titulo"] + pergunta if len(p["titulo"] + pergunta + sufixo) <= 60 else titulo_curto(p["titulo"], 60 - len(sufixo))
+        if seo in titulos:
+            seo = titulo_curto(p["titulo"], 80)
+        titulos.add(seo)
+        render("produto.html", f"produto/{p['slug']}/", mudou=p["visto"], titulo_seo=seo + sufixo, p=p, relacionados=relacionados, listas_do_produto=listas_do_produto)
     for lst in listas:
-        render("lista.html", f"lista/{lst['slug']}/", lista=lst)
+        render("lista.html", f"lista/{lst['slug']}/", mudou=lst["visto"], lista=lst)
+    for lst in listas_vazias:
+        render("encerrado.html", f"lista/{lst['slug']}/", indexar=False, titulo=lst["titulo"], tipo="lista", relacionados=vitrine[:8])
+    # produto retirado: quem chega por post antigo ou pelo Google vê parecidos em vez de erro 404
+    categorias_slug = {c["slug"] for c in site["categorias"]}
+    for p in carregar(retirados=True)[1]:
+        parecidos = [o for o in vitrine if o.get("categoria") == p.get("categoria")] or vitrine
+        render("encerrado.html", f"produto/{p['slug']}/", indexar=False, titulo=p["titulo"], tipo="produto",
+               cat=p["cat"] if p.get("categoria") in categorias_slug else None, relacionados=parecidos[:8])
     render("sobre.html", "sobre/")
     render("privacidade.html", "privacidade/")
-    render("blog.html", "blog/")
-    render("busca.html", "busca/", produtos=produtos)
+    from scripts.blog import artigos as ler_artigos
+    artigos = ler_artigos()
+    for a in artigos:
+        a["data"] = para_data(a["data"])
+    render("blog.html", "blog/", mudou=max((a["data"] for a in artigos), default=None), artigos=artigos)
+    for i, a in enumerate(artigos):
+        render("artigo.html", f"blog/{a['slug']}/", mudou=a["data"], artigo=a, outros=(artigos[i + 1:] + artigos[:i])[:3],
+               titulo_seo=a["titulo"] + sufixo if len(a["titulo"] + sufixo) <= 60 else titulo_curto(a["titulo"], 65))
+    render("busca.html", "busca/", produtos=vitrine)
     contagem = {c["slug"]: sum(1 for p in produtos if p.get("categoria") == c["slug"]) for c in site["categorias"]}
     render("links.html", "links/", listas=listas, total=len(produtos), contagem=contagem, no_insta=no_insta, nos_stories=nos_stories)
 
@@ -234,9 +280,8 @@ def main() -> None:
     from scripts.pinterest import gerar_csv
     (SAIDA / "admin" / "pinterest-pins.csv").write_text(gerar_csv([p for p in produtos if p.get("instagram", True) is not False], listas, site), encoding="utf-8")
 
-    hoje = dt.date.today().isoformat()
     urls = "\n".join(
-        f"  <url><loc>{site['url']}/{c}</loc><lastmod>{hoje}</lastmod></url>" for c in paginas
+        f"  <url><loc>{site['url']}/{c}</loc><lastmod>{mudou.isoformat()}</lastmod></url>" for c, mudou in paginas
     )
     (SAIDA / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'

@@ -7,7 +7,7 @@
   <title>{% block titulo %}{{ site.nome }}: {{ site.slogan }}{% endblock %}</title>
   <meta name="description" content="{% block descricao %}{{ site.descricao }}{% endblock %}">
   <link rel="canonical" href="{{ canonico }}">
-  {% if site.prototipo %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if site.prototipo %}<meta name="robots" content="noindex, nofollow">{% elif not indexar %}<meta name="robots" content="noindex, follow">{% endif %}
   <meta property="og:site_name" content="{{ site.nome }}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="{{ self.titulo() }}">

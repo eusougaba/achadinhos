@@ -1,13 +1,22 @@
 {% extends "base.html" %}
 
-{% block titulo %}Blog | {{ site.nome }}{% endblock %}
+{% block titulo %}Blog: dicas para comprar bem | {{ site.nome }}{% endblock %}
 {% block descricao %}Dicas de compra, comparativos e guias de achadinhos para escolher bem e pagar menos.{% endblock %}
 
 {% block conteudo %}
-<section class="abertura abertura--compacta texto">
+{# endereço antigo dos artigos: /blog/?post=<slug> #}
+<script>(function(){var s=new URLSearchParams(location.search).get('post');if(s&&/^[a-z0-9-]+$/.test(s))location.replace(s+'/');})();</script>
+<section class="abertura abertura--compacta">
   <h1>Blog</h1>
   <p>Guias e dicas para escolher bem antes de comprar.</p>
 </section>
-<div id="holo-blog"></div>
-<script src="https://prod-api-holo-ai.fly.dev/public/seo/embed/b489df2c-c7a4-4f0d-9b71-b48b31930834.js" defer></script>
+<div class="blog-grade">
+  {% for a in artigos %}
+  <a class="blog-card" href="{{ raiz }}blog/{{ a.slug }}/">
+    <h2>{{ a.titulo }}</h2>
+    <p>{{ a.descricao }}</p>
+    <time datetime="{{ a.data.isoformat() }}">{{ a.data | data_br }}</time>
+  </a>
+  {% endfor %}
+</div>
 {% endblock %}
