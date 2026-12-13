@@ -196,7 +196,9 @@ def main() -> None:
     from scripts.reel import gerar_reel
     reg = json.loads((RAIZ / "content" / "instagram-postados.json").read_text()) if (RAIZ / "content" / "instagram-postados.json").exists() else {}
     fila = [p for p in produtos if p.get("feed", True) is not False and f"reel:{p['slug']}" not in reg]
-    fila.sort(key=lambda p: (p.get("categoria") not in REGRAS_FOCO.get("instagram_foco", []), -(p.get("pontos") or 0), p["slug"]))
+    # mesma ordem que scripts/instagram.py usa para escolher o próximo Reel (foco, destaque, mais recente, pontos)
+    fila.sort(key=lambda p: (p.get("categoria") not in REGRAS_FOCO.get("instagram_foco", []), not p.get("destaque"),
+                             -p["data"].toordinal(), -(p.get("pontos") or p.get("desconto") or 0), p["slug"]))
     for p in fila[:6]:
         gerar_reel(SAIDA / "ig" / f"story-{p['slug']}.jpg", SAIDA / "reels" / f"{p['slug']}.mp4")
 

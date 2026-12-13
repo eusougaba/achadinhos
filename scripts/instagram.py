@@ -454,6 +454,17 @@ def publicar(modo: str = "feed") -> None:
         print(f"Publicado: {midia}.")
         return
 
+    if modo == "reel":   # o site só gera o vídeo de alguns produtos: pula os que ainda não têm
+        def _tem_video(slug: str) -> bool:
+            try:
+                req = urllib.request.Request(f"{site['url']}/reels/{slug}.mp4", method="HEAD")
+                return urllib.request.urlopen(req, timeout=20).status == 200
+            except Exception:
+                return False
+        pendentes = [x for x in pendentes[:30] if _tem_video(x["slug"])]
+        if not pendentes:
+            print("Nenhum vídeo de Reel pronto no site ainda.")
+            return
     p = pendentes[0]
     ig = id_da_conta()
     if modo == "story":
