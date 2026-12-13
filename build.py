@@ -216,7 +216,8 @@ def main() -> None:
         render("encerrado.html", f"lista/{lst['slug']}/", indexar=False, titulo=lst["titulo"], tipo="lista", relacionados=vitrine[:8])
     # produto retirado: quem chega por post antigo ou pelo Google vê parecidos em vez de erro 404
     categorias_slug = {c["slug"] for c in site["categorias"]}
-    for p in carregar(retirados=True)[1]:
+    retirados = carregar(retirados=True)[1]
+    for p in retirados:
         parecidos = [o for o in vitrine if o.get("categoria") == p.get("categoria")] or vitrine
         render("encerrado.html", f"produto/{p['slug']}/", indexar=False, titulo=p["titulo"], tipo="produto",
                cat=p["cat"] if p.get("categoria") in categorias_slug else None, relacionados=parecidos[:8])
@@ -275,6 +276,8 @@ def main() -> None:
         gerar_pin_lista(lst, site, SAIDA / "pin" / f"{lst['slug']}.jpg")
     for p in produtos:
         gerar_pin_produto(p, site, SAIDA / "pin" / f"produto-{p['slug']}.jpg")
+    from scripts.pinterest_rss import gerar as gerar_feeds
+    print("  feeds do Pinterest:", gerar_feeds(produtos, retirados, site, SAIDA / "feed"))
     regras = yaml.safe_load((RAIZ / "content" / "regras.yml").read_text(encoding="utf-8"))
     (SAIDA / "admin" / "regras.json").write_text(json.dumps(regras, ensure_ascii=False), encoding="utf-8")
     from scripts.pinterest import gerar_csv

@@ -234,7 +234,7 @@ def gerar_pin_produto(p: dict, site: dict, destino: Path) -> None:
     d = ImageDraw.Draw(img)
     logo = Image.open(MARCA / "logo-horizontal.png"); logo.thumbnail((380, 74), Image.LANCZOS)
     img.paste(logo, ((W2 - logo.width) // 2, 56), logo)
-    caixa = (60, 170, W2 - 60, 900)
+    caixa = (60, 160, W2 - 60, 855)
     d.rounded_rectangle(caixa, radius=40, fill=PAPEL)
     foto = carregar_foto(p.get("imagem"))
     if foto:
@@ -245,13 +245,15 @@ def gerar_pin_produto(p: dict, site: dict, destino: Path) -> None:
         icone = Image.open(MARCA / "icone-512.png"); icone.thumbnail((360, 360), Image.LANCZOS)
         img.paste(icone, ((W2 - icone.width) // 2, (caixa[1] + caixa[3] - icone.height) // 2), icone)
     f_tit = fonte(800, 56)
-    y = 940
+    y = 890
     for linha in quebrar(p["titulo"], f_tit, W2 - 120, 3):
         d.text((60, y), linha, font=f_tit, fill=TINTA); y += 68
     tag = etiqueta(p)
     if tag.width > W2 - 100:
         tag = tag.resize((W2 - 100, int(tag.height * (W2 - 100) / tag.width)), Image.LANCZOS)
     img.paste(tag, (50, y + 14), tag)
+    d.text((W2 // 2, H2 - 178), preco_visto(p), font=fonte(600, 30), fill=APAGADO, anchor="mm")
+    d.text((W2 // 2, H2 - 140), SELO, font=fonte(400, 26), fill=APAGADO, anchor="mm")
     d.rectangle([0, H2 - 120, W2, H2], fill=TINTA)
     d.text((W2 // 2, H2 - 60), f"Veja no site  ·  {endereco_curto(site)}", font=fonte(800, 38), fill=LARANJA, anchor="mm")
     destino.parent.mkdir(parents=True, exist_ok=True)
