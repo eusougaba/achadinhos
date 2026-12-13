@@ -6,6 +6,11 @@ Uso (JSON no stdin, uma lista de objetos):
 
 Campos: t, cat, loja, link, img obrigatórios. p (preço) é obrigatório, exceto em lojas que
 não mostram preço (Amazon). de, nota e vend são opcionais. Não afirmamos nada que não foi informado.
+
+Amazon: informe só t, cat, loja e o link da página (ou "asin"); o link com a tag de associado é montado aqui:
+  [{"t": "título", "cat": "beleza", "loja": "amazon", "link": "https://www.amazon.com.br/dp/B0XXXXXXXX"}]
+As regras do programa não deixam copiar foto, preço, nota nem avaliações fora da API, então esses campos são
+ignorados. Também não deixam usar robô para coletar produtos: não criar garimpo automático nas páginas da Amazon.
 Rode com --dry para simular.
 """
 from __future__ import annotations
@@ -24,7 +29,28 @@ SITE = yaml.safe_load((RAIZ / "site.yml").read_text(encoding="utf-8"))
 LOJAS = {l["slug"]: l for l in SITE["lojas"]}
 
 
+def asin_de(c: dict) -> str | None:
+    """ASIN informado ou tirado do endereço (amazon.com.br/dp/..., /gp/product/...)."""
+    if re.fullmatch(r"[A-Z0-9]{10}", str(c.get("asin") or "")):
+        return c["asin"]
+    m = re.match(r"https://(?:www\.)?amazon\.com\.br/(?:[^?#]*/)?(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?=[/?#]|$)", str(c.get("link") or ""))
+    return m.group(1) if m else None
+
+
+def preparar(c: dict) -> dict:
+    """Amazon: link no formato do programa e sem os campos que não podemos mostrar."""
+    if c.get("loja") != "amazon":
+        return c
+    c = {k: v for k, v in c.items() if k not in ("p", "de", "nota", "vend", "img")}
+    c["asin"] = asin_de(c)
+    c["link"] = f"https://www.amazon.com.br/dp/{c['asin']}?tag={LOJAS['amazon']['tag']}" if c["asin"] else None
+    c["img"] = "img/sem-foto.svg"
+    return c
+
+
 def validar(c: dict) -> str | None:
+    if c.get("loja") == "amazon" and not c.get("asin"):
+        return "não achei o ASIN no link da Amazon"
     for k in ("t", "cat", "loja", "link", "img"):
         if not c.get(k):
             return f"falta o campo {k}"
@@ -62,6 +88,8 @@ def escrever(c: dict) -> str:
         "link_afiliado": c["link"], "data": dt.date.today().isoformat(), "resumo": resumo,
         "pros": pros, "contras": contras[:3], "feed": True,
     }
+    if c.get("asin"):
+        fm["asin"] = fm["codigo"] = c["asin"]
     if sem_preco:
         fm["sem_preco"] = True
     else:
@@ -81,7 +109,7 @@ def main() -> None:
     existentes = {f.stem for f in PASTA.glob("*.md")}
     links = set(re.findall(r"link_afiliado:\s*(\S+)", "".join(f.read_text(encoding="utf-8") for f in PASTA.glob("*.md"))))
     ok = 0
-    for c in candidatos:
+    for c in map(preparar, candidatos):
         motivo = validar(c)
         if not motivo and c["link"] in links:
             motivo = "link já cadastrado"
@@ -92,6 +120,7 @@ def main() -> None:
             continue
         if not dry:
             existentes.add(escrever(c))
+            links.add(c["link"])
         ok += 1
         print(f"+ {c['t'][:50]:50s} {c['loja']} {c['cat']}")
     print(f"{ok} produto(s) gravado(s)" + (" (simulação)" if dry else ""))

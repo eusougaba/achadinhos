@@ -47,6 +47,9 @@ No GitLab o arquivo `.gitlab-ci.yml` já faz o mesmo; troque `repositorio.servic
 - Troque os produtos de exemplo por produtos reais e mude `prototipo: false` no
   `site.yml` (enquanto estiver `true`, o Google é orientado a não indexar o site).
 - Use só links gerados pelo painel de afiliados de cada loja e siga os termos de cada programa.
+- **Amazon:** a tag de associado fica em `lojas: amazon: tag` no `site.yml`. Cadastre com `scripts/novo_manual.py`
+  (título, categoria e link da página). Sem preço, foto, nota ou robô de coleta: as regras do programa só permitem
+  isso pela API oficial.
 - Para incluir outra loja, adicione um bloco em `lojas:` no `site.yml`.
 
 ## Postar no Instagram automaticamente

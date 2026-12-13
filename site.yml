@@ -45,7 +45,10 @@ lojas:
     em: na Amazon
     hashtag: achadinhosamazon
     sem_preco: true   # a Amazon limita a exibição de preço: o site mostra "veja o preço na loja"
-    aviso: "Como Associado da Amazon, ganhamos com compras qualificadas."
+    tag: achadoteca0ec-20   # código de associado; entra em todo link de produto da Amazon
+    instagram: false  # fotos da Amazon não podem ser baixadas nem usadas em arte fora do site
+    # frase pedida no contrato de Associados (cláusula 5); aparece no rodapé mesmo sem produto da Amazon no ar
+    aviso: "Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas."
   - slug: magalu
     nome: Magalu
     em: na Magalu

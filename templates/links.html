@@ -58,6 +58,8 @@
     <a href="{{ raiz }}"><img class="links__logo" src="{{ raiz }}img/marca/logo-completo.png" alt="{{ site.nome }}" width="480" height="272"></a>
     <p class="links__slogan">{{ site.slogan }}</p>
     {{ aviso() }}
+    {% for a in avisos_lojas %}<p class="aviso-preco">{{ a }}</p>{% endfor %}
+
 
     {% if nos_stories %}{% set s = nos_stories[0] %}
     <p class="links__grupo">Veio do story? O mais novo é este</p>

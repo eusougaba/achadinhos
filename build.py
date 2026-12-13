@@ -92,6 +92,10 @@ def carregar() -> tuple[dict, list[dict]]:
         p["loja"] = p.get("loja") or "mercadolivre"
         p["lj"] = lojas.get(p["loja"], {"slug": p["loja"], "nome": p["loja"].title(), "em": f"na {p['loja'].title()}", "hashtag": "achadinhos"})
         p["sem_preco"] = bool(p.get("sem_preco", p["lj"].get("sem_preco", False)))
+        if p["lj"].get("instagram") is False:
+            p["instagram"] = False   # a loja não permite usar as fotos dela em posts
+        if p.get("asin") and p["lj"].get("tag"):
+            p["link_afiliado"] = f"https://www.amazon.com.br/dp/{p['asin']}?tag={p['lj']['tag']}"   # tag só no site.yml
         p["codigo"] = p.get("codigo") or p.get("id_ml")  # código para buscar no app da loja
     produtos.sort(key=lambda p: (p["data"], p["slug"]), reverse=True)
     return site, produtos
@@ -132,7 +136,7 @@ def main() -> None:
 
     # avisos exigidos por lojas com produto ativo (ex.: Amazon)
     lojas_ativas = {p["loja"] for p in produtos}
-    avisos_lojas = [l["aviso"] for l in site.get("lojas", []) if l.get("aviso") and l["slug"] in lojas_ativas]
+    avisos_lojas = [l["aviso"] for l in site.get("lojas", []) if l.get("aviso") and (l.get("tag") or l["slug"] in lojas_ativas)]
 
     paginas: list[str] = []
     # muda a cada alteração do CSS, para o navegador não usar a versão antiga em cache
@@ -199,7 +203,7 @@ def main() -> None:
     # Reels (public/reels/<slug>.mp4): só os próximos da fila que foram bem na pontuação
     from scripts.reel import gerar_reel
     reg = json.loads((RAIZ / "content" / "instagram-postados.json").read_text()) if (RAIZ / "content" / "instagram-postados.json").exists() else {}
-    fila = [p for p in produtos if p.get("feed", True) is not False and f"reel:{p['slug']}" not in reg]
+    fila = [p for p in produtos if p.get("feed", True) is not False and p.get("instagram", True) is not False and f"reel:{p['slug']}" not in reg]
     # mesma ordem que scripts/instagram.py usa para escolher o próximo Reel (foco, destaque, mais recente, pontos)
     fila.sort(key=lambda p: (p.get("categoria") not in REGRAS_FOCO.get("instagram_foco", []), not p.get("destaque"),
                              -p["data"].toordinal(), -(p.get("pontos") or p.get("desconto") or 0), p["slug"]))
@@ -228,7 +232,7 @@ def main() -> None:
     regras = yaml.safe_load((RAIZ / "content" / "regras.yml").read_text(encoding="utf-8"))
     (SAIDA / "admin" / "regras.json").write_text(json.dumps(regras, ensure_ascii=False), encoding="utf-8")
     from scripts.pinterest import gerar_csv
-    (SAIDA / "admin" / "pinterest-pins.csv").write_text(gerar_csv(produtos, listas, site), encoding="utf-8")
+    (SAIDA / "admin" / "pinterest-pins.csv").write_text(gerar_csv([p for p in produtos if p.get("instagram", True) is not False], listas, site), encoding="utf-8")
 
     hoje = dt.date.today().isoformat()
     urls = "\n".join(
