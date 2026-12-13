@@ -1,9 +1,16 @@
 Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
 token: token de login do Instagram, 159 caracteres impressão 017ad218
   link da bio: http://achadoteca.com.br/links?utm_source=instagram&utm_medium=bio
+  me/conversations: 0 itens 
+  sem platform: 0 itens 
+  pasta de pedidos: 0 itens 
+  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"A8grBH1GDz4YToNVIZPOKDO"}}
+  webhooks: 0 itens 
   bruto: {"data": []}
   mensagens (permissão): OK 0 conversas
-  comments{} no post: {"id": "18115015868230926"}
+  comments{} no post: {"id": "18061877333810593"}
+mídia 18061877333810593 2026-12-13T12:16:52+0000 comentários=0
+  leitura: 0 comentários
 mídia 18115015868230926 2026-12-13T00:14:05+0000 comentários=0
   leitura: 0 comentários
 mídia 18428352025154449 2026-12-10T22:02:49+0000 comentários=0
@@ -18,19 +25,5 @@ mídia 18092517212265831 2026-11-24T15:11:59+0000 comentários=0
   leitura: 0 comentários
 mídia 18114461306524124 2026-11-18T15:08:13+0000 comentários=0
   leitura: 0 comentários
-mídia 17981495771917064 2026-11-10T12:04:03+0000 comentários=0
-  leitura: 0 comentários
 Respostas aos stories: 0 conversas, 0 pedindo o link.
 0 para responder; modo ver: nada enviado.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
-Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-Respostas aos stories: 0 conversas, 0 pedindo o link.
