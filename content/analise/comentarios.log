@@ -4,7 +4,7 @@ token: token de login do Instagram, 159 caracteres impressão 017ad218
   me/conversations: 0 itens 
   sem platform: 0 itens 
   pasta de pedidos: 0 itens 
-  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"A8grBH1GDz4YToNVIZPOKDO"}}
+  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"AWTOZQ0hGSENp5uUk12yk7p"}}
   webhooks: 0 itens 
   bruto: {"data": []}
   mensagens (permissão): OK 0 conversas
