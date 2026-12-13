@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block titulo %}Política de privacidade | {{ site.nome }}{% endblock %}
+{% block descricao %}Quais dados a {{ site.nome }} usa no site e no Instagram, para quê, e como pedir a exclusão.{% endblock %}
+
+{% block conteudo %}
+<article class="abertura abertura--compacta texto">
+  <h1>Política de privacidade</h1>
+  <p>Atualizada em 13 de dezembro de 2026. Vale para o site {{ site.url | replace("https://", "") }} e para a conta da {{ site.nome }} no Instagram.</p>
+  <h2>No site</h2>
+  <p>Você não precisa de cadastro e não pedimos nome, e-mail, telefone nem dados de pagamento. Usamos o Google Analytics, que grava cookies e nos mostra números de visita, como páginas vistas, tipo de aparelho, região aproximada e cliques nos links das lojas. Você pode bloquear os cookies nas configurações do navegador.</p>
+  <h2>Nas lojas</h2>
+  <p>Os links de produto são de afiliado. Ao tocar neles você vai para o site da loja, que sabe que a visita veio da {{ site.nome }}. A compra, o pagamento e os seus dados ficam com a loja, segundo a política dela.</p>
+  <h2>No Instagram</h2>
+  <p>Quando você comenta em uma publicação nossa ou responde um story pedindo o link de um produto, um programa nosso lê essa mensagem pela ferramenta oficial da Meta e envia o link para você. Usamos o seu identificador no Instagram e o texto só para dar essa resposta.</p>
+  <p>Nossos registros guardam o número de identificação do comentário ou da mensagem, a data e se a resposta foi enviada, para não mandar duas vezes. Seu nome e o texto não são copiados para esses registros. As conversas continuam na caixa de mensagens do Instagram.</p>
+  <h2>Com quem compartilhamos</h2>
+  <p>Não vendemos dados. Eles passam apenas pelos serviços que fazem o site e as respostas funcionarem: Google Analytics, Meta (Instagram) e GitHub, que hospeda o site.</p>
+  <h2 id="exclusao">Como pedir a exclusão</h2>
+  <p>Mande a mensagem "excluir meus dados" para <a href="{{ site.instagram }}" target="_blank" rel="noopener">a {{ site.nome }} no Instagram</a>. Apagamos a conversa e os registros ligados a ela. Pelo mesmo canal você pode perguntar quais dados temos sobre você, como prevê a Lei Geral de Proteção de Dados (LGPD).</p>
+</article>
+{% endblock %}

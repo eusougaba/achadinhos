@@ -105,6 +105,7 @@
     <nav aria-label="Rodapé">
       <a href="{{ raiz }}blog/">Blog</a>
       <a href="{{ raiz }}sobre/">Como funciona</a>
+      <a href="{{ raiz }}privacidade/">Privacidade</a>
       {% for c in categorias %}<a href="{{ raiz }}categoria/{{ c.slug }}/">{{ c.nome }}</a>{% endfor %}
     </nav>
     <p class="rodape__ano">© {{ ano }} {{ site.nome }}</p>

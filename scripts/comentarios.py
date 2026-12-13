@@ -157,14 +157,14 @@ def main(ver: bool) -> None:
             except ErroInstagram as e:
                 print(f"  {rotulo}: ERRO {str(e)[:250]}")
         for m in recentes[:1]:
-            print('  bruto:', json.dumps(chamar('GET', f"{m['id']}/comments", fields='id,text,username,timestamp,from'), ensure_ascii=False)[:400])
+            print('  bruto:', json.dumps(chamar('GET', f"{m['id']}/comments", fields='id,timestamp'), ensure_ascii=False)[:400])
         try:
             r = chamar('GET', f'{ig}/conversations', platform='instagram', limit=1)
             print('  mensagens (permissão): OK', len(r.get('data', [])), 'conversas')
         except ErroInstagram as e:
             print('  mensagens (permissão): ERRO', str(e)[:300])
         try:
-            r = chamar('GET', recentes[0]['id'], fields='comments{id,text,username,from}')
+            r = chamar('GET', recentes[0]['id'], fields='comments{id}')
             print('  comments{} no post:', json.dumps(r, ensure_ascii=False)[:300])
         except ErroInstagram as e:
             print('  comments{} ERRO', str(e)[:300])
@@ -185,7 +185,7 @@ def main(ver: bool) -> None:
                 continue
             quando = dt.datetime.fromisoformat(c["timestamp"].replace("+0000", "+00:00"))
             pede = bool(PEDIDO.search(norm(c.get("text") or "")))
-            print(f"[{m['id']}] @{c.get('username')}: {c.get('text')!r} -> {'PEDE LINK' if pede else 'ignora'}")
+            print(f"[{m['id']}] comentário {c['id']} -> {'PEDE LINK' if pede else 'ignora'}")
             if primeira:
                 estado[c["id"]] = {"status": "base", "data": time.strftime("%Y-%m-%d %H:%M")}
             elif pede and quando >= corte:
@@ -207,12 +207,12 @@ def main(ver: bool) -> None:
                 chamar("POST", f"{c['id']}/replies", message=random.choice(PUBLICAS))
             except ErroInstagram as e:
                 print(f"  (DM enviada; resposta pública falhou: {e})")
-            print(f"  respondido @{c.get('username')} ({slug or 'links'})")
+            print(f"  respondido {c['id']} ({slug or 'links'})")
         except ErroInstagram as e:
             tent = estado.get(c["id"], {}).get("tentativas", 0) + 1
             estado[c["id"]] = {"status": "falhou" if tent >= 3 else "tentar", "tentativas": tent,
                                "erro": str(e)[:200], "data": time.strftime("%Y-%m-%d %H:%M")}
-            print(f"  FALHOU @{c.get('username')}: {e}")
+            print(f"  FALHOU {c['id']}: {e}")
         time.sleep(4)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=2) + "\n")
 
