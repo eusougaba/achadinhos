@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import card %}
+{% from "_macros.html" import card, aviso %}
 
 {% block titulo %}{{ categoria.nome }}: achados e ofertas | {{ site.nome }}{% endblock %}
 {% block descricao %}{{ categoria.descricao }}{% endblock %}
@@ -11,6 +11,7 @@
 </section>
 
 {% if produtos %}
+{{ aviso() }}
 <div class="grade">{% for p in produtos %}{{ card(p, raiz, img) }}{% endfor %}</div>
 {% else %}
 <p class="vazio">Ainda não temos achadinhos aqui. Volte em breve ou veja os <a href="{{ raiz }}">achados recentes</a>.</p>

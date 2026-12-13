@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import card, etiqueta %}
+{% from "_macros.html" import card, etiqueta, aviso %}
 
 {% block schema %}
 <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": site.nome, "url": site.url ~ "/", "description": site.descricao} | tojson_safe | safe }}</script>
@@ -9,6 +9,7 @@
 <section class="abertura">
   <h1>Os achados de hoje</h1>
   <p>{{ site.descricao }}</p>
+  {{ aviso() }}
 </section>
 
 {% if destaques %}

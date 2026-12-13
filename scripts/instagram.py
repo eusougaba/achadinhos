@@ -30,6 +30,16 @@ REGISTRO = RAIZ / "content" / "instagram-postados.json"
 
 FEED_POR_DIA = 1   # o alcance vem dos Reels; feed só 1 por dia
 W, H = 1080, 1350
+
+# Avisos que vão em todo post (legenda, arte, vídeo e mensagem): é publicidade e o preço muda.
+SELO = "Publicidade · link de afiliado"
+AVISO_AFILIADO = "Podemos ganhar uma comissão se você comprar pelo link, sem custo extra para você."
+AVISO_PRECO = "O preço e o estoque são da loja e podem mudar a qualquer momento. Vale o que aparecer lá na hora da compra."
+
+
+def preco_visto(p: dict) -> str:
+    """Frase curta para as artes, com a data em que o preço foi conferido."""
+    return "Veja o preço atual na loja" if p.get("sem_preco") else f"Preço visto em {p['visto']:%d/%m}, pode mudar"
 TINTA = (22, 26, 39)        # grafite da marca
 FUNDO = (244, 245, 247)
 PAPEL = (255, 255, 255)
@@ -153,14 +163,14 @@ def gerar_card(p: dict, site: dict, destino: Path) -> None:
     img.paste(tag, (60, y + 22), tag)
 
     # rodapé
-    rodape = f"Link na bio  ·  {endereco_curto(site)}"
     lj = p["lj"]
     if p.get("codigo"):
         artigo = "da" if lj["em"].startswith("na") else "do"
-        d.text((72, H - 120), f"Busque no app {artigo} {lj['nome']}: {p['codigo']}", font=fonte(600, 34), fill=TINTA)
+        d.text((72, H - 134), f"Busque no app {artigo} {lj['nome']}: {p['codigo']}", font=fonte(600, 34), fill=TINTA)
     else:
-        d.text((72, H - 120), f"Vendido {lj['em']}", font=fonte(600, 34), fill=TINTA)
-    d.text((72, H - 66), rodape, font=fonte(400, 32), fill=APAGADO)
+        d.text((72, H - 134), f"Vendido {lj['em']}", font=fonte(600, 34), fill=TINTA)
+    d.text((72, H - 84), preco_visto(p), font=fonte(600, 28), fill=APAGADO)
+    d.text((72, H - 48), f"{SELO}  ·  {endereco_curto(site)}", font=fonte(400, 24), fill=APAGADO)
     d.rectangle([0, H - 14, W, H], fill=LARANJA)
 
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -172,19 +182,17 @@ def gerar_story(p: dict, site: dict, card: Path, destino: Path) -> None:
     img = Image.new("RGB", (1080, 1920), TINTA)
     d = ImageDraw.Draw(img)
     d.text((540, 230), "Achadinho do momento", font=fonte(800, 64), fill=PAPEL, anchor="mm")
-    d.text((540, 305), f"{p['cat']['nome']} · {p['lj']['nome']}", font=fonte(400, 38), fill=(201, 205, 214), anchor="mm")
+    d.text((540, 305), SELO, font=fonte(600, 38), fill=(201, 205, 214), anchor="mm")
     c = Image.open(card).convert("RGB").resize((920, 1150), Image.LANCZOS)
     mascara = Image.new("L", c.size, 0)
     ImageDraw.Draw(mascara).rounded_rectangle([0, 0, *c.size], radius=36, fill=255)
     img.paste(c, (80, 380), mascara)
-    if p.get("codigo"):
-        artigo = "da" if p["lj"]["em"].startswith("na") else "do"
-        d.text((540, 1580), f"Ou busque no app {artigo} {p['lj']['nome']}:", font=fonte(400, 40), fill=(201, 205, 214), anchor="mm")
-        d.text((540, 1638), p["codigo"], font=fonte(800, 54), fill=LARANJA, anchor="mm")
     # a API não aceita o adesivo de link: a chamada leva à bio, onde /links abre com os produtos dos stories
     # (sem desenhar botão: quem toca num botão falso só pula o story)
-    d.text((540, 1724), "Responda QUERO e receba o link", font=fonte(800, 50), fill=PAPEL, anchor="mm")
-    d.text((540, 1788), "ou toque no link da bio", font=fonte(400, 38), fill=(201, 205, 214), anchor="mm")
+    d.text((540, 1594), "Responda QUERO e receba o link", font=fonte(800, 50), fill=PAPEL, anchor="mm")
+    d.text((540, 1658), "ou toque no link da bio", font=fonte(400, 38), fill=(201, 205, 214), anchor="mm")
+    d.text((540, 1742), preco_visto(p), font=fonte(600, 38), fill=LARANJA, anchor="mm")
+    d.text((540, 1792), "Vale o preço que aparecer na loja", font=fonte(400, 34), fill=(201, 205, 214), anchor="mm")
     destino.parent.mkdir(parents=True, exist_ok=True)
     img.save(destino, "JPEG", quality=90, optimize=True)
 
@@ -300,13 +308,15 @@ def legenda(p: dict, site: dict) -> str:
     if p.get("codigo"):
         artigo = "da" if lj["em"].startswith("na") else "do"
         linhas.append(f"🔍 Busque no app {artigo} {lj['nome']}: {p['codigo']}")
-    linhas.insert(2, "💬 Comente QUERO que eu te mando o link no direct!")
+    linhas.insert(1, f"📢 {SELO}")   # no começo: aparece antes do "mais"
+    linhas.insert(3, "💬 Comente QUERO que eu te mando o link no direct!")
     linhas.append("🔗 Ou no link da bio: toque na foto deste post")
     if site.get("whatsapp"):
         linhas.append("💬 Receba os achadinhos no WhatsApp: canal no link da bio")
+    linhas.append("")
     if not p.get("sem_preco"):
-        linhas.append("Preço visto na data do post, pode mudar a qualquer momento.")
-    linhas.append("Publicidade: link de afiliado. Podemos ganhar uma comissão, sem custo extra para você.")
+        linhas.append(f"⚠️ Preço visto em {p['visto']:%d/%m}. {AVISO_PRECO}")
+    linhas.append(f"{SELO}. {AVISO_AFILIADO}")
     if p["lj"].get("aviso"):
         linhas.append(p["lj"]["aviso"])
     linhas += ["", " ".join(hashtags(p, site))]
@@ -314,6 +324,18 @@ def legenda(p: dict, site: dict) -> str:
 
 
 # ------------------------------------------------------------------ publicação
+
+def legenda_avulso(texto: str) -> str:
+    """Reels escritos à mão: garante os avisos antes das hashtags, mesmo se quem escreveu esquecer."""
+    corpo, sep, tags = texto.strip().rpartition("\n\n#")
+    if not sep:
+        corpo, tags = texto.strip(), ""
+    if "afiliado" not in corpo.lower():
+        corpo += f"\n\n{SELO}. {AVISO_AFILIADO}"
+    if "podem mudar" not in corpo.lower():
+        corpo += f"\n{AVISO_PRECO}"
+    return corpo + (f"\n\n#{tags}" if tags else "")
+
 
 def token() -> str:
     """Token limpo (sem espaços, quebras de linha ou aspas coladas por engano)."""
@@ -462,7 +484,7 @@ def publicar(modo: str = "feed") -> None:
         video = f"{site['url']}/reels-avulsos/{avulso['arquivo']}"
         print(f"Publicando reel avulso {avulso['id']} com o vídeo {video}")
         container = chamar("POST", f"{ig}/media", video_url=video, media_type="REELS",
-                           caption=avulso["legenda"].strip(), share_to_feed="true")["id"]
+                           caption=legenda_avulso(avulso["legenda"]), share_to_feed="true")["id"]
         for _ in range(60):
             time.sleep(10)
             estado = chamar("GET", container, fields="status_code").get("status_code")

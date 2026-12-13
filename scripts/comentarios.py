@@ -121,8 +121,8 @@ def mensagem(site_url: str, slug: str, nome: str) -> str:
     else:
         inicio = "Aqui está o achadinho: " + (f"{site_url}/produto/{slug}/" if slug else f"{site_url}/links/")
     return (f"Oi{', ' + nome if nome else ''}! 💛 {inicio}\n\n"
-            "É só tocar em \"Ver no Mercado Livre\". Link de afiliado: a Achadoteca pode ganhar uma comissão, "
-            "sem custo extra para você.\n\n"
+            "É só tocar em \"Ver no Mercado Livre\".\n\n"
+            f"⚠️ {ig_mod.AVISO_PRECO}\n{ig_mod.SELO}. {ig_mod.AVISO_AFILIADO}\n\n"
             "Quer receber os próximos antes de todo mundo? O canal de ofertas está no link da bio.")
 
 

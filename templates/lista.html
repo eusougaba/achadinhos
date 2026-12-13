@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import etiqueta %}
+{% from "_macros.html" import etiqueta, aviso %}
 
 {% block titulo %}{{ lista.titulo }} | {{ site.nome }}{% endblock %}
 {% block descricao %}{{ lista.descricao }}{% endblock %}
@@ -19,6 +19,7 @@
     <h1>{{ lista.titulo }}</h1>
     <p>{{ lista.descricao }}</p>
     <p class="lista__data">Atualizada em {{ lista.data | data_br }}</p>
+    {{ aviso() }}
   </header>
 
   {% if lista.corpo_html %}<div class="texto lista__intro">{{ lista.corpo_html | safe }}</div>{% endif %}

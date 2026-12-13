@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_macros.html" import aviso %}<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -57,6 +57,7 @@
   <main class="links">
     <a href="{{ raiz }}"><img class="links__logo" src="{{ raiz }}img/marca/logo-completo.png" alt="{{ site.nome }}" width="480" height="272"></a>
     <p class="links__slogan">{{ site.slogan }}</p>
+    {{ aviso() }}
 
     {% if nos_stories %}{% set s = nos_stories[0] %}
     <p class="links__grupo">Veio do story? O mais novo é este</p>
@@ -99,7 +100,6 @@
       {% for c in categorias %}<a href="{{ raiz }}categoria/{{ c.slug }}/">{{ c.nome }} <span>{{ contagem[c.slug] }}</span></a>{% endfor %}
     </div>
 
-    <p class="links__aviso">Participamos de programas de afiliados. Comprando pelos nossos links você paga o mesmo preço e ajuda a manter o site.</p>
   </main>
 </body>
 </html>

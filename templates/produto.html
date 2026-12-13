@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import card, etiqueta %}
+{% from "_macros.html" import card, etiqueta, aviso %}
 
 {% block titulo %}{{ p.titulo }}: vale a pena? | {{ site.nome }}{% endblock %}
 {% block descricao %}{{ p.resumo or p.titulo }}{% endblock %}
@@ -33,8 +33,9 @@
     {% if p.resumo %}<p class="produto__resumo">{{ p.resumo }}</p>{% endif %}
     {{ etiqueta(p, grande=true) }}
     {% if p.sem_preco %}<p class="produto__visto">Vendido {{ p.lj.em }}. O preço muda com frequência: veja o valor atual {{ p.lj.em }}.</p>
-    {% else %}<p class="produto__visto">Vendido {{ p.lj.em }}. Preço visto em {{ p.visto | data_br }}, pode ter mudado.</p>{% endif %}
+    {% else %}<p class="produto__visto">Vendido {{ p.lj.em }}. Preço visto em {{ p.visto | data_br }}.</p>{% endif %}
     <a class="botao botao--comprar" href="{{ p.link_afiliado }}" target="_blank" rel="sponsored noopener">Ver {{ p.lj.em }}</a>
+    {{ aviso() }}
     {% if p.codigo %}<p class="produto__id">Ou busque no app {{ "da" if p.lj.em.startswith("na") else "do" }} {{ p.lj.nome }}: <strong>{{ p.codigo }}</strong></p>{% endif %}
     <a class="botao botao--leve" href="https://wa.me/?text={{ (p.titulo ~ (' por ' ~ (p.preco | brl) if not p.sem_preco else '') ~ ' ' ~ canonico) | urlencode }}" target="_blank" rel="noopener">Mandar para alguém no WhatsApp</a>
   </div>

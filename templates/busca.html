@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import card %}
+{% from "_macros.html" import card, aviso %}
 
 {% block titulo %}Buscar achadinhos | {{ site.nome }}{% endblock %}
 {% block descricao %}Busque entre todos os achadinhos da {{ site.nome }}.{% endblock %}
@@ -10,6 +10,7 @@
   <input id="q" type="search" name="q" placeholder="O que você procura? Ex.: air fryer, potes, secador" aria-label="Buscar achadinhos" autocomplete="off">
 </form>
 <p class="busca__info" id="info" aria-live="polite">{{ produtos | length }} achadinhos para buscar.</p>
+{{ aviso() }}
 <div class="grade" id="resultados">
   {% for p in produtos %}<div data-busca="{{ [p.titulo, p.resumo or '', p.cat.nome, p.lj.nome, p.marca or ''] | join(' ') }}">{{ card(p, raiz, img) }}</div>{% endfor %}
 </div>
