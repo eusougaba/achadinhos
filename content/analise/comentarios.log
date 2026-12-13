@@ -1,10 +1,10 @@
 Aviso: o IG_USER_ID cadastrado não é o ID da conta @achadoteca.com.br; uso o ID certo automaticamente.
-token: token de login do Instagram, 159 caracteres impressão 017ad218
+token: token de login do Instagram, 157 caracteres impressão 06275a52
   link da bio: http://achadoteca.com.br/links?utm_source=instagram&utm_medium=bio
   me/conversations: 0 itens 
   sem platform: 0 itens 
   pasta de pedidos: 0 itens 
-  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"AWTOZQ0hGSENp5uUk12yk7p"}}
+  permissões: ERRO Erro da API do Instagram (400): {"error":{"message":"Tried accessing nonexisting field (permissions)","type":"IGApiException","code":100,"fbtrace_id":"AHdecIGnZCIISkau0cHCzoB"}}
   webhooks: 0 itens 
   bruto: {"data": []}
   mensagens (permissão): OK 0 conversas
