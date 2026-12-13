@@ -484,11 +484,12 @@ def publicar(modo: str = "feed") -> None:
     # espera o Instagram processar a imagem (até ~5 min) e tenta publicar com novas tentativas
     for _ in range(60 if modo == "reel" else 30):
         time.sleep(10)
-        estado = chamar("GET", container, fields="status_code").get("status_code")
+        info = chamar("GET", container, fields="status_code,status")
+        estado = info.get("status_code")
         if estado == "FINISHED":
             break
         if estado == "ERROR":
-            raise SystemExit(f"O Instagram recusou a imagem {imagem}.")
+            raise SystemExit(f"O Instagram recusou a mídia {imagem}: {info.get('status', '')}")
     midia = None
     for tentativa in range(6):
         try:
