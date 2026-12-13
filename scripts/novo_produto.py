@@ -82,6 +82,8 @@ def pontuar(c: dict, cont: dict[str, int]) -> tuple[float, str | None]:
 
 def aprovado(c: dict) -> str | None:
     mn = REGRAS["minimos"]
+    titulo = unicodedata.normalize("NFD", c["t"].lower()).encode("ascii", "ignore").decode()
+    if any(re.search(rf"\b{re.escape(x)}", titulo) for x in REGRAS.get("bloquear") or []): return "fora do público"
     desc = round((1 - c["p"] / c["de"]) * 100) if c.get("de") and c["de"] > c["p"] else 0
     if float(c["nota"]) < mn["nota"]: return "nota baixa"
     if c["vend"] < mn["vendas"]: return "poucas vendas"

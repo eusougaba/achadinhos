@@ -38,6 +38,8 @@ buscas:
 
 # o garimpo diário só busca nestas categorias (foco: beleza e moda feminina). Apague a linha para voltar a buscar em todas.
 garimpo_foco: [beleza, moda]
+# título que começa alguma palavra com um destes termos (sem acento) não entra: não é beleza nem moda feminina
+bloquear: [infantil, micanga, beads, crianca, bebe, masculin, brinquedo, pelucia]
 
 # foco do site: mulher e beleza. Peso maior = a categoria tem que ter mais produtos que as outras
 pesos_categoria: {beleza: 3, moda: 2.5, casa: 1.5}

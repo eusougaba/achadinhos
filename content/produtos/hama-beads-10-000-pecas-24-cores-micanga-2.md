@@ -7,6 +7,7 @@ preco: 28.39
 preco_antigo: 69.9
 link_afiliado: https://meli.la/2fwrfTg
 codigo: EQMTUP-KCUA
+ativo: false
 data: '2026-12-12'
 resumo: Kit Hama Beads 10.000 Peças 24 Cores Miçanga De 2,6mm Pinças por R$ 28,39, com nota 4.8 e mais de 1 mil vendidos.
 pros:
