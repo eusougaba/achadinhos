@@ -13,6 +13,7 @@ from scripts import instagram as ig  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 FEED = ["reach", "saved", "shares", "likes", "comments"]
 STORY = ["reach", "replies", "shares"]
+REEL = FEED + ["views", "ig_reels_avg_watch_time"]
 
 
 def categoria(slug: str) -> str:
@@ -37,13 +38,22 @@ def main() -> None:
         print("Sem IG_ACCESS_TOKEN; nada a analisar."); return
     postados = json.loads((RAIZ / "content" / "instagram-postados.json").read_text())
     linhas, por_cat, erros = [], collections.defaultdict(lambda: [0, 0, 0]), 0
+    formatos = collections.defaultdict(lambda: {"posts": 0, "alcance": 0, "salvos": 0, "envios": 0, "comentarios": 0, "segundos": 0.0})
     for chave, v in postados.items():
         story = chave.startswith("story:")  # reel usa as mesmas métricas do feed
         slug = chave.split(":", 1)[-1]
-        m = metricas(v["midia"], STORY if story else FEED)
+        reel = chave.startswith("reel:")
+        m = metricas(v["midia"], STORY if story else REEL if reel else FEED)
+        if reel and "_erro" in m:
+            m = metricas(v["midia"], FEED)
         if "_erro" in m:
             erros += 1; continue
         alcance = m.get("reach", 0)
+        if reel:
+            f = formatos[v.get("formato") or ("avulso" if slug.startswith("avulso-") else "produto")]
+            f["posts"] += 1; f["alcance"] += alcance; f["salvos"] += m.get("saved", 0)
+            f["envios"] += m.get("shares", 0); f["comentarios"] += m.get("comments", 0)
+            f["segundos"] += m.get("ig_reels_avg_watch_time", 0) / 1000
         interacao = sum(m.get(k, 0) for k in ("saved", "shares", "comments", "replies"))
         c = categoria(slug)
         por_cat[(c, "story" if story else "feed")][0] += alcance
@@ -71,6 +81,13 @@ def main() -> None:
         out.append("Nenhum dado de insights disponível ainda. Confira se o token tem a permissão instagram_business_manage_insights.")
     pasta = RAIZ / "content" / "analise"
     pasta.mkdir(exist_ok=True)
+    if formatos:
+        out += ["", "## Reels por formato (alcance médio, segundos assistidos, salvos, envios, comentários, posts)"]
+        for nome, f in sorted(formatos.items(), key=lambda x: -x[1]["alcance"] / x[1]["posts"]):
+            f["alcance_medio"] = round(f["alcance"] / f["posts"], 1)
+            out.append(f"- {nome}: {f['alcance_medio']}, {f['segundos'] / f['posts']:.1f}s, {f['salvos']}, {f['envios']}, {f['comentarios']}, {f['posts']}")
+        # scripts/serie.py usa este arquivo para repetir mais o formato que alcança mais gente
+        (pasta / "formatos.json").write_text(json.dumps(formatos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     arq = pasta / f"{hoje.isocalendar()[0]}-W{hoje.isocalendar()[1]:02d}.md"
     arq.write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))

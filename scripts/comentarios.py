@@ -35,13 +35,13 @@ def norm(t: str) -> str:
 
 
 def mapa_midias() -> dict[str, str]:
-    """id da mídia -> slug do produto ('' para Reels avulsos)."""
+    """id da mídia -> slug do produto ('' para Reels avulsos; vários separados por vírgula na série do dia)."""
     reg = json.loads(REGISTRO.read_text()) if REGISTRO.exists() else {}
     out = {}
     for k, v in reg.items():
         if k.startswith("story:"):
             continue
-        slug = k.split("reel:", 1)[1] if k.startswith("reel:") else k
+        slug = ",".join(v["slugs"]) if v.get("slugs") else (k.split("reel:", 1)[1] if k.startswith("reel:") else k)
         out[str(v["midia"])] = "" if slug.startswith("avulso-") else slug
     return out
 
@@ -52,8 +52,12 @@ def comentarios(ig: str, midia: str) -> list[dict]:
 
 
 def mensagem(site_url: str, slug: str, nome: str) -> str:
-    pagina = f"{site_url}/produto/{slug}/" if slug else f"{site_url}/links/"
-    return (f"Oi{', ' + nome if nome else ''}! 💛 Aqui está o achadinho: {pagina}\n\n"
+    if "," in slug:
+        paginas = "\n".join(f"{i}. {site_url}/produto/{s}/" for i, s in enumerate(slug.split(","), 1))
+        inicio = f"Aqui estão os achadinhos do vídeo:\n{paginas}"
+    else:
+        inicio = "Aqui está o achadinho: " + (f"{site_url}/produto/{slug}/" if slug else f"{site_url}/links/")
+    return (f"Oi{', ' + nome if nome else ''}! 💛 {inicio}\n\n"
             "É só tocar em \"Ver no Mercado Livre\". Link de afiliado: a Achadoteca pode ganhar uma comissão, "
             "sem custo extra para você.\n\n"
             "Quer receber os próximos antes de todo mundo? O canal de ofertas está no link da bio.")

@@ -261,7 +261,7 @@ def _sem_acento(t: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
 
 
-def hashtags(p: dict, site: dict, limite: int = 14) -> list[str]:
+def hashtags(p: dict, site: dict, limite: int = 5) -> list[str]:
     """Ordem: o que mais importa primeiro (produto, categoria, loja, mercado). Sem repetir, no máximo `limite`.
     Para escolher as do produto à mão, use `hashtags: [airfryer, cozinhapratica]` no cabeçalho do produto."""
     lj = p["lj"]
@@ -304,6 +304,7 @@ def legenda(p: dict, site: dict) -> str:
         linhas.append("💬 Receba os achadinhos no WhatsApp: canal no link da bio")
     if not p.get("sem_preco"):
         linhas.append("Preço visto na data do post, pode mudar a qualquer momento.")
+    linhas.append("Publicidade: link de afiliado. Podemos ganhar uma comissão, sem custo extra para você.")
     if p["lj"].get("aviso"):
         linhas.append(p["lj"]["aviso"])
     linhas += ["", " ".join(hashtags(p, site))]
@@ -366,6 +367,24 @@ class ErroInstagram(SystemExit):
         self.corpo = corpo
 
 
+def serie_do_dia(site: dict, registro: dict) -> dict | None:
+    """Reel com gancho gerado pelo build (scripts/serie.py). Só vale no dia em que foi gerado ou no seguinte."""
+    try:
+        url = f"{site['url']}/reels/serie.json?t={int(time.time())}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 achadoteca"})
+        info = json.loads(urllib.request.urlopen(req, timeout=20).read())
+        hoje = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date()
+        if (hoje - dt.date.fromisoformat(info["dia"])).days not in (0, 1) or f"reel:{info['id']}" in registro:
+            return None
+        # não anuncia produto que saiu do site depois que o vídeo foi gerado
+        if any("ativo: false" in (RAIZ / "content" / "produtos" / f"{s}.md").read_text(encoding="utf-8") for s in info["slugs"]):
+            return None
+        return info
+    except Exception as erro:
+        print(f"Sem série do dia ({erro}); uso o Reel de produto.")
+        return None
+
+
 def proximo_reel_avulso(registro: dict) -> dict | None:
     """Primeiro Reel de content/reels-avulsos.yml que ainda não saiu e não está segurado."""
     arq = RAIZ / "content" / "reels-avulsos.yml"
@@ -422,7 +441,8 @@ def publicar(modo: str = "feed") -> None:
     pendentes = [p for p in pendentes if not any(mesmo(p, x) for x in ja)]
     if modo != "story" and foco and any(p.get("categoria") in foco for p in pendentes):
         pendentes = [p for p in pendentes if p.get("categoria") in foco]   # só sai produto de foco enquanto houver
-    if not pendentes and not (modo == "reel" and proximo_reel_avulso(registro)):
+    serie = serie_do_dia(site, registro) if modo == "reel" else None
+    if not pendentes and not serie and not (modo == "reel" and proximo_reel_avulso(registro)):
         print(f"Nenhum produto novo para {modo}.")
         return
 
@@ -450,6 +470,26 @@ def publicar(modo: str = "feed") -> None:
                 raise SystemExit(f"O Instagram recusou o vídeo {video}.")
         midia = chamar("POST", f"{ig}/media_publish", creation_id=container)["id"]
         registro[f"reel:avulso-{avulso['id']}"] = {"midia": midia, "data": time.strftime("%Y-%m-%d %H:%M")}
+        REGISTRO.write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n")
+        print(f"Publicado: {midia}.")
+        return
+
+    if serie:
+        ig = id_da_conta()
+        video = f"{site['url']}/{serie['video']}"
+        print(f"Publicando {serie['id']} com o vídeo {video}")
+        container = chamar("POST", f"{ig}/media", video_url=video, media_type="REELS",
+                           caption=serie["legenda"], share_to_feed="true")["id"]
+        for _ in range(60):
+            time.sleep(10)
+            info = chamar("GET", container, fields="status_code,status")
+            if info.get("status_code") == "FINISHED":
+                break
+            if info.get("status_code") == "ERROR":
+                raise SystemExit(f"O Instagram recusou a mídia {video}: {info.get('status', '')}")
+        midia = chamar("POST", f"{ig}/media_publish", creation_id=container)["id"]
+        registro[f"reel:{serie['id']}"] = {"midia": midia, "data": time.strftime("%Y-%m-%d %H:%M"),
+                                           "formato": serie["formato"], "slugs": serie["slugs"]}
         REGISTRO.write_text(json.dumps(registro, ensure_ascii=False, indent=2) + "\n")
         print(f"Publicado: {midia}.")
         return

@@ -202,6 +202,13 @@ def main() -> None:
     for p in fila[:6]:
         gerar_reel(SAIDA / "ig" / f"story-{p['slug']}.jpg", SAIDA / "reels" / f"{p['slug']}.mp4")
 
+    # Reel do dia com gancho (public/reels/serie.json); se falhar, o Instagram usa o Reel de produto
+    try:
+        from scripts.serie import gerar as gerar_serie
+        gerar_serie(produtos, site, SAIDA / "reels")
+    except Exception as erro:
+        print(f"  aviso: série do dia não gerada: {erro}")
+
     # lista de produtos para o gerador de oferta (admin/gerador.html)
     (SAIDA / "admin" / "produtos.json").write_text(json.dumps([{
         "slug": p["slug"], "titulo": p["titulo"], "categoria": p.get("categoria"), "loja": p["loja"],
