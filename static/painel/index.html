@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da Achadoteca</title>
+<link rel="icon" href="../img/marca/icone-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root { --tinta:#161A27; --fundo:#F4F5F7; --papel:#fff; --laranja:#FE6D01; --apagado:#5B6170; --linha:#DDE0E6;
+  --ok:#18794E; --ok-f:#E3F5EC; --erro:#B42318; --erro-f:#FDE9E7; --espera:#5B6170; --espera-f:#ECEEF2; --roda:#9A4500; --roda-f:#FFEBD9; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fundo); color:var(--tinta); font:400 1rem/1.5 Lexend,system-ui,"Segoe UI",sans-serif; }
+h1,h2,h3,p { margin:0; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--laranja); outline-offset:2px; border-radius:4px; }
+header { background:var(--tinta); color:#fff; padding:28px 20px 30px; }
+.larg { max-width:1060px; margin-inline:auto; }
+.topo { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; font-size:.875rem; color:#C9CDD6; }
+.topo button { font:600 .875rem Lexend,sans-serif; color:#fff; background:transparent; border:1.5px solid #4A5064; border-radius:10px; padding:8px 14px; min-height:40px; cursor:pointer; }
+.topo button:hover { border-color:#fff; }
+h1 { font-size:clamp(1.6rem,4.5vw,2.5rem); line-height:1.15; font-weight:800; letter-spacing:-.01em; margin-top:18px; text-wrap:balance; }
+#sub { color:#C9CDD6; margin-top:8px; max-width:65ch; }
+main.larg { max-width:1100px; } main { padding:24px 20px 60px; display:grid; gap:30px; }
+h2 { font-size:1.2rem; font-weight:800; margin-bottom:12px; }
+.caixa { background:var(--papel); border:1px solid var(--linha); border-radius:14px; }
+#vivo { padding:20px; }
+.vivo-topo { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
+#vivo-texto { font-weight:600; font-size:1.1rem; }
+.barra { height:12px; border-radius:6px; background:var(--espera-f); overflow:hidden; margin:16px 0 18px; }
+.barra i { display:block; height:100%; width:0; background:var(--laranja); border-radius:6px; transition:width .6s ease-out; }
+.barra.ok i { background:var(--ok); } .barra.erro i { background:var(--erro); }
+.passos { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(6,1fr); gap:8px; font-size:.875rem; }
+.passos li { color:var(--apagado); } .passos li::before { content:"○ "; } .passos li.feito { color:var(--tinta); } .passos li.feito::before { content:"✓ "; color:var(--ok); }
+.passos li.agora { color:var(--roda); font-weight:600; } .passos li.agora::before { content:"● "; } .passos li.parou { color:var(--erro); font-weight:600; } .passos li.parou::before { content:"✕ "; }
+.selo { display:inline-block; font-size:.8rem; font-weight:600; border-radius:8px; padding:3px 10px; white-space:nowrap; background:var(--espera-f); color:var(--espera); }
+.selo.ok { background:var(--ok-f); color:var(--ok); } .selo.erro { background:var(--erro-f); color:var(--erro); } .selo.roda { background:var(--roda-f); color:var(--roda); }
+.etapa { display:grid; grid-template-columns:190px 1fr auto; gap:4px 18px; align-items:center; padding:14px 20px; border-top:1px solid var(--linha); }
+.etapa:first-child { border-top:0; }
+.etapa b { font-weight:600; } .etapa span.det { color:var(--apagado); font-size:.94rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:24px; } .duas > * { min-width:0; }
+.linha { display:grid; grid-template-columns:auto 1fr auto; gap:12px; padding:11px 16px; border-top:1px solid var(--linha); font-size:.92rem; align-items:baseline; }
+.linha:first-child { border-top:0; } .linha time { color:var(--apagado); font-variant-numeric:tabular-nums; white-space:nowrap; } .linha .nome { min-width:0; overflow-wrap:anywhere; }
+details { border-top:1px solid var(--linha); } details:first-child { border-top:0; }
+summary { cursor:pointer; padding:14px 18px; display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:space-between; }
+summary b { font-weight:600; } summary span { color:var(--apagado); font-size:.92rem; }
+pre { margin:0; padding:4px 18px 18px; font:400 .82rem/1.6 ui-monospace,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+.vazio { padding:16px 18px; color:var(--apagado); }
+#problema { background:var(--erro-f); color:var(--erro); border-radius:12px; padding:12px 16px; } #problema:empty { display:none; }
+@media (max-width:760px) { .duas { grid-template-columns:1fr; } .passos { grid-template-columns:repeat(2,1fr); }
+  .etapa { grid-template-columns:1fr auto; padding:14px 16px; } .etapa .det { grid-column:1/-1; grid-row:2; } }
+@media (prefers-reduced-motion:reduce) { .barra i { transition:none; } }
+</style>
+</head>
+<body>
+<header><div class="larg">
+  <div class="topo"><span id="atualizado" role="status">Carregando</span><button id="agora" type="button">Atualizar agora</button></div>
+  <h1 id="veredito">Lendo o estado do funil</h1><p id="sub"></p>
+</div></header>
+<main class="larg">
+  <p id="problema" role="alert"></p>
+  <section><h2>Rotina no PC</h2><div id="vivo" class="caixa">
+    <div class="vivo-topo"><p id="vivo-texto">Carregando</p><span id="vivo-selo" class="selo">…</span></div>
+    <div id="barra" class="barra"><i></i></div><ol id="passos" class="passos"></ol>
+  </div></section>
+  <section><h2>Cada etapa do funil hoje</h2><div id="etapas" class="caixa"></div></section>
+  <div class="duas">
+    <section><h2>Últimos posts no Instagram</h2><div id="posts" class="caixa"></div></section>
+    <section><h2>Execuções no GitHub</h2><div id="runs" class="caixa"></div></section>
+  </div>
+  <section><h2>Logs da rotina</h2><div id="logs" class="caixa"></div></section>
+</main>
+<script>
+'use strict';
+const REPO = 'eusougaba/achadinhos', ANCORA = '7cf800f1b674be4da568f1f24c35ed970f11ac82';
+const API = `https://api.github.com/repos/${REPO}`, RAW = `https://raw.githubusercontent.com/${REPO}/main/content/`;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const FUSO = { timeZone: 'America/Sao_Paulo' };
+const hora = d => d.toLocaleTimeString('pt-BR', { ...FUSO, hour: '2-digit', minute: '2-digit' });
+const dia = d => d.toLocaleDateString('en-CA', FUSO);               // AAAA-MM-DD em Brasília
+const diaCurto = d => d.toLocaleDateString('pt-BR', { ...FUSO, day: '2-digit', month: '2-digit' });
+const quando = d => dia(d) === dia(new Date()) ? `hoje às ${hora(d)}` : `${diaCurto(d)} às ${hora(d)}`;
+const minutosDoDia = () => { const [h, m] = hora(new Date()).split(':'); return +h * 60 + +m; };
+const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const D = { avisos: [], runs: [], posts: {}, log: '', produtos: [], dms: 0, token: null, analise: null, seguidores: null };
+let limite = { resta: 60, volta: 0 }, falhas = [];
+
+async function api(caminho) {
+  const r = await fetch(API + caminho, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+  const resta = r.headers.get('x-ratelimit-remaining');
+  if (resta !== null) limite = { resta: +resta, volta: +r.headers.get('x-ratelimit-reset') * 1000 };
+  if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'limite' : `GitHub respondeu ${r.status}`);
+  return r.json();
+}
+const texto = async url => { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${url.split('/').pop()}: ${r.status}`); return r.text(); };
+
+const lerAvisos = async () => { D.avisos = (await api(`/commits/${ANCORA}/statuses?per_page=100`)).filter(s => s.context.startsWith('rotina-pc'))
+  .map(s => { const i = s.description.indexOf('|'); return { passo: s.description.slice(0, i), texto: s.description.slice(i + 1), estado: s.state, em: new Date(s.created_at), rodada: (s.target_url || '').split('#')[1] }; }); };
+const lerRuns = async () => { D.runs = (await api('/actions/runs?per_page=100')).workflow_runs; };
+async function lerArquivos() {
+  const t = Date.now(), tarefas = [
+    texto(`${RAW}instagram-postados.json?t=${t}`).then(x => { D.posts = JSON.parse(x); }),
+    texto(`${RAW}analise/rotina.log?t=${t}`).then(x => { D.log = x; }),
+    texto(`${RAW}comentarios-respondidos.json?t=${t}`).then(x => { D.dms = Object.values(JSON.parse(x)).filter(c => c.status === 'dm').length; }),
+    texto(`../admin/produtos.json?t=${t}`).then(x => { D.produtos = JSON.parse(x); })];
+  for (const r of await Promise.allSettled(tarefas)) if (r.status === 'rejected') falhas.push(r.reason.message);
+}
+async function lerRaros() {   // uma vez por visita: rodam poucas vezes por mês
+  const um = async f => { const r = (await api(`/actions/workflows/${f}/runs?per_page=1&status=completed`)).workflow_runs[0]; return r || null; };
+  D.token = await um('token.yml'); D.analise = await um('analise.yml');
+  if (D.analise) { const q = new Date(D.analise.created_at), x = new Date(Date.UTC(q.getUTCFullYear(), q.getUTCMonth(), q.getUTCDate()));
+    x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7)); const sem = Math.ceil(((x - Date.UTC(x.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+    const m = (await texto(`${RAW}analise/${x.getUTCFullYear()}-W${String(sem).padStart(2, '0')}.md`).catch(() => '')).match(/: (\d+) seguidores/); if (m) D.seguidores = +m[1]; }
+}
+
+const PASSOS = [['inicio', 'Começo'], ['edge', 'Mercado Livre'], ['links', 'Links e preços'], ['garimpo', 'Produtos novos'], ['site', 'Gerar o site'], ['envio', 'Enviar']];
+function rodadas() { const r = new Map(); for (const a of D.avisos) { if (!r.has(a.rodada)) r.set(a.rodada, []); r.get(a.rodada).push(a); } return [...r.values()]; }
+function logs() { return D.log.replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(b => /^\uFEFF?Rotina Achadoteca/.test(b)).map(b => {
+  const m = b.match(/(\d\d)\/(\d\d)\/(\d{4}) (\d\d:\d\d)/), l = b.match(/(\d+)(?: de \d+)? lidos, (\d+)(?: preços)? alterados, (\d+) retirados/), n = b.match(/Garimpo: (\d+) produtos? novos?/);
+  return { texto: b, em: m && new Date(`${m[3]}-${m[2]}-${m[1]}T${m[4]}:00-03:00`), lidos: l && +l[1], mudou: l && +l[2], saiu: l && +l[3], novos: n ? +n[1] : 0 }; }).filter(x => x.em); }
+
+function estadoRotina() {
+  const ult = rodadas()[0], log = logs()[0], hoje = dia(new Date());
+  if (ult && dia(ult[0].em) === hoje) {
+    const a = ult[0], idade = Date.now() - a.em;
+    if (a.estado === 'success') return { cls: 'ok', selo: 'Concluída', txt: a.texto, a, ult };
+    if (a.estado === 'failure') return { cls: 'erro', selo: 'Falhou', txt: a.texto, a, ult };
+    if (idade > 12 * 6e4) return { cls: 'erro', selo: 'Parou no meio', txt: `Sem notícia desde ${hora(a.em)}. Último passo: ${a.texto}`, a, ult };
+    return { cls: 'roda', selo: 'Rodando agora', txt: a.texto, a, ult };
+  }
+  if (log && dia(log.em) === hoje) return { cls: 'ok', selo: 'Concluída', txt: `Rodou às ${hora(log.em)}`, pronto: true };
+  if (minutosDoDia() < 8 * 60 + 15) return { cls: '', selo: 'Programada', txt: 'Começa às 7h30, com o PC ligado' };
+  return { cls: 'erro', selo: 'Não rodou hoje', txt: 'O PC estava ligado às 7h30? Ela roda sozinha quando você ligar e entrar no Windows.' };
+}
+
+function pintarVivo(r) {
+  $('vivo-texto').textContent = r.txt; $('vivo-selo').textContent = r.selo; $('vivo-selo').className = `selo ${r.cls}`;
+  const ordem = PASSOS.map(p => p[0]); let pos = -1, frac = 0;
+  if (r.ult) { const ativo = r.ult.find(a => ordem.includes(a.passo)); pos = ativo ? ordem.indexOf(ativo.passo) : 0;
+    const m = r.a.texto.match(/(\d+) de (\d+)$/); if (r.a.passo === 'links' && m) frac = m[1] / m[2]; }
+  const fim = r.cls === 'ok';
+  // abrir os links leva quase todo o tempo, então vale a maior parte da barra
+  const peso = [2, 4, 78, 6, 7, 3]; const pct = fim ? 100 : pos < 0 ? 0 : peso.slice(0, pos).reduce((a, b) => a + b, 0) + peso[pos] * (pos === 2 ? frac : .5);
+  $('barra').className = `barra ${r.cls}`; $('barra').firstElementChild.style.width = pct + '%';
+  $('passos').replaceChildren(...PASSOS.map(([, nome], i) => el('li', fim || i < pos ? 'feito' : i === pos ? (r.cls === 'erro' ? 'parou' : 'agora') : '', nome)));
+}
+
+const NOMES = { 'Publicar site': 'Site', 'Postar no Instagram': 'Instagram', 'Responder comentários do Instagram': 'Comentários', 'Agenda do dia no Instagram': 'Agenda dos posts',
+  'Análise semanal': 'Análise semanal', 'Renovar token do Instagram': 'Acesso ao Instagram' };
+function seloRun(r) { if (r.status === 'in_progress') return ['roda', 'Rodando']; if (r.status === 'waiting') return ['', 'Aguardando hora']; if (r.status !== 'completed') return ['', 'Na fila'];
+  return r.conclusion === 'success' ? ['ok', 'Certo'] : ['cancelled', 'skipped'].includes(r.conclusion) ? ['', 'Substituída'] : ['erro', 'Falhou']; }
+function listaPosts() { const nomes = Object.fromEntries(D.produtos.map(p => [p.slug, p.titulo]));
+  return Object.entries(D.posts).map(([k, v]) => { const tipo = k.startsWith('story:') ? 'Story' : k.startsWith('reel:') ? 'Reel' : 'Feed', slug = k.replace(/^(story|reel):/, '');
+    const serie = { preco: 'Achados por preço', duelo: 'Qual você levaria: 1 ou 2?', notas: 'Melhores notas' }[v.formato];
+    return { tipo, nome: serie || nomes[slug] || slug.replace(/^avulso-/, '').replace(/-/g, ' '), em: new Date(v.data.replace(' ', 'T') + ':00Z') }; }).sort((a, b) => b.em - a.em); }
+
+function etapas(r) {
+  const hoje = dia(new Date()), min = minutosDoDia(), posts = listaPosts(), de = t => posts.filter(p => p.tipo === t), hojeDe = t => de(t).filter(p => dia(p.em) === hoje);
+  const ult = n => D.runs.find(x => x.name === n && x.conclusion !== 'cancelled' && x.conclusion !== 'skipped');
+  const log = logs()[0], ls = [];
+  const detRotina = log && dia(log.em) === hoje && log.lidos != null ? `${pl(log.lidos, 'link aberto', 'links abertos')}, ${pl(log.mudou, 'preço corrigido', 'preços corrigidos')}, ${pl(log.saiu, 'retirado', 'retirados')}, ${pl(log.novos, 'novo', 'novos')}` : r.txt;
+  ls.push(['Preços e produtos', r.cls === 'ok' ? detRotina : r.txt, r.cls, r.selo]);
+  const site = ult('Publicar site');
+  if (site) { const [c, s] = seloRun(site); ls.push(['Site', `${D.produtos.length} produtos no ar. Última publicação ${quando(new Date(site.updated_at))}`, c, c === 'ok' ? 'No ar' : s]); }
+  for (const [t, nome, abre, fecha, prev] of [['Feed', 'Post do feed', 9 * 60, 20 * 60 + 59, 'Sai entre 9h e 20h'], ['Reel', 'Reel do dia', 17 * 60, 23 * 60 + 59, 'Sai a partir das 17h']]) {
+    const h = hojeDe(t)[0], u = de(t)[0];
+    ls.push(h ? [nome, `${h.nome}, às ${hora(h.em)}`, 'ok', 'Publicado'] : min > fecha ? [nome, u ? `Não saiu hoje. Último: ${quando(u.em)}` : 'Não saiu hoje', 'erro', 'Não saiu']
+      : [nome, `${prev}.${u ? ` Último: ${quando(u.em)}` : ''}`, '', min < abre ? 'Programado' : 'Aguardando vez']); }
+  const st = hojeDe('Story'); ls.push(['Stories', st.length ? `${st.length} hoje, o último às ${hora(st[0].em)}` : 'Nenhum ainda hoje. Saem entre 8h e 22h', st.length ? 'ok' : '', st.length ? 'Publicando' : 'Programado']);
+  const co = ult('Responder comentários do Instagram'); if (co) { const [c, s] = seloRun(co); ls.push(['Comentários', `${D.dms} links enviados por direct até hoje. Última leitura ${quando(new Date(co.updated_at))}`, c, c === 'ok' ? 'Respondendo' : s]); }
+  if (D.token) { const t = new Date(D.token.updated_at), ok = D.token.conclusion === 'success', v = new Date(+t + 60 * 864e5);
+    ls.push(['Acesso ao Instagram', ok ? `Renovado em ${diaCurto(t)}, vale até ${diaCurto(v)}` : `A renovação de ${diaCurto(t)} falhou. Confira o token do GitHub`, ok ? 'ok' : 'erro', ok ? 'Em dia' : 'Falhou']); }
+  if (D.analise) { const t = new Date(D.analise.updated_at), ok = D.analise.conclusion === 'success';
+    ls.push(['Análise semanal', `${D.seguidores != null ? `${D.seguidores} ${D.seguidores === 1 ? 'seguidor' : 'seguidores'}. ` : ''}Última em ${diaCurto(t)}`, ok ? 'ok' : 'erro', ok ? 'Feita' : 'Falhou']); }
+  return ls;
+}
+
+function pintar() {
+  const r = estadoRotina(); pintarVivo(r);
+  const ls = etapas(r);
+  $('etapas').replaceChildren(...ls.map(([n, d, c, s]) => { const x = el('div', 'etapa'); x.append(el('b', '', n), el('span', 'det', d), el('span', `selo ${c}`, s)); return x; }));
+  const ruins = ls.filter(l => l[2] === 'erro');
+  $('veredito').textContent = ruins.length ? `Precisa de atenção: ${ruins.map(l => l[0].toLowerCase()).join(', ')}` : r.cls === 'roda' ? 'A rotina está rodando agora' : 'Tudo funcionando';
+  $('sub').textContent = ruins.length ? ruins.map(l => l[1]).join(' ') : r.cls === 'roda' ? r.txt : 'Nenhuma etapa com problema.';
+  document.title = (ruins.length ? '⚠ ' : r.cls === 'roda' ? '● ' : '✓ ') + 'Painel da Achadoteca';
+  const linha = (t, n, fim) => { const x = el('div', 'linha'); x.append(t, n, fim); return x; };
+  const ps = listaPosts().slice(0, 10);
+  $('posts').replaceChildren(...(ps.length ? ps.map(p => linha(el('time', '', `${diaCurto(p.em)} ${hora(p.em)}`), el('span', 'nome', p.nome), el('span', 'selo', p.tipo))) : [el('p', 'vazio', 'Nenhum post lido.')]));
+  const rs = D.runs.filter(x => x.conclusion !== 'cancelled' && x.conclusion !== 'skipped').slice(0, 10);
+  $('runs').replaceChildren(...(rs.length ? rs.map(x => { const d = new Date(x.created_at), [c, s] = seloRun(x), n = el('span', 'nome'), a = el('a', '', NOMES[x.name] || x.name); a.href = x.html_url; a.target = '_blank'; a.rel = 'noopener'; n.append(a);
+    return linha(el('time', '', `${diaCurto(d)} ${hora(d)}`), n, el('span', `selo ${c}`, s)); }) : [el('p', 'vazio', 'Nenhuma execução lida.')]));
+  const abertos = new Set([...document.querySelectorAll('#logs details[open]')].map(d => d.dataset.id));
+  const bloco = (id, tit, res, corpo) => { const d = el('details'); d.dataset.id = id; d.open = abertos.has(id); const s = el('summary'); s.append(el('b', '', tit), el('span', '', res)); d.append(s, el('pre', '', corpo)); return d; };
+  const bl = [];
+  if (r.ult) bl.push(bloco('vivo', 'Passo a passo da última rodada', r.selo, [...r.ult].reverse().map(a => `${a.em.toLocaleTimeString('pt-BR', FUSO)}  ${a.texto}`).join('\n')));
+  for (const f of rodadas().slice(1).filter(x => x[0].estado === 'failure')) bl.push(bloco('f' + f[0].rodada, `${diaCurto(f[0].em)} às ${hora(f[0].em)}`, 'Falhou', [...f].reverse().map(a => `${a.em.toLocaleTimeString('pt-BR', FUSO)}  ${a.texto}`).join('\n')));
+  for (const l of logs()) bl.push(bloco(l.em.toISOString(), `${diaCurto(l.em)} às ${hora(l.em)}`, l.lidos != null ? `${pl(l.lidos, 'lido', 'lidos')}, ${pl(l.mudou, 'preço', 'preços')}, ${pl(l.saiu, 'retirado', 'retirados')}, ${pl(l.novos, 'novo', 'novos')}` : '', l.texto.split('\n').slice(1).join('\n')));
+  $('logs').replaceChildren(...(bl.length ? bl : [el('p', 'vazio', 'Nenhum log lido.')]));
+}
+
+let relogio, proxima = 0, ocupado = false, ultRuns = 0, ultArq = 0, raros = false, antes = '';
+async function ciclo(forcar) {
+  if (ocupado) return; ocupado = true; clearTimeout(relogio); falhas = [];
+  const tenta = async f => { try { await f(); } catch (e) { falhas.push(e.message); } };
+  await tenta(lerAvisos);
+  const rodando = estadoRotina().cls === 'roda', acao = D.runs.some(x => x.status === 'in_progress');
+  const chave = (D.avisos[0] || {}).estado + (D.avisos[0] || {}).rodada, mudou = chave !== antes; antes = chave;
+  if (forcar || mudou || Date.now() - ultRuns > (rodando ? 12e4 : acao ? 2e4 : 3e5)) { await tenta(lerRuns); ultRuns = Date.now(); }
+  if (forcar || mudou || acao || Date.now() - ultArq > 3e5) { await lerArquivos(); ultArq = Date.now(); }
+  if (!raros) { raros = true; await tenta(lerRaros); }
+  pintar();
+  // o GitHub permite 60 leituras por hora sem login: mais rápido quando há algo rodando, e sem estourar o limite
+  const ativo = estadoRotina().cls === 'roda' || D.runs.some(x => x.status === 'in_progress'), m = minutosDoDia();
+  let espera = ativo ? 15e3 : m >= 445 && m <= 480 ? 6e4 : 18e4;
+  if (limite.resta < 4) espera = Math.max(espera, limite.volta - Date.now() + 2e3);
+  proxima = Date.now() + espera; relogio = setTimeout(ciclo, espera); ocupado = false;
+  const lim = falhas.includes('limite'), outras = falhas.filter(f => f !== 'limite');
+  $('problema').textContent = [lim ? `O GitHub limitou as leituras por enquanto. O painel volta a atualizar às ${hora(new Date(limite.volta || Date.now() + 36e5))}.` : '', outras.length ? `Não consegui ler: ${outras.join('; ')}. Tento de novo sozinho.` : ''].filter(Boolean).join(' ');
+  if (lim && !D.runs.length) { $('veredito').textContent = 'Sem dados por enquanto'; $('sub').textContent = ''; }
+  $('atualizado').textContent = `Atualizado às ${new Date().toLocaleTimeString('pt-BR', FUSO)}. ${ativo ? 'Acompanhando a cada 15 segundos' : 'Atualiza sozinho'}`;
+}
+$('agora').addEventListener('click', () => ciclo(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(relogio); else if (Date.now() >= proxima) ciclo(); else relogio = setTimeout(ciclo, proxima - Date.now()); });
+ciclo(true);
+</script>
+</body>
+</html>

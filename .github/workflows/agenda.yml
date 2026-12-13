@@ -1,9 +1,9 @@
 name: Agenda do dia no Instagram
 
 # O GitHub atrasa ou pula os agendamentos (cron), e vários dias ficavam sem feed ou Reel.
-# A rotina do PC (7h30) grava content/analise/rotina.log; isso dispara esta agenda, que espera
-# o tempo configurado em cada ambiente e chama o "Postar no Instagram":
-#   agenda-feed: 2 h depois (~9h40)    agenda-reel: 10 h depois (~17h40)
+# A rotina do PC grava content/analise/rotina.log; isso dispara esta agenda, que chama o
+# "Postar no Instagram" a cada 2 horas nas 14 horas seguintes (a espera fica em cada ambiente).
+# Assim feed (9h às 20h) e Reel (a partir das 17h) saem mesmo se o PC ligar em outro horário.
 # O script continua decidindo: 1 feed por dia, 1 Reel por dia, stories com intervalo.
 on:
   push:
@@ -18,17 +18,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  feed:
+  postar:
+    strategy:
+      fail-fast: false
+      matrix:
+        espera: [2h, 4h, 6h, 8h, 10h, 12h, 14h]
+    name: ${{ matrix.espera }} depois
     runs-on: ubuntu-latest
-    environment: agenda-feed
+    environment: agenda-${{ matrix.espera }}
     steps:
-      - run: gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main -f acao=auto
-        env:
-          GH_TOKEN: ${{ github.token }}
-  reel:
-    runs-on: ubuntu-latest
-    environment: agenda-reel
-    steps:
-      - run: gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main -f acao=auto
+      - run: |
+          gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main -f acao=auto
+          gh workflow run comentarios.yml -R "$GITHUB_REPOSITORY" --ref main -f modo=responder
         env:
           GH_TOKEN: ${{ github.token }}

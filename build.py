@@ -236,7 +236,7 @@ def main() -> None:
         f"{urls}\n</urlset>\n",
         encoding="utf-8",
     )
-    regras = "Disallow: /\n" if site.get("prototipo") else "Disallow: /admin/\n"
+    regras = "Disallow: /\n" if site.get("prototipo") else "Disallow: /admin/\nDisallow: /painel/\n"
     (SAIDA / "robots.txt").write_text(
         f"User-agent: *\n{regras}\nSitemap: {site['url']}/sitemap.xml\n", encoding="utf-8"
     )

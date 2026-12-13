@@ -551,11 +551,14 @@ def automatico() -> None:
     """Story a cada rodada (respeitando o intervalo), até 3 posts no feed por dia (9h às 20h)
     e 1 Reel por dia a partir das 17h. Cada etapa é independente: uma falha ou uma pausa
     em uma não impede as outras."""
-    try:
-        publicar("story")
-    except SystemExit as erro:
-        print(f"Story não publicado: {erro}")
     agora = time.gmtime(time.time() - 3 * 3600)  # horário de Brasília
+    if not (8 <= agora.tm_hour <= 22):
+        print("Fora do horário dos stories (8h às 22h).")
+    else:
+        try:
+            publicar("story")
+        except SystemExit as erro:
+            print(f"Story não publicado: {erro}")
     hoje = time.strftime("%Y-%m-%d", agora)
     registro = json.loads(REGISTRO.read_text()) if REGISTRO.exists() else {}
 

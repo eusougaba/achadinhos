@@ -42,6 +42,24 @@ def dizer(msg: str) -> None:
     resumo.append(msg)
 
 
+# ---------------------------------------------------------------- acompanhamento ao vivo (achadoteca.com.br/painel/)
+
+ANCORA = "7cf800f1b674be4da568f1f24c35ed970f11ac82"   # primeiro commit do repositório: os avisos ficam pendurados nele
+RODADA = f"{dt.datetime.now():%Y%m%d-%H%M}"
+
+
+def avisar(passo: str, texto: str, estado: str = "pending") -> None:
+    """Publica o passo atual como status do GitHub, que o painel lê. Nunca derruba a rotina."""
+    try:
+        texto = texto.replace(str(Path.home()), "~").splitlines()[0]
+        subprocess.run(["gh", "api", "-X", "POST", f"repos/eusougaba/achadinhos/statuses/{ANCORA}", "--silent",
+                        "-f", f"state={estado}", "-f", f"context=rotina-pc-{dt.date.today():%Y-%m}",
+                        "-f", f"description={passo}|{texto}"[:150], "-f", f"target_url=https://achadoteca.com.br/painel/#{RODADA}"],
+                       capture_output=True, timeout=20)
+    except Exception:
+        pass
+
+
 def sh(*cmd: str, entrada: str | None = None, ok: bool = True) -> str:
     r = subprocess.run(cmd, cwd=RAIZ, input=entrada, capture_output=True, text=True, encoding="utf-8", errors="replace", env=ENV_UTF8)
     if ok and r.returncode != 0:
@@ -95,9 +113,16 @@ def conferir_precos(painel: Painel) -> None:
     import conferir_links as cl
     itens = cl.ativos()
     dizer(f"Links: conferindo {len(itens)} produtos.")
-    cl.ler(painel.browser.contexts[0], itens, lambda m: print(m, flush=True))
-    for linha in cl.aplicar(itens):
+    avisar("links", f"Abrindo os links: 0 de {len(itens)}")
+
+    def andamento(m: str) -> None:
+        print(m, flush=True)
+        avisar("links", f"Abrindo os links: {m.split()[0].replace('/', ' de ')}")
+    cl.ler(painel.browser.contexts[0], itens, andamento)
+    linhas = cl.aplicar(itens)
+    for linha in linhas:
         dizer(linha)
+    avisar("links", linhas[0])
 
 
 # ---------------------------------------------------------------- garimpo
@@ -115,6 +140,7 @@ def garimpar(painel: Painel, meta: int, max_novos: int) -> None:
     total = sum(cont.values())
     falta = meta - total
     dizer(f"Garimpo: {total} ativos, meta {meta}.")
+    avisar("garimpo", f"{total} produtos no site, meta {meta}" + (": procurando novos" if falta > 0 else ": não precisa de novos hoje"))
     if falta <= 0:
         return
     quero = min(falta, max_novos)
@@ -172,6 +198,18 @@ def garimpar(painel: Painel, meta: int, max_novos: int) -> None:
 # ---------------------------------------------------------------- principal
 
 def main() -> None:
+    try:
+        rotina()
+    except BaseException as erro:
+        if isinstance(erro, SystemExit) and not erro.code:
+            raise
+        motivo = str(erro) or type(erro).__name__
+        resumo.append(f"FALHOU: {motivo}")
+        avisar("falha", motivo, "failure")
+        raise
+
+
+def rotina() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", type=int, default=80)
     ap.add_argument("--max-novos", type=int, default=8)
@@ -181,8 +219,10 @@ def main() -> None:
     a = ap.parse_args()
 
     dizer(f"Rotina Achadoteca {dt.datetime.now():%d/%m/%Y %H:%M}")
+    avisar("inicio", "Rotina começou no PC")
     sh("git", "fetch", "-q", "origin")
     sh("git", "reset", "-q", "--hard", "origin/main")   # sempre parte do estado oficial do GitHub
+    avisar("edge", "Conectando ao Edge e ao painel do Mercado Livre")
     painel = Painel(a.porta)
     try:
         conferir_precos(painel)
@@ -191,6 +231,7 @@ def main() -> None:
     finally:
         painel.fechar()
 
+    avisar("site", "Gerando o site e as imagens dos posts")
     sh(PY, "build.py")
     LOG.parent.mkdir(exist_ok=True)
     antes = LOG.read_text(encoding="utf-8") if LOG.exists() else ""
@@ -200,10 +241,12 @@ def main() -> None:
         sh("git", "commit", "-qm", "Rotina diária: preços e reposição")
         if not a.sem_push:
             sh("git", "pull", "-q", "--rebase", "origin", "main")
+            avisar("envio", "Enviando ao GitHub")
             sh("git", "push", "-q", "origin", "HEAD:main")
             dizer("Enviado ao GitHub; o site, os posts e o Pinterest se atualizam sozinhos.")
     else:
         dizer("Sem mudanças hoje.")
+    avisar("fim", next((l for l in resumo if l.startswith("Links:") and "lidos" in l), "Rotina concluída"), "success")
 
 
 if __name__ == "__main__":
