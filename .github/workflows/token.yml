@@ -36,6 +36,7 @@ jobs:
           echo "::add-mask::$novo"
           dias=$(( $(echo "$resp" | jq -r '.expires_in') / 86400 ))
           echo "Token renovado: vale mais $dias dias."
+          echo "Permissões do token: $(echo "$resp" | jq -c '.permissions // "não informadas"')"
           if [ "$novo" = "$IG_ACCESS_TOKEN" ]; then
             echo "A Meta manteve o mesmo valor; o segredo não precisa mudar."
           elif [ -n "$GH_TOKEN" ]; then
