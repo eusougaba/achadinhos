@@ -24,7 +24,7 @@ body {
   line-height: 1.55;
   font-optical-sizing: auto;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
 :focus-visible { outline: 3px solid var(--ouro-escuro); outline-offset: 2px; border-radius: 4px; }
@@ -49,7 +49,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
 }
 .marca img { height: 40px; width: auto; display: block; }
 @media (max-width: 480px) { .marca img { height: 28px; } }
-@media (max-width: 370px) { .marca img { height: 24px; } }
+@media (max-width: 400px) { .marca img { height: 24px; } }
 .topo__acoes { display: flex; align-items: center; gap: 8px; flex: none; }
 .topo__icone {
   display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
@@ -73,7 +73,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
 .topo__busca input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; font: inherit; color: var(--tinta); outline: none; }
 .topo__busca, .topo__texto, .topo__so-desk { display: none; }
 @media (max-width: 440px) {
-  .topo__acoes { gap: 6px; } .topo__cta { padding: 0 12px; height: 38px; } .topo__cta svg { display: none; }
+  .topo__linha { gap: 8px; } .topo__acoes { gap: 6px; } .topo__cta { padding: 0 10px; height: 38px; } .topo__cta svg { display: none; }
   .topo__icone { width: 38px; height: 38px; }
 }
 @media (max-width: 350px) {
@@ -153,6 +153,9 @@ main { padding: 0 16px 48px; }
 }
 .card .etiqueta, .ranking .etiqueta { --furo: 5px; }
 .etiqueta__preco { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.etiqueta__preco--texto { white-space: normal; line-height: 1.2; }
+.card .etiqueta__preco--texto { font-size: .95rem; }
+@media (max-width: 350px) { .card .etiqueta { padding-left: 22px; padding-right: 6px; } .card .etiqueta__preco { font-size: .95rem; } }
 .etiqueta__de { font-size: .85rem; color: #5A2A00; white-space: nowrap; }
 .etiqueta__off {
   font-size: .8rem; font-weight: 700; color: var(--papel); background: var(--verde);
@@ -305,6 +308,20 @@ main { padding: 0 16px 48px; }
 .rodape__ano { font-size: .85rem; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* blog */
+.blog-grade { display: grid; gap: 14px; }
+@media (min-width: 760px) { .blog-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+.blog-card { display: grid; gap: 6px; align-content: start; padding: 18px 20px; text-decoration: none; background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); }
+.blog-card:hover { border-color: var(--tinta); }
+.blog-card h2, .blog-card h3 { font-size: 1.2rem; line-height: 1.25; }
+.blog-card p { margin: 0; color: var(--apagado); font-size: 1rem; }
+.blog-card time, .artigo__data { color: var(--apagado); font-size: .9rem; }
+.artigo { max-width: 44rem; }
+.artigo__foto { width: 100%; max-height: 360px; object-fit: cover; border-radius: var(--raio); margin: 18px 0; }
+.artigo .texto h3 { font-size: 1.2rem; margin: 1.2em 0 .4em; }
+.artigo table { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
+.artigo th, .artigo td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); }
 
 /* posts do Instagram na home */
 .insta-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }

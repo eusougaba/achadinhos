@@ -52,10 +52,11 @@
   {% endif %}
   {% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script>document.addEventListener('click',function(e){var a=e.target.closest('a[rel~="sponsored"]');if(a&&window.goatcounter&&goatcounter.count){goatcounter.count({path:'clique-loja'+location.pathname,title:'Clique na loja',event:true});}});</script>{% endif %}
+  <script>try{var q=new URLSearchParams(location.search).get('utm_source');if(q)sessionStorage.setItem('origem',q);}catch(e){}</script>
 </head>
 <body>
   <main class="links">
-    <a href="{{ raiz }}"><img class="links__logo" src="{{ raiz }}img/marca/logo-completo.png" alt="{{ site.nome }}" width="480" height="272"></a>
+    <a href="{{ raiz }}"><img class="links__logo" src="{{ raiz }}img/marca/logo-bio.png" alt="{{ site.nome }}" width="480" height="272"></a>
     <p class="links__slogan">{{ site.slogan }}</p>
     {{ aviso() }}
     {% for a in avisos_lojas %}<p class="aviso-preco">{{ a }}</p>{% endfor %}
