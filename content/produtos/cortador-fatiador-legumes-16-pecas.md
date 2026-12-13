@@ -3,8 +3,8 @@ titulo: Cortador Fatiador Ralador De Legumes 16 Peças Mandolin Inox
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_894077-MLA115247245255_072026-O.webp
-preco: 39.77
-preco_antigo: 59.9
+preco: 39.9
+preco_antigo: 54.97
 link_afiliado: https://meli.la/2majLs2
 codigo: EQMTUP-MCV3
 atualizado: '2026-12-12'

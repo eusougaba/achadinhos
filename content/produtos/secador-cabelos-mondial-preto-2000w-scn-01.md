@@ -7,11 +7,12 @@ preco: 99
 preco_antigo: 172.9
 link_afiliado: https://meli.la/14HjXPM
 codigo: EQMTUP-ML3F
+atualizado: '2026-12-12'
 data: '2026-12-12'
 resumo: Secador de Cabelos Mondial Preto 2000W SCN-01 por R$ 99,00, com nota 4.8 e mais de 100 mil vendidos.
 pros:
 - Nota 4.8 e mais de 100 mil unidades vendidas
-- 43% abaixo do preço de referência do anúncio
+- 42% abaixo do preço de referência do anúncio
 - 'Marca conhecida: Mondial'
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas

@@ -3,8 +3,8 @@ titulo: Espelho orgânico de corpo inteiro 90x40 com suporte
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_671705-MLB118351926475_092026-O.webp
-preco: 89.9
-preco_antigo: 199.9
+preco: 74.49
+preco_antigo: 129
 link_afiliado: https://meli.la/23V7joQ
 codigo: EQMTUP-1TEN
 atualizado: '2026-12-12'

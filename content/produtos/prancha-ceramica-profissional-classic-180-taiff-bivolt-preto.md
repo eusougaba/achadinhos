@@ -7,11 +7,12 @@ preco: 115.29
 preco_antigo: 187.9
 link_afiliado: https://meli.la/1utbKsX
 codigo: EQMTUP-2WRB
+atualizado: '2026-12-12'
 data: '2026-12-12'
 resumo: Prancha Cerâmica Profissional Classic 180° Taiff Bivolt Preto por R$ 115,29, com nota 4.8 e mais de 100 mil vendidos.
 pros:
 - Nota 4.8 e mais de 100 mil unidades vendidas
-- 39% abaixo do preço de referência do anúncio
+- 38% abaixo do preço de referência do anúncio
 - 'Marca conhecida: Taiff'
 contras:
 - Confira os ingredientes e a indicação para o seu tipo de pele ou cabelo

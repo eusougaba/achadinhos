@@ -9,10 +9,10 @@ link_afiliado: https://meli.la/2DBRUii
 codigo: EQMTUP-4TRT
 atualizado: '2026-12-12'
 data: '2026-10-26'
-resumo: Óculos De Sol Feminino Oval Blogueira Retro Vintage Y2k Moda por R$ 32,49, com nota 4.8 e mais de 5 mil vendidos.
+resumo: Óculos De Sol Feminino Oval Blogueira Retro Vintage Y2k Moda por R$ 26,99, com nota 4.8 e mais de 5 mil vendidos.
 pros:
 - Nota 4.8 e mais de 5 mil unidades vendidas
-- 35% abaixo do preço de referência do anúncio
+- 45% abaixo do preço de referência do anúncio
 contras:
 - Confira a tabela de medidas antes de escolher o tamanho
 - Cores podem variar um pouco da foto

@@ -8,6 +8,7 @@ link_afiliado: https://meli.la/1EodsXB
 codigo: EQMTUP-WATD
 atualizado: '2026-12-12'
 preco_antigo: 63.5
+ativo: false
 data: '2026-10-17'
 resumo: Kit com 3 cestos organizadores de bambu com forro, para armários e prateleiras.
 pros:

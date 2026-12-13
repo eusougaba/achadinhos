@@ -9,10 +9,10 @@ link_afiliado: https://meli.la/21H3NsL
 codigo: EQMTUP-X7V6
 atualizado: '2026-12-12'
 data: '2026-10-19'
-resumo: Kit Caneta Depiladora Sobrancelha + Batom Depilador Facial por R$ 31,90, com nota 4.7 e mais de 10 mil vendidos.
+resumo: Kit Caneta Depiladora Sobrancelha + Batom Depilador Facial por R$ 29,90, com nota 4.7 e mais de 10 mil vendidos.
 pros:
 - Nota 4.7 e mais de 10 mil unidades vendidas
-- 47% abaixo do preço de referência do anúncio
+- 50% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira os ingredientes e a indicação para o seu tipo de pele ou cabelo

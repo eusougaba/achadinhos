@@ -9,10 +9,10 @@ link_afiliado: https://meli.la/2pUGDp4
 codigo: EQMTUP-WH37
 atualizado: '2026-12-12'
 data: '2026-10-27'
-resumo: Coqueteleira Shaker Academia Compartimento 600ml Creatina por R$ 27,90, com nota 4.9 e mais de 10 mil vendidos.
+resumo: Coqueteleira Shaker Academia Compartimento 600ml Creatina por R$ 28,90, com nota 4.9 e mais de 10 mil vendidos.
 pros:
 - Nota 4.9 e mais de 10 mil unidades vendidas
-- 30% abaixo do preço de referência do anúncio
+- 27% abaixo do preço de referência do anúncio
 contras:
 - Confira no anúncio o tamanho, o peso e a resistência
 - Consulte um profissional se estiver começando a treinar

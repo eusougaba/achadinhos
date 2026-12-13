@@ -3,11 +3,11 @@ titulo: Espelho orgânico Lopazzi 90x40 com moldura e suporte
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_905976-MLA116941277356_092026-O.webp
-preco: 69.9
+preco: 71.99
 link_afiliado: https://meli.la/2nQehYP
 codigo: EQMTUP-5XMT
-atualizado: '2026-10-29'
-ativo: false
+atualizado: '2026-12-12'
+ativo: true
 data: '2026-10-17'
 resumo: Outra opção de espelho orgânico 90x40, agora com moldura, da loja oficial da Lopazzi.
 pros:

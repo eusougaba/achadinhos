@@ -9,10 +9,10 @@ codigo: EQMTUP-HZD9
 atualizado: '2026-12-12'
 preco_antigo: 39
 data: '2026-10-18'
-resumo: Kit Chocalhos e Mordedores Sensoriais para Bebê com 8 Peças por R$ 27,00, com nota 4.9 e mais de 1 mil vendidos.
+resumo: Kit Chocalhos e Mordedores Sensoriais para Bebê com 8 Peças por R$ 25,22, com nota 4.9 e mais de 1 mil vendidos.
 pros:
 - Nota 4.9 e mais de 1 mil unidades vendidas
-- 31% abaixo do preço de referência do anúncio
+- 35% abaixo do preço de referência do anúncio
 - 'Marca conhecida: Mor'
 contras:
 - Confira a faixa de idade e as certificações no anúncio

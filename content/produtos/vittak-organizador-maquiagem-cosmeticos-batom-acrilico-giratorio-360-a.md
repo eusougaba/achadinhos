@@ -8,6 +8,7 @@ preco_antigo: 58.8
 link_afiliado: https://meli.la/2FGVULk
 codigo: EQMTUP-C5DL
 atualizado: '2026-12-12'
+ativo: false
 data: '2026-10-22'
 resumo: Vittak Organizador Maquiagem Cosméticos Batom Acrílico por R$ 47,80, com nota 4.8 e mais de 10 mil vendidos.
 pros:

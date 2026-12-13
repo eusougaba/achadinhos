@@ -1,7 +1,7 @@
 """Rotina diária do Achadoteca, rodando no computador do Marcos (sem gastar tokens).
 
   1. conecta ao Edge já logado no painel de afiliados do Mercado Livre (porta 9222);
-  2. confere o preço de todos os produtos; atualiza e retira os que sumiram ou variaram mais de 60%;
+  2. abre o link de cada produto; corrige o preço e retira os anúncios finalizados, pausados ou apagados;
   3. se o site ficou abaixo da meta, garimpa nas categorias com menos itens e cadastra os melhores;
   4. gera o site, faz commit e envia ao GitHub (o resto é automático lá);
   5. grava um resumo em content/analise/rotina.log.
@@ -14,11 +14,8 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import random
-import re
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 import os
@@ -93,29 +90,14 @@ class Painel:
 # ---------------------------------------------------------------- preços
 
 def conferir_precos(painel: Painel) -> None:
-    lista = json.loads(sh(PY, "scripts/atualizar_precos.py", "lista", "500"))
-    dizer(f"Preços: conferindo {len(lista)} produtos.")
-    resultados: list[dict] = []
-    for i in range(0, len(lista), 20):
-        lote = lista[i:i + 20]
-        saida = painel.rodar(f"AC.precos({json.dumps(lote, ensure_ascii=False)})")
-        if saida.startswith("ERRO"):
-            raise SystemExit(f"Erro no painel: {saida}")
-        resultados += json.loads(saida)
-        painel.checar_acesso()
-        if i + 20 < len(lista):
-            time.sleep(random.uniform(40, 90))  # pausa entre lotes
-    achados = sum(1 for r in resultados if "erro" not in r)
-    if achados == 0:
-        raise SystemExit("Nenhum preço foi lido: o painel mudou ou a busca falhou. Nada foi alterado.")
-    if achados < len(resultados) * 0.5:
-        raise SystemExit(f"Só {achados} de {len(resultados)} achados: parece falha do painel, não vou retirar nada.")
-    saida = sh(PY, "scripts/atualizar_precos.py", entrada=json.dumps(resultados))
-    retirados = [l.strip() for l in saida.splitlines() if "RETIRADO" in l]
-    mudou = re.search(r"(\d+) preço", saida)
-    dizer(f"Preços: {achados} lidos, {mudou.group(1) if mudou else 0} alterados, {len(retirados)} retirados.")
-    for l in retirados:
-        dizer("  " + l)
+    """Abre o link de afiliado de cada produto: é o que a pessoa vê ao clicar (ver scripts/conferir_links.py)."""
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import conferir_links as cl
+    itens = cl.ativos()
+    dizer(f"Links: conferindo {len(itens)} produtos.")
+    cl.ler(painel.browser.contexts[0], itens, lambda m: print(m, flush=True))
+    for linha in cl.aplicar(itens):
+        dizer(linha)
 
 
 # ---------------------------------------------------------------- garimpo
