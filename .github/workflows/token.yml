@@ -20,6 +20,11 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          # confere antes se dá para gravar segredos: assim um token novo nunca se perde
+          if ! date -u +%F | gh secret set RENOVACAO_TESTE -R "$REPO"; then
+            echo "::error::O GH_SECRETS_TOKEN falta, venceu ou não tem a permissão Secrets: Read and write. Nada foi renovado."
+            exit 1
+          fi
           resp=$(curl -sS -G "https://graph.instagram.com/refresh_access_token" \
             --data-urlencode "grant_type=ig_refresh_token" \
             --data-urlencode "access_token=$IG_ACCESS_TOKEN")
