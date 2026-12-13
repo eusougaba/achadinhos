@@ -125,7 +125,7 @@ def mensagem(site_url: str, slug: str, nome: str) -> str:
         inicio = "Aqui está o achadinho: " + (f"{site_url}/produto/{slug}/{UTM}" if slug else f"{site_url}/links/{UTM}")
     return (f"Oi{', ' + nome if nome else ''}! 💛 {inicio}\n\n"
             "É só tocar no botão da loja, na página do produto.\n\n"
-            f"⚠️ {ig_mod.AVISO_PRECO}\n{ig_mod.SELO}. {ig_mod.AVISO_AFILIADO}\n\n"
+            f"⚠️ {ig_mod.AVISO_PRECO}\n\n"
             "Quer receber os próximos antes de todo mundo? O canal de ofertas está no link da bio.")
 
 

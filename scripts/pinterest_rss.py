@@ -90,7 +90,7 @@ def gerar(ativos: list[dict], retirados: list[dict], site: dict, saida: Path, ho
             # o preço fica só na arte, com a data: o texto do pin não se atualiza depois de publicado
             resumo = re.sub(r",? por (?:menos de )?R\$ ?\d[\d.]*(?:,\d{2})?", "", p.get("resumo") or p["titulo"])
             resumo = re.sub(r",? com \d+% de desconto(?: no Pix)?", "", resumo).rstrip(" .,") + "."
-            descricao = _corta(f"{resumo} {chaves} {SELO}. {AVISO_PRECO}", 500)
+            descricao = _corta(f"{resumo} {chaves} {AVISO_PRECO} {SELO}", 500)
             tamanho = (publico / "pin" / f"produto-{p['slug']}.jpg").stat().st_size
             data = format_datetime(dt.datetime.combine(fila[p["slug"]], dt.time(10), dt.timezone.utc))
             xml.append(f"  <item>\n    <title>{escape(_corta(p['titulo'], 100))}</title>\n"

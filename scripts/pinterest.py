@@ -47,18 +47,18 @@ def gerar_csv(produtos: list[dict], listas: list[dict], site: dict, comeco: dt.d
         if tipo == "produto":
             titulo = _corta(f"{x['titulo']}: vale a pena?", 100)
             if x.get("sem_preco"):
-                desc = _corta(f"{x.get('resumo') or x['titulo']} Veja os detalhes, prós e contras no site. Link de afiliado.", 480)
+                desc = _corta(f"{x.get('resumo') or x['titulo']} Veja os detalhes, prós e contras no site. #publi", 480)
             else:
                 preco = f"Por {_brl(x['preco'])}" + (f" (de {_brl(x['preco_antigo'])})" if x.get("desconto") else "")
                 desc = _corta(f"{x.get('resumo') or x['titulo']} {preco}. Veja os detalhes, prós e contras no site. "
-                              f"Preço visto hoje, pode mudar. Link de afiliado.", 480)
+                              f"Preço visto hoje, pode mudar. #publi", 480)
             midia = f"{base}/pin/produto-{x['slug']}.jpg"
             link = f"{base}/produto/{x['slug']}/{UTM}"
             quadro = x["cat"]["nome"]
             chaves = [x["cat"]["nome"], x["lj"]["nome"], "achadinhos", "oferta"] + x["titulo"].split()[:2]
         else:
             titulo = _corta(x["titulo"], 100)
-            desc = _corta(f"{x.get('descricao') or x['titulo']} Veja a lista completa com preços e prós e contras de cada item. Os preços podem mudar. Links de afiliado.", 480)
+            desc = _corta(f"{x.get('descricao') or x['titulo']} Veja a lista completa com preços e prós e contras de cada item. Os preços podem mudar. #publi", 480)
             midia = f"{base}/pin/{x['slug']}.jpg"
             link = f"{base}/lista/{x['slug']}/{UTM}"
             quadro = QUADRO_LISTAS

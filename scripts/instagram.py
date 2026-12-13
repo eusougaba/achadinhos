@@ -31,9 +31,9 @@ REGISTRO = RAIZ / "content" / "instagram-postados.json"
 FEED_POR_DIA = 1   # o alcance vem dos Reels; feed só 1 por dia
 W, H = 1080, 1350
 
-# Avisos que vão em todo post (legenda, arte, vídeo e mensagem): é publicidade e o preço muda.
-SELO = "Publicidade · link de afiliado"
-AVISO_AFILIADO = "Podemos ganhar uma comissão se você comprar pelo link, sem custo extra para você."
+# Marcos pediu só o aviso de preço nos textos (13/12/2026). O "#publi" fica, discreto, porque o Mercado Livre
+# e o CONAR pedem que post com link de afiliado seja identificado como publicidade.
+SELO = "#publi"
 AVISO_PRECO = "O preço e o estoque são da loja e podem mudar a qualquer momento. Vale o que aparecer lá na hora da compra."
 
 
@@ -182,7 +182,7 @@ def gerar_story(p: dict, site: dict, card: Path, destino: Path) -> None:
     img = Image.new("RGB", (1080, 1920), TINTA)
     d = ImageDraw.Draw(img)
     d.text((540, 230), "Achadinho do momento", font=fonte(800, 64), fill=PAPEL, anchor="mm")
-    d.text((540, 305), SELO, font=fonte(600, 38), fill=(201, 205, 214), anchor="mm")
+    d.text((540, 305), f"{p['cat']['nome']} · {p['lj']['nome']}", font=fonte(400, 38), fill=(201, 205, 214), anchor="mm")
     c = Image.open(card).convert("RGB").resize((920, 1150), Image.LANCZOS)
     mascara = Image.new("L", c.size, 0)
     ImageDraw.Draw(mascara).rounded_rectangle([0, 0, *c.size], radius=36, fill=255)
@@ -310,15 +310,14 @@ def legenda(p: dict, site: dict) -> str:
     if p.get("codigo"):
         artigo = "da" if lj["em"].startswith("na") else "do"
         linhas.append(f"🔍 Busque no app {artigo} {lj['nome']}: {p['codigo']}")
-    linhas.insert(1, f"📢 {SELO}")   # no começo: aparece antes do "mais"
-    linhas.insert(3, "💬 Comente QUERO que eu te mando o link no direct!")
+    linhas[1] += f"  {SELO}"   # no começo: aparece antes do "mais"
+    linhas.insert(2, "💬 Comente QUERO que eu te mando o link no direct!")
     linhas.append("🔗 Ou no link da bio: toque na foto deste post")
     if site.get("whatsapp"):
         linhas.append("💬 Receba os achadinhos no WhatsApp: canal no link da bio")
     linhas.append("")
     if not p.get("sem_preco"):
         linhas.append(f"⚠️ Preço visto em {p['visto']:%d/%m}. {AVISO_PRECO}")
-    linhas.append(f"{SELO}. {AVISO_AFILIADO}")
     if p["lj"].get("aviso"):
         linhas.append(p["lj"]["aviso"])
     linhas += ["", " ".join(hashtags(p, site))]
@@ -332,10 +331,11 @@ def legenda_avulso(texto: str) -> str:
     corpo, sep, tags = texto.strip().rpartition("\n\n#")
     if not sep:
         corpo, tags = texto.strip(), ""
-    if "afiliado" not in corpo.lower():
-        corpo += f"\n\n{SELO}. {AVISO_AFILIADO}"
+    if SELO not in corpo:
+        primeira, quebra, resto = corpo.partition("\n")
+        corpo = f"{primeira}  {SELO}{quebra}{resto}"
     if "podem mudar" not in corpo.lower():
-        corpo += f"\n{AVISO_PRECO}"
+        corpo += f"\n\n⚠️ {AVISO_PRECO}"
     return corpo + (f"\n\n#{tags}" if tags else "")
 
 

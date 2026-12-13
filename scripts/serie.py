@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from PIL import Image, ImageDraw  # noqa: E402
 from scripts.instagram import (  # noqa: E402
-    APAGADO, AVISO_AFILIADO, AVISO_PRECO, SELO, preco_visto, FUNDO, LARANJA, MARCA, PAPEL, RAIZ, REGISTRO, TINTA, brl, carregar_foto, endereco_curto, fonte, parecido, quebrar)
+    APAGADO, AVISO_PRECO, SELO, preco_visto, FUNDO, LARANJA, MARCA, PAPEL, RAIZ, REGISTRO, TINTA, brl, carregar_foto, endereco_curto, fonte, parecido, quebrar)
 
 FORMATOS = ["preco", "duelo", "notas"]
 DESEMPENHO = RAIZ / "content" / "analise" / "formatos.json"   # gravado pela análise semanal
@@ -131,7 +131,6 @@ def tela_gancho(gancho: str, apoio: str, itens: list[dict]) -> Image.Image:
     img, d = _tela(escura=True)
     y = _centro(d, 290, gancho, fonte(800, 104), PAPEL)
     _centro(d, y + 20, apoio, fonte(600, 50), LARANJA, 2)
-    _aviso(d, 945, SELO, (201, 205, 214))
     n = len(itens)
     lado = (L - 120 - 30 * (n - 1)) // n
     topo = 1000
@@ -179,8 +178,7 @@ def tela_final(chamada: str, site: dict) -> Image.Image:
     logo.thumbnail((190, 190), Image.LANCZOS)
     img.paste(logo, ((L - logo.width) // 2, y + 60), logo)
     d.text((L // 2, y + 300), "@" + endereco_curto(site), font=fonte(600, 44), fill=PAPEL, anchor="mm")
-    _aviso(d, y + 380, SELO, (201, 205, 214))
-    _aviso(d, y + 426, "Preços podem mudar a qualquer momento", (201, 205, 214))
+    _aviso(d, y + 390, "Preços podem mudar a qualquer momento", (201, 205, 214))
     return img
 
 
@@ -215,10 +213,10 @@ def roteiro(formato: str, cat: str, itens: list[dict], site: dict) -> tuple[str,
 def legenda(formato: str, cat: str, gancho: str, itens: list[dict], dia: dt.date) -> str:
     acao = {"preco": "💾 Salva pra comprar depois", "duelo": "💬 Comenta 1 ou 2: qual você levaria?",
             "notas": "💾 Salva pra lembrar na hora de comprar"}[formato]
-    linhas = [gancho, f"📢 {SELO}", ""]
+    linhas = [f"{gancho}  {SELO}", ""]
     linhas += [f"{i}. {p['titulo']}: {brl(p['preco'])}" for i, p in enumerate(itens, 1)]
     linhas += ["", acao, "📲 Comenta QUERO que eu te mando os links no direct", "🔗 Ou no link da bio", "",
-               f"⚠️ Preços vistos no Mercado Livre em {dia:%d/%m}. {AVISO_PRECO}", f"{SELO}. {AVISO_AFILIADO}", "", HASHTAGS[cat]]
+               f"⚠️ Preços vistos no Mercado Livre em {dia:%d/%m}. {AVISO_PRECO}", "", HASHTAGS[cat]]
     return "\n".join(linhas)
 
 
