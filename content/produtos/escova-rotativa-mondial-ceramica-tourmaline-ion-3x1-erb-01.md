@@ -7,7 +7,7 @@ preco: 139.99
 preco_antigo: 299
 link_afiliado: https://meli.la/2FwQs7S
 codigo: EQMTUP-HE4V
-atualizado: '2026-12-12'
+atualizado: '2026-12-13'
 data: '2026-10-28'
 resumo: Escova Rotativa Mondial Ceramica Tourmaline Ion 3x1 Erb-01 por R$ 139,99, com nota 4.7 e mais de 100 mil vendidos.
 pros:

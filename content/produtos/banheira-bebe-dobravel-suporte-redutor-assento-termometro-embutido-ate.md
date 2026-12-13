@@ -8,7 +8,7 @@ preco_antigo: 499.9
 link_afiliado: https://meli.la/2vbNJYH
 codigo: EQMTUP-T8XN
 ativo: true
-atualizado: '2026-12-12'
+atualizado: '2026-12-13'
 data: '2026-10-29'
 resumo: Banheira Bebê Dobrável Com Suporte Redutor Assento E por R$ 379,04, com nota 4.9 e mais de 1 mil vendidos.
 pros:

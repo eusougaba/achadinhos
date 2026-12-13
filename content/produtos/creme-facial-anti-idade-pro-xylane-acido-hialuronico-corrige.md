@@ -3,17 +3,15 @@ titulo: Creme Facial Anti-idade, com PRO-XYLANE e Ácido Hialurônico, Corrige R
 categoria: beleza
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_728773-MLA110115807244_042026-O.webp
-preco: 107.38
-preco_antigo: 118
+preco: 118
 link_afiliado: https://meli.la/26FD2zK
 codigo: EQMTUP-WFKZ
-atualizado: '2026-12-12'
+atualizado: '2026-12-13'
 ativo: true
 data: '2026-10-27'
-resumo: Creme Facial Anti-idade, com PRO-XYLANE e Ácido Hialurônico, por R$ 107,38, com nota 4.8 e mais de 50 mil vendidos.
+resumo: Creme Facial Anti-idade, com PRO-XYLANE e Ácido Hialurônico, por R$ 118,00, com nota 4.8 e mais de 50 mil vendidos.
 pros:
 - Nota 4.8 e mais de 50 mil unidades vendidas
-- 9% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira os ingredientes e a indicação para o seu tipo de pele ou cabelo
