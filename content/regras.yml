@@ -42,7 +42,7 @@ garimpo_foco: [beleza, moda]
 bloquear: [infantil, micanga, beads, crianca, bebe, masculin, brinquedo, pelucia]
 
 # quem responde um story pedindo o link ("quero", "link", "preço") recebe a página do produto por mensagem
-responder_stories: false
+responder_stories: true
 
 # foco do site: mulher e beleza. Peso maior = a categoria tem que ter mais produtos que as outras
 pesos_categoria: {beleza: 3, moda: 2.5, casa: 1.5}
