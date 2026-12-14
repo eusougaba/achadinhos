@@ -56,7 +56,9 @@ def abrir_edge(porta: int) -> None:
 
     if aberto():
         return
-    subprocess.Popen(["cmd", "/c", str(RAIZ / "iniciar_edge.bat")], cwd=RAIZ)
+    # sem herdar a saída: senão o Edge prende o rotina_local.out e a rotina do dia seguinte nem começa
+    subprocess.Popen(["cmd", "/c", str(RAIZ / "iniciar_edge.bat")], cwd=RAIZ,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(60):
         time.sleep(1)
         if aberto():
