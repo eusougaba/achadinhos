@@ -315,5 +315,19 @@
   "story:secador-cabelos-style-azul-tiffany-2000w-taiff-azul": {
     "midia": "18187405570437642",
     "data": "2026-12-14 19:06"
+  },
+  "story:tenis-feminino-ortopedico-caminhada-academia-corrida-fitness": {
+    "midia": "18042458969848472",
+    "data": "2026-12-14 21:06"
+  },
+  "reel:serie-2026-12-14-notas": {
+    "midia": "18173689426473549",
+    "data": "2026-12-14 21:07",
+    "formato": "notas",
+    "slugs": [
+      "secador-taiff-tourmaline-ion-2100w-alta-performance-preto",
+      "secador-cabelos-style-azul-tiffany-2000w-taiff-azul",
+      "principia-protetor-solar-facial-ps-01-fps60"
+    ]
   }
 }
