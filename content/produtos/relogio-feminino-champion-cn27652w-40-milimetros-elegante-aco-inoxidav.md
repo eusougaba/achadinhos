@@ -3,16 +3,16 @@ titulo: Kit Relógio Feminino Champion CN27652W 40 Milímetros Elegante em Aço 
 categoria: moda
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_617134-MLA119264720075_102026-O.webp
-preco: 205.55
+preco: 223.42
 preco_antigo: 399
 link_afiliado: https://meli.la/2tYQhZD
 codigo: EQMTUP-4AD5
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 data: '2026-12-12'
-resumo: Kit Relógio Feminino Champion CN27652W 40 Milímetros Elegante por R$ 205,55, com nota 4.8 e mais de 10 mil vendidos.
+resumo: Kit Relógio Feminino Champion CN27652W 40 Milímetros Elegante por R$ 223,42, com nota 4.8 e mais de 10 mil vendidos.
 pros:
 - Nota 4.8 e mais de 10 mil unidades vendidas
-- 48% abaixo do preço de referência do anúncio
+- 44% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira a tabela de medidas antes de escolher o tamanho

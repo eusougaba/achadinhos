@@ -7,7 +7,7 @@ preco: 74.9
 preco_antigo: 119.9
 link_afiliado: https://meli.la/1oU6DnZ
 codigo: EQMTUP-XSN5
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 data: '2026-12-12'
 resumo: Parafusadeira Furadeira The Black Tools TB12A 3/8 a Bateria por R$ 74,90, com nota 4.8 e mais de 250 mil vendidos.
 pros:

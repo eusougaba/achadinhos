@@ -3,11 +3,11 @@ titulo: Basic Whey Growth Supplements 1 kg sabor morango
 categoria: esporte
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_670198-MLB110985378123_042026-O.webp
-preco: 69.9
+preco: 74.9
 preco_antigo: 104.9
 link_afiliado: https://meli.la/2JnozGN
 codigo: EQMTUP-FHXL
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 data: '2026-10-17'
 resumo: Whey de 1 kg da Growth por menos de R$ 73, vendido pela loja oficial da marca.
 pros:

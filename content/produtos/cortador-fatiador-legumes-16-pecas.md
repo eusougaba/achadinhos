@@ -7,7 +7,7 @@ preco: 39.9
 preco_antigo: 54.97
 link_afiliado: https://meli.la/2majLs2
 codigo: EQMTUP-MCV3
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 data: '2026-10-17'
 resumo: Fatiador e ralador de legumes com 16 peças em inox, para picar tudo em segundos.
 pros:

@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_661969-MLA96768245047_102025-O.webp
 preco: 31.9
 link_afiliado: https://meli.la/1YwMaFr
 codigo: EQMTUP-WS3A
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 ativo: true
 preco_antigo: 59.9
 data: '2026-10-25'

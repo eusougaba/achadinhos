@@ -7,7 +7,7 @@ preco: 69.93
 preco_antigo: 99.9
 link_afiliado: https://meli.la/2BM8qYz
 codigo: EQMTUP-E0T5
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 data: '2026-10-29'
 resumo: Tênis Feminino Ortopédico Caminhada Academia Corrida Fitness por R$ 69,93, com nota 4.8 e mais de 50 mil vendidos.
 pros:

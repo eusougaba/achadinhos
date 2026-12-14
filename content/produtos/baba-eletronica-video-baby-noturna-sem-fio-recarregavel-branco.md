@@ -7,7 +7,7 @@ preco: 212.82
 preco_antigo: 719
 link_afiliado: https://meli.la/2BmCQkU
 codigo: EQMTUP-N98N
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 ativo: true
 data: '2026-10-28'
 resumo: Babá Eletrônica Video Baby Noturna Sem Fio Recarregável por R$ 212,82, com nota 4.9 e mais de 10 mil vendidos.

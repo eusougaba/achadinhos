@@ -7,7 +7,7 @@ preco: 75.66
 preco_antigo: 149
 link_afiliado: https://meli.la/1GbPpgj
 codigo: EQMTUP-RY6W
-atualizado: '2026-12-13'
+atualizado: '2026-12-14'
 ativo: true
 data: '2026-10-20'
 resumo: Fone De Ouvido Headphone Dapon H02d Bluetooth 5.1 Over-ear 22 por R$ 75,66, com nota 4.9 e mais de 10 mil vendidos.
