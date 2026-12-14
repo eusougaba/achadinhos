@@ -37,6 +37,33 @@ for _f in (sys.stdout, sys.stderr):
         pass
 
 
+FEITA = RAIZ / ".rotina-ok"   # data da última rotina completa neste PC
+
+
+def ja_rodou_hoje() -> bool:
+    return FEITA.exists() and FEITA.read_text().strip() == f"{dt.date.today():%Y-%m-%d}"
+
+
+def abrir_edge(porta: int) -> None:
+    """Abre o Edge da rotina minimizado, só se ele ainda não estiver aberto."""
+    import socket
+    import time
+
+    def aberto() -> bool:
+        with socket.socket() as s:
+            s.settimeout(1)
+            return s.connect_ex(("127.0.0.1", porta)) == 0
+
+    if aberto():
+        return
+    subprocess.Popen(["cmd", "/c", str(RAIZ / "iniciar_edge.bat")], cwd=RAIZ)
+    for _ in range(60):
+        time.sleep(1)
+        if aberto():
+            time.sleep(5)   # tempo de carregar o painel
+            return
+
+
 def dizer(msg: str) -> None:
     print(msg, flush=True)
     resumo.append(msg)
@@ -216,13 +243,18 @@ def rotina() -> None:
     ap.add_argument("--porta", type=int, default=9222)
     ap.add_argument("--so-precos", action="store_true")
     ap.add_argument("--sem-push", action="store_true")
+    ap.add_argument("--se-faltou", action="store_true", help="não faz nada se a rotina de hoje já terminou")
     a = ap.parse_args()
+    if a.se_faltou and ja_rodou_hoje():
+        print(f"{dt.datetime.now():%d/%m %H:%M} a rotina de hoje já terminou; nada a fazer.")
+        return
 
     dizer(f"Rotina Achadoteca {dt.datetime.now():%d/%m/%Y %H:%M}")
     avisar("inicio", "Rotina começou no PC")
     sh("git", "fetch", "-q", "origin")
     sh("git", "reset", "-q", "--hard", "origin/main")   # sempre parte do estado oficial do GitHub
     avisar("edge", "Conectando ao Edge e ao painel do Mercado Livre")
+    abrir_edge(a.porta)
     painel = Painel(a.porta)
     try:
         conferir_precos(painel)
@@ -247,6 +279,7 @@ def rotina() -> None:
     else:
         dizer("Sem mudanças hoje.")
     avisar("fim", next((l for l in resumo if l.startswith("Links:") and "lidos" in l), "Rotina concluída"), "success")
+    FEITA.write_text(f"{dt.date.today():%Y-%m-%d}\n")
 
 
 if __name__ == "__main__":

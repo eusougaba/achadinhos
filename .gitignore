@@ -2,3 +2,4 @@ public/
 __pycache__/
 .venv/
 rotina_local.out
+.rotina-ok
