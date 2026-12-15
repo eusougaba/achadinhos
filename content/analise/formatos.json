@@ -10,6 +10,24 @@
   },
   "produto": {
     "posts": 1,
+    "alcance": 3,
+    "salvos": 0,
+    "envios": 0,
+    "comentarios": 0,
+    "segundos": 4.656,
+    "alcance_medio": 3.0
+  },
+  "duelo": {
+    "posts": 1,
+    "alcance": 1,
+    "salvos": 0,
+    "envios": 0,
+    "comentarios": 0,
+    "segundos": 1.434,
+    "alcance_medio": 1.0
+  },
+  "notas": {
+    "posts": 1,
     "alcance": 0,
     "salvos": 0,
     "envios": 0,
