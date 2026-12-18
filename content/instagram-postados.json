@@ -383,5 +383,19 @@
   "relogio-feminino-champion-digital-42-milimetros-display-espelhado-led": {
     "midia": "18119988836038088",
     "data": "2026-12-18 17:30"
+  },
+  "story:depilador-philco-aqua-deluxe-plus-pdp02r-cor-branco-rosa": {
+    "midia": "17943007713406331",
+    "data": "2026-12-18 21:18"
+  },
+  "reel:serie-2026-12-18-preco": {
+    "midia": "18163636351516111",
+    "data": "2026-12-18 21:18",
+    "formato": "preco",
+    "slugs": [
+      "bolsa-feminina-esportiva-transversal-blogueira-fitness-academia-chavei",
+      "sandalia-feminina-elastico-ortopedica-anatomica-confort",
+      "oculos-sol-feminino-oval-blogueira-retro-vintage-y2k-moda"
+    ]
   }
 }
