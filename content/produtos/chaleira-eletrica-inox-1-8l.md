@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_944898-MLA117076737007_092026-O.webp
 preco: 41.9
 link_afiliado: https://meli.la/1Q8NLNW
 codigo: EQMTUP-FUC0
-atualizado: '2026-12-14'
+atualizado: '2026-12-19'
 preco_antigo: 59.9
 data: '2026-10-17'
 resumo: Chaleira elétrica de inox com 1,8 litro e desligamento automático, por menos de R$ 40.

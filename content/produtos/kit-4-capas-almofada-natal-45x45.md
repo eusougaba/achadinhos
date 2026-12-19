@@ -7,6 +7,7 @@ preco: 48.9
 link_afiliado: https://meli.la/17v2q1S
 codigo: EQMTUP-QRHR
 atualizado: '2026-12-14'
+ativo: false
 data: '2026-10-17'
 resumo: Quatro capas de almofada 45x45 com estampas de Natal em vermelho, para decorar a sala gastando pouco.
 pros:

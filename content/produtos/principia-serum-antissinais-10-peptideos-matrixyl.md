@@ -8,6 +8,7 @@ link_afiliado: https://meli.la/2XwUHHm
 codigo: EQMTUP-SAHF
 atualizado: '2026-12-14'
 preco_antigo: 69.9
+ativo: false
 data: '2026-10-19'
 resumo: Principia Sérum Antissinais 10% Peptídeos Matrixyl. por R$ 35,00, com nota 4.8 e mais de 10 mil vendidos.
 pros:

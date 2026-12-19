@@ -3,16 +3,16 @@ titulo: Secador De Cabelos Motor Ac Profissional Easy 1700w Taiff Preto
 categoria: beleza
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_933594-MLB120587841464_112026-O.webp
-preco: 170.2
-preco_antigo: 349
+preco: 189.92
+preco_antigo: 249.9
 link_afiliado: https://meli.la/2LvaaGg
 codigo: EQMTUP-R36W
-atualizado: '2026-12-14'
+atualizado: '2026-12-19'
 data: '2026-12-12'
-resumo: Secador De Cabelos Motor Ac Profissional Easy 1700w Taiff por R$ 170,20, com nota 4.9 e mais de 50 mil vendidos.
+resumo: Secador De Cabelos Motor Ac Profissional Easy 1700w Taiff por R$ 189,92, com nota 4.9 e mais de 50 mil vendidos.
 pros:
 - Nota 4.9 e mais de 50 mil unidades vendidas
-- 51% abaixo do preço de referência do anúncio
+- 24% abaixo do preço de referência do anúncio
 - 'Marca conhecida: Taiff'
 contras:
 - Confira os ingredientes e a indicação para o seu tipo de pele ou cabelo

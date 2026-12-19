@@ -3,16 +3,16 @@ titulo: Bolsa Feminina Esportiva Transversal Blogueira Fitness Para Academia Com
 categoria: moda
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_600328-MLA99626318615_112025-O.webp
-preco: 55.99
+preco: 79.99
 preco_antigo: 89.99
 link_afiliado: https://meli.la/2Vcxmqp
 codigo: EQMTUP-JZSN
-atualizado: '2026-12-14'
+atualizado: '2026-12-19'
 data: '2026-10-22'
-resumo: Bolsa Feminina Esportiva Transversal Blogueira Fitness Para por R$ 55,99, com nota 4.8 e mais de 10 mil vendidos.
+resumo: Bolsa Feminina Esportiva Transversal Blogueira Fitness Para por R$ 79,99, com nota 4.8 e mais de 10 mil vendidos.
 pros:
 - Nota 4.8 e mais de 10 mil unidades vendidas
-- 37% abaixo do preço de referência do anúncio
+- 11% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira a tabela de medidas antes de escolher o tamanho

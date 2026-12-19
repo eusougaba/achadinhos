@@ -3,17 +3,16 @@ titulo: Bolsas Maternidade Média E Pequena Personalizada Com Nome Rose Linho
 categoria: bebes
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_664245-MLB109637015218_042026-O.webp
-preco: 111.79
+preco: 182.4
 preco_antigo: 192
 link_afiliado: https://meli.la/1JvNyg8
 codigo: EQMTUP-S33E
-atualizado: '2026-12-14'
+atualizado: '2026-12-19'
 ativo: true
 data: '2026-10-22'
-resumo: Bolsas Maternidade Média E Pequena Personalizada Com Nome por R$ 111,79, com nota 4.9 e mais de 10 mil vendidos.
+resumo: Bolsas Maternidade Média E Pequena Personalizada Com Nome por R$ 182,40, com nota 4.9 e mais de 10 mil vendidos.
 pros:
 - Nota 4.9 e mais de 10 mil unidades vendidas
-- 41% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira a faixa de idade e as certificações no anúncio

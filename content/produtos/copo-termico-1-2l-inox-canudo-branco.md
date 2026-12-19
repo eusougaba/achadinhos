@@ -7,6 +7,7 @@ preco: 52.99
 link_afiliado: https://meli.la/2DA33PT
 codigo: EQMTUP-VRWE
 atualizado: '2026-12-14'
+ativo: false
 data: '2026-10-17'
 resumo: Copo térmico gigante de 1,2 litro em inox, com tampa e canudo de inox.
 pros:

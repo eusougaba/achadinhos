@@ -3,16 +3,16 @@ titulo: Cadeira de Refeição Portátil Cosco Kids, Pop, Cinza
 categoria: bebes
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_993125-MLA99895201587_112025-O.webp
-preco: 193.03
+preco: 209.61
 preco_antigo: 239
 link_afiliado: https://meli.la/3134u4e
 codigo: EQMTUP-XBLQ
-atualizado: '2026-12-14'
+atualizado: '2026-12-19'
 data: '2026-12-12'
-resumo: Cadeira de Refeição Portátil Cosco Kids, Pop, Cinza por R$ 193,03, com nota 4.9 e mais de 10 mil vendidos.
+resumo: Cadeira de Refeição Portátil Cosco Kids, Pop, Cinza por R$ 209,61, com nota 4.9 e mais de 10 mil vendidos.
 pros:
 - Nota 4.9 e mais de 10 mil unidades vendidas
-- 19% abaixo do preço de referência do anúncio
+- 12% abaixo do preço de referência do anúncio
 contras:
 - Confira a faixa de idade e as certificações no anúncio
 - Compare a segurança com o uso que você pretende

@@ -3,11 +3,11 @@ titulo: Kit 12 Utensílios De Cozinha Em Silicone Com Cabo De Madeira Aristus
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_646397-MLA99585880706_122025-O.webp
-preco: 38.99
+preco: 43.67
 preco_antigo: 45.97
 link_afiliado: https://meli.la/16nMwge
 codigo: EQMTUP-27V0
-atualizado: '2026-12-14'
+atualizado: '2026-12-19'
 data: '2026-10-17'
 resumo: Kit com 12 utensílios de silicone com cabo de madeira que não riscam as panelas.
 pros:
