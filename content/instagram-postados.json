@@ -421,5 +421,18 @@
   "story:oculos-sol-feminino-oval-blogueira-retro-vintage-y2k-moda": {
     "midia": "18114375995280244",
     "data": "2026-12-19 18:21"
+  },
+  "story:principia-protetor-solar-facial-ps-01-fps60": {
+    "midia": "18175803142464683",
+    "data": "2026-12-19 20:06"
+  },
+  "reel:serie-2026-12-19-duelo": {
+    "midia": "17948591403376205",
+    "data": "2026-12-19 20:07",
+    "formato": "duelo",
+    "slugs": [
+      "tenis-masculino-feminino-delta-122-olympikus-preto-chumbo-liso",
+      "chinelo-feminina-moleca-strass-brilhosa-macia-papete-flat"
+    ]
   }
 }
