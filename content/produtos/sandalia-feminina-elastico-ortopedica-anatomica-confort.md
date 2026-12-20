@@ -7,7 +7,7 @@ preco: 44.35
 preco_antigo: 77.8
 link_afiliado: https://meli.la/2SJxyuj
 codigo: EQMTUP-RVBH
-atualizado: '2026-12-19'
+atualizado: '2026-12-20'
 data: '2026-10-29'
 resumo: Sandália Feminina Elástico Ortopédica Anatômica Confort por R$ 44,35, com nota 4.8 e mais de 10 mil vendidos.
 pros:

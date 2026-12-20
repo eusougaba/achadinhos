@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_878110-MLB113073841730_072026-O.webp
 preco: 39.5
 link_afiliado: https://meli.la/1bcfvf3
 codigo: EQMTUP-CHVB
-atualizado: '2026-12-19'
+atualizado: '2026-12-20'
 preco_antigo: 59.9
 data: '2026-10-17'
 resumo: Caixa Caixinha De Som Bluetooth Pendrive Fm Sd Portátil 20w por R$ 39,50, com nota 4.6 e mais de 50 mil vendidos.

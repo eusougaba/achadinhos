@@ -3,17 +3,17 @@ titulo: Banheira Bebê Dobrável Com Suporte Redutor Assento E Termômetro Embut
 categoria: bebes
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_602628-MLA113153790543_062026-O.webp
-preco: 399.9
+preco: 367.57
 preco_antigo: 499.9
 link_afiliado: https://meli.la/2vbNJYH
 codigo: EQMTUP-T8XN
 ativo: true
-atualizado: '2026-12-19'
+atualizado: '2026-12-20'
 data: '2026-10-29'
-resumo: Banheira Bebê Dobrável Com Suporte Redutor Assento E por R$ 399,90, com nota 4.9 e mais de 1 mil vendidos.
+resumo: Banheira Bebê Dobrável Com Suporte Redutor Assento E por R$ 367,57, com nota 4.9 e mais de 1 mil vendidos.
 pros:
 - Nota 4.9 e mais de 1 mil unidades vendidas
-- 20% abaixo do preço de referência do anúncio
+- 26% abaixo do preço de referência do anúncio
 contras:
 - Confira a faixa de idade e as certificações no anúncio
 - Compare a segurança com o uso que você pretende

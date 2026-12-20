@@ -3,12 +3,11 @@ titulo: Risqué Kit Com 15 Esmaltes Hipoalergênicos 8ml Cores Variadas
 categoria: beleza
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_981657-MLB95595621137_102025-O.webp
-preco: 69.9
+preco: 78.8
 link_afiliado: https://meli.la/2MonKeu
 codigo: EQMTUP-3Z8H
-atualizado: '2026-12-19'
+atualizado: '2026-12-20'
 ativo: true
-preco_antigo: 77.9
 data: '2026-10-17'
 resumo: Kit com 15 esmaltes Risqué hipoalergênicos de 8 ml, cores variadas.
 pros:

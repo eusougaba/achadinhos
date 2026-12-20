@@ -8,7 +8,7 @@ preco_antigo: 259.9
 link_afiliado: https://meli.la/2cY1X5b
 codigo: EQMTUP-8BU8
 ativo: true
-atualizado: '2026-12-19'
+atualizado: '2026-12-20'
 data: '2026-10-29'
 resumo: Banheira Bebe Dobrável Mais Almofada Flutuante Termometro por R$ 162,00, com nota 4.9 e mais de 1 mil vendidos.
 pros:
