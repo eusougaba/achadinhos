@@ -466,5 +466,19 @@
   "story:removedor-fiapos-eletrico-recarregavel-roupas-verde-127-220v": {
     "midia": "18123975685794002",
     "data": "2026-12-20 18:29"
+  },
+  "story:caneta-depiladora-sobrancelha-batom-depilador-facial-eletrico-recarreg": {
+    "midia": "18127285496584723",
+    "data": "2026-12-20 20:29"
+  },
+  "reel:serie-2026-12-20-notas": {
+    "midia": "18363886222173988",
+    "data": "2026-12-20 20:30",
+    "formato": "notas",
+    "slugs": [
+      "tenis-feminino-ortopedico-caminhada-academia-corrida-fitness",
+      "relogio-feminino-champion-cn27652w-40-milimetros-elegante-aco-inoxidav",
+      "tenis-feminino-olympikus-delta-122"
+    ]
   }
 }
