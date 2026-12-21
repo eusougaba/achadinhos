@@ -9,24 +9,33 @@
     "alcance_medio": 4.5
   },
   "produto": {
-    "posts": 1,
-    "alcance": 3,
+    "posts": 2,
+    "alcance": 7,
     "salvos": 0,
     "envios": 0,
     "comentarios": 0,
-    "segundos": 4.656,
-    "alcance_medio": 3.0
+    "segundos": 6.05,
+    "alcance_medio": 3.5
   },
   "duelo": {
-    "posts": 1,
+    "posts": 2,
+    "alcance": 2,
+    "salvos": 0,
+    "envios": 0,
+    "comentarios": 0,
+    "segundos": 1.889,
+    "alcance_medio": 1.0
+  },
+  "notas": {
+    "posts": 3,
     "alcance": 1,
     "salvos": 0,
     "envios": 0,
     "comentarios": 0,
-    "segundos": 1.434,
-    "alcance_medio": 1.0
+    "segundos": 0.695,
+    "alcance_medio": 0.3
   },
-  "notas": {
+  "preco": {
     "posts": 1,
     "alcance": 0,
     "salvos": 0,
