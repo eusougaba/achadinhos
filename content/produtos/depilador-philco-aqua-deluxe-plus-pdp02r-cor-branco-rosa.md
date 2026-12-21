@@ -7,7 +7,7 @@ preco: 161.82
 preco_antigo: 216.71
 link_afiliado: https://meli.la/1iZHhYN
 codigo: EQMTUP-8E7A
-atualizado: '2026-12-20'
+atualizado: '2026-12-21'
 data: '2026-10-27'
 resumo: Depilador Philco Aqua Deluxe Plus Pdp02r Cor Branco/Rosa por R$ 161,82, com nota 4.8 e mais de 10 mil vendidos.
 pros:
