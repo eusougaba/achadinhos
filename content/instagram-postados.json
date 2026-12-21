@@ -512,5 +512,19 @@
   "story:faqueiro-tramontina-buzios-24-pecas": {
     "midia": "17880750411585086",
     "data": "2026-12-21 18:59"
+  },
+  "story:panela-pressao-eletrica-kian-5l-inox": {
+    "midia": "17985089244138535",
+    "data": "2026-12-21 20:55"
+  },
+  "reel:serie-2026-12-21-preco": {
+    "midia": "17962603968302588",
+    "data": "2026-12-21 20:55",
+    "formato": "preco",
+    "slugs": [
+      "mascara-cilios-boca-rosa-preto-efeito-volume-longa-duracao",
+      "serum-facial-principia-mix-01-uso-noturno-todos-os",
+      "caneta-depiladora-sobrancelha-batom-depilador-facial-eletrico-recarreg"
+    ]
   }
 }
