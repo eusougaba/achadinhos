@@ -3,16 +3,16 @@ titulo: Jogo Kit de Ferramentas Manuais Chave Catraca 1/2 8 a 32mm BCS022 The Bl
 categoria: ferramentas
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_680576-MLA113460946830_072026-O.webp
-preco: 139.9
+preco: 159.99
 preco_antigo: 279.9
 link_afiliado: https://meli.la/2n8maDF
 codigo: EQMTUP-5VK6
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 data: '2026-12-12'
-resumo: Jogo Kit de Ferramentas Manuais Chave Catraca 1/2 8 a 32mm por R$ 139,90, com nota 4.9 e mais de 50 mil vendidos.
+resumo: Jogo Kit de Ferramentas Manuais Chave Catraca 1/2 8 a 32mm por R$ 159,99, com nota 4.9 e mais de 50 mil vendidos.
 pros:
 - Nota 4.9 e mais de 50 mil unidades vendidas
-- 50% abaixo do preço de referência do anúncio
+- 42% abaixo do preço de referência do anúncio
 - 'Marca conhecida: Black Tools'
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas

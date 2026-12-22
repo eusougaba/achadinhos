@@ -7,7 +7,7 @@ preco: 132.99
 preco_antigo: 229.99
 link_afiliado: https://meli.la/1TRwo9m
 codigo: EQMTUP-DJ9F
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 data: '2026-12-20'
 resumo: Tênis Feminino Olympikus Delta 122 por R$ 132,99, com nota 4.9 e mais de 100 mil vendidos.
 pros:

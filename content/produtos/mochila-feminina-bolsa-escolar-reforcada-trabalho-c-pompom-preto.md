@@ -7,7 +7,7 @@ preco: 41.99
 preco_antigo: 49.99
 link_afiliado: https://meli.la/2QoeKGz
 codigo: EQMTUP-B6QF
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 data: '2026-12-12'
 resumo: Mochila Feminina Bolsa Escolar Reforçada Trabalho C/ Pompom por R$ 41,99, com nota 4.8 e mais de 10 mil vendidos.
 pros:

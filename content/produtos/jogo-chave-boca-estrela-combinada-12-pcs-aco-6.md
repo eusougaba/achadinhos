@@ -3,16 +3,16 @@ titulo: Jogo De Chave Boca E Estrela Combinada 12 Pçs Aço 6-22 Mm Cromada Prof
 categoria: ferramentas
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_610242-MLA107057310600_022026-O.webp
-preco: 62.9
+preco: 64.98
 preco_antigo: 109.9
 link_afiliado: https://meli.la/1aT6EzT
 codigo: EQMTUP-1M9E
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 data: '2026-10-17'
-resumo: Jogo De Chave Boca E Estrela Combinada 12 Pçs Aço 6-22 Mm por R$ 62,90, com nota 4.8 e mais de 10 mil vendidos.
+resumo: Jogo De Chave Boca E Estrela Combinada 12 Pçs Aço 6-22 Mm por R$ 64,98, com nota 4.8 e mais de 10 mil vendidos.
 pros:
 - Nota 4.8 e mais de 10 mil unidades vendidas
-- 42% abaixo do preço de referência do anúncio
+- 40% abaixo do preço de referência do anúncio
 - 'Marca conhecida: Black Tools'
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas

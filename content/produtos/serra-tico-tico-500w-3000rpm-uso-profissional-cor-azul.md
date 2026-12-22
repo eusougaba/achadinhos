@@ -3,13 +3,14 @@ titulo: Serra Tico Tico 500w 3000rpm Uso Profissional Cor Azul Tssaper TSSTT Mdf
 categoria: ferramentas
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_893122-MLA104481009684_012026-O.webp
-preco: 106.6
+preco: 113
 link_afiliado: https://meli.la/17e3uGs
 codigo: EQMTUP-CK04
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 ativo: true
+preco_antigo: 163.35
 data: '2026-10-18'
-resumo: Serra Tico Tico 500w 3000rpm Uso Profissional Cor Azul por R$ 106,60, com nota 4.7 e mais de 10 mil vendidos.
+resumo: Serra Tico Tico 500w 3000rpm Uso Profissional Cor Azul por R$ 113,00, com nota 4.7 e mais de 10 mil vendidos.
 pros:
 - Nota 4.7 e mais de 10 mil unidades vendidas
 contras:

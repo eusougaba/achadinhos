@@ -3,16 +3,16 @@ titulo: Relógio Feminino Champion Digital 42 Milímetros Display Espelhado LED 
 categoria: moda
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_774943-MLA100079437439_122025-O.webp
-preco: 192.83
-preco_antigo: 429
+preco: 206
+preco_antigo: 379
 link_afiliado: https://meli.la/1DC6NZ7
 codigo: EQMTUP-8VTT
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 data: '2026-12-12'
-resumo: Relógio Feminino Champion Digital 42 Milímetros Display por R$ 192,83, com nota 4.8 e mais de 10 mil vendidos.
+resumo: Relógio Feminino Champion Digital 42 Milímetros Display por R$ 206,00, com nota 4.8 e mais de 10 mil vendidos.
 pros:
 - Nota 4.8 e mais de 10 mil unidades vendidas
-- 55% abaixo do preço de referência do anúncio
+- 45% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira a tabela de medidas antes de escolher o tamanho

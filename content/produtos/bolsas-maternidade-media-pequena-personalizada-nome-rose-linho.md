@@ -7,7 +7,7 @@ preco: 180.58
 preco_antigo: 192
 link_afiliado: https://meli.la/1JvNyg8
 codigo: EQMTUP-S33E
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 ativo: true
 data: '2026-10-22'
 resumo: Bolsas Maternidade Média E Pequena Personalizada Com Nome por R$ 180,58, com nota 4.9 e mais de 10 mil vendidos.

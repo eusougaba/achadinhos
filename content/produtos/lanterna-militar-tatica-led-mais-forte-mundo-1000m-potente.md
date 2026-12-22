@@ -7,7 +7,7 @@ preco: 29.99
 preco_antigo: 39.99
 link_afiliado: https://meli.la/1kecEEV
 codigo: EQMTUP-FZN9
-atualizado: '2026-12-21'
+atualizado: '2026-12-22'
 ativo: true
 data: '2026-10-18'
 resumo: Lanterna Militar Tatica LED Mais Forte do Mundo 1000m Potente por R$ 29,99, com nota 4.5 e mais de 50 mil vendidos.
