@@ -575,5 +575,19 @@
   "story:kit-15-esmaltes-risque": {
     "midia": "18138560938890094",
     "data": "2026-12-23 18:49"
+  },
+  "story:kit-12-utensilios-silicone-cabo-madeira": {
+    "midia": "18146024365621485",
+    "data": "2026-12-23 22:32"
+  },
+  "reel:serie-2026-12-23-notas": {
+    "midia": "17981638005177428",
+    "data": "2026-12-23 22:33",
+    "formato": "notas",
+    "slugs": [
+      "relogio-feminino-champion-digital-42-milimetros-display-espelhado-led",
+      "chinelo-dedo-flor-griffe-feminino-strass-casual-praia",
+      "conjunto-gkd-zero-transparencia-legging-cos-alto-top-duplo"
+    ]
   }
 }
