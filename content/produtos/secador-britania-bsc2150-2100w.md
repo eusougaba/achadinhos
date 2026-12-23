@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_690704-MLA99523589964_122025-O.webp
 preco: 122.32
 link_afiliado: https://meli.la/14vpjDV
 codigo: EQMTUP-CQ8E
-atualizado: '2026-12-22'
+atualizado: '2026-12-23'
 data: 2026-10-17
 resumo: "Secador de 2100W da Britânia, bivolt e com íons, vendido pelo próprio Mercado Livre por menos de R$ 100."
 pros:

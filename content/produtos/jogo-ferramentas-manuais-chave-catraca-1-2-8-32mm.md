@@ -7,7 +7,7 @@ preco: 159.99
 preco_antigo: 279.9
 link_afiliado: https://meli.la/2n8maDF
 codigo: EQMTUP-5VK6
-atualizado: '2026-12-22'
+atualizado: '2026-12-23'
 data: '2026-12-12'
 resumo: Jogo Kit de Ferramentas Manuais Chave Catraca 1/2 8 a 32mm por R$ 159,99, com nota 4.9 e mais de 50 mil vendidos.
 pros:
