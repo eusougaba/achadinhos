@@ -16,4 +16,4 @@ asin: B0FQQMJNYM
 codigo: B0FQQMJNYM
 sem_preco: true
 ---
-Shampoo Dove Repair com Ácido Ferúlico 600 ml está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Shampoo Dove Repair com ácido ferúlico no frasco grande de 600 ml, que rende bastante para a família. Para cabelo danificado.

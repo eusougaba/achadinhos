@@ -16,4 +16,4 @@ asin: B07GZ62G27
 codigo: B07GZ62G27
 sem_preco: true
 ---
-Cuecas Boxer Zorba de Algodão está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Kit de cuecas boxer Zorba de algodão, tecido que respira bem no dia a dia. Bom presente prático; confira o tamanho e quantas peças vêm no kit.

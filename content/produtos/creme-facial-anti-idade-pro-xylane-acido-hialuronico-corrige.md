@@ -19,4 +19,4 @@ contras:
 pontos: 74
 feed: true
 ---
-Creme Facial Anti-idade, com PRO-XYLANE e Ácido está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Creme facial da linha Revitalift Laser X3 da L'Oréal Paris, com Pro-Xylane e ácido hialurônico, em pote de 50 ml. Para usar com protetor solar de dia; confira no anúncio a indicação de uso.

@@ -19,4 +19,4 @@ contras:
 pontos: 68
 feed: true
 ---
-Principia Kit Protetor Solar Facial Ps-01 Fps60 está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Kit do protetor solar facial Principia PS-01 FPS 60, de marca brasileira com bom custo por aplicação. Reaplique ao longo do dia, como indica a embalagem.

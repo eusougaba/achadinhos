@@ -21,4 +21,4 @@ contras:
 pontos: 80
 feed: true
 ---
-Escova Rotativa Mondial Ceramica Tourmaline Ion está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Escova rotativa Mondial 3 em 1, que seca e modela ao mesmo tempo, com cerâmica e turmalina. Ajuda quem tem dificuldade de fazer escova sozinha; confira a voltagem no anúncio.

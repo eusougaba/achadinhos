@@ -20,4 +20,4 @@ contras:
 pontos: 58
 feed: true
 ---
-Sérum Roll-on Área Dos Olhos Adeus Olheiras está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Sérum roll-on Kokeshi para a área dos olhos, com aplicador de bolinha que deixa a sensação gelada. Pode ser usado de dia e à noite, segundo a marca.

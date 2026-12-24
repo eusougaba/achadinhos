@@ -16,4 +16,4 @@ asin: '6555521589'
 codigo: '6555521589'
 sem_preco: true
 ---
-Livro Odisseia, de Homero está entre as opções que escolhemos na Amazon. Confira no anúncio a edição e as avaliações antes de comprar.
+Odisseia, de Homero, a história da volta de Ulisses para casa, um clássico que todo mundo já ouviu falar. Confira no anúncio a tradução e a edição.

@@ -16,4 +16,4 @@ asin: B0CKT4THQZ
 codigo: B0CKT4THQZ
 sem_preco: true
 ---
-Pó Fixador KIKO Milano Invisible Touch está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Pó fixador Invisible Touch da KIKO Milano, translúcido, para selar a base e tirar o brilho da pele. Aplique pouco, com pincel ou esponja.

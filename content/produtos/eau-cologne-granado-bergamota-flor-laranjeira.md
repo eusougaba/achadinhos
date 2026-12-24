@@ -16,4 +16,4 @@ asin: B07SVS5VWZ
 codigo: B07SVS5VWZ
 sem_preco: true
 ---
-Eau de Cologne Granado Bergamota e Flor de Laranjeira está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Água de colônia Granado de bergamota e flor de laranjeira, cheiro fresco e suave para o dia a dia. Granado é marca brasileira tradicional e esse frasco é bom para presente.

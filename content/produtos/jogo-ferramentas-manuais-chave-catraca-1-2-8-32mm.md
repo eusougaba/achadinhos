@@ -21,4 +21,4 @@ contras:
 pontos: 89
 feed: true
 ---
-Jogo Kit de Ferramentas Manuais Chave Catraca é um dos itens mais vendidos da busca no painel de afiliados. Serve bem para reparos e montagem em casa.
+Maleta com chave catraca de 1/2 e soquetes de 8 a 32 mm, da The Black Tools. Para quem mexe em carro ou montagem mais pesada; veja a lista de peças no anúncio.

@@ -19,4 +19,4 @@ contras:
 pontos: 79
 feed: true
 ---
-Cadeira de Refeição Portátil Cosco Kids, Pop, é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Cadeira de refeição portátil da Cosco Kids, que se prende a uma cadeira comum e vai junto em viagens e visitas. Veja no anúncio a idade mínima e o tipo de cadeira em que ela encaixa.

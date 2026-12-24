@@ -16,4 +16,4 @@ asin: B07KSDBVJW
 codigo: B07KSDBVJW
 sem_preco: true
 ---
-Máscara Wella Professionals Invigo Nutri-Enrich está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Máscara Nutri-Enrich da Wella Professionals no tamanho menor, para testar antes do pote grande. Combina com o condicionador da mesma linha.

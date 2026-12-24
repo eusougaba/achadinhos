@@ -16,4 +16,4 @@ asin: B0CW246HNL
 codigo: B0CW246HNL
 sem_preco: true
 ---
-Cuecas Reebok Masculinas de Microfibra Sortidas está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Kit de cuecas Reebok de microfibra, tecido leve que seca rápido e vai bem no treino. Confira no anúncio o tamanho e as cores sortidas.

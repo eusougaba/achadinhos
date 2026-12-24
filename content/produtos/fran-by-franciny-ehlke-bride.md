@@ -16,4 +16,4 @@ asin: B0G6M52S14
 codigo: B0G6M52S14
 sem_preco: true
 ---
-Kit Fran by Franciny Ehlke Bride está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Kit Bride da Fran by Franciny Ehlke, marca de maquiagem focada em lábios. Bom para presentear quem acompanha a marca; veja no anúncio quais itens vêm no kit.

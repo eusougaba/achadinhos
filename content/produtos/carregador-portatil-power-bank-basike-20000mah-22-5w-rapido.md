@@ -20,4 +20,4 @@ contras:
 pontos: 78
 feed: true
 ---
-Carregador Portátil Power Bank Basike 20000mAh aparece entre os mais vendidos da categoria e está com desconto hoje. Compare as especificações no anúncio antes de comprar.
+Power bank Basike de 20.000 mAh com cabos embutidos, então você não precisa lembrar de levar cabo. Veja se ele tem a ponta certa para o seu aparelho, tipo C ou iPhone.

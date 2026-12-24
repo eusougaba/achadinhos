@@ -20,4 +20,4 @@ contras:
 pontos: 73
 feed: true
 ---
-Banheira Bebe Dobrável Mais Almofada Flutuante é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Banheira dobrável que fecha e ocupa pouco espaço no banheiro, com almofada flutuante e termômetro para conferir a água. Boa para apartamento pequeno; confira no anúncio a idade e o peso indicados.

@@ -21,4 +21,4 @@ pontos: 56
 feed: true
 feed: false
 ---
-Lanterna Militar Tatica LED Mais Forte do Mundo é um dos itens mais vendidos da busca no painel de afiliados. Serve bem para reparos e montagem em casa.
+Lanterna de LED com zoom telescópico, que alterna entre foco aberto e feixe longo. Barata para deixar no carro ou na gaveta; confira o que vem na caixa.

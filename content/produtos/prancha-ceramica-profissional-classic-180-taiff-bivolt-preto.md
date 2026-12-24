@@ -20,4 +20,4 @@ contras:
 pontos: 86
 feed: true
 ---
-Prancha Cerâmica Profissional Classic 180° está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Prancha Taiff Classic com placas de cerâmica e temperatura de até 180 graus, bivolt. Para quem quer uma prancha confiável sem pagar caro; use protetor térmico antes.

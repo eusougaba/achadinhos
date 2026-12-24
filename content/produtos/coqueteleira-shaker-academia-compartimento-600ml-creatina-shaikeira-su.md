@@ -19,4 +19,4 @@ contras:
 pontos: 75
 feed: true
 ---
-Coqueteleira Shaker Academia Compartimento é popular entre quem treina em casa e custa pouco. Veja as especificações no anúncio.
+Coqueteleira de 600 ml com compartimento extra para levar a dose de whey ou creatina separada. Prática para quem treina direto do trabalho.

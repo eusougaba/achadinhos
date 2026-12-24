@@ -20,4 +20,4 @@ contras:
 pontos: 65
 feed: true
 ---
-Kit Caneta Depiladora Sobrancelha + Batom está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Kit com duas canetas elétricas recarregáveis: uma fina para acertar a sobrancelha e outra em formato de batom para pelinhos do rosto. É para retoques rápidos, não substitui a pinça em fios grossos.

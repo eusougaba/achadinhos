@@ -16,4 +16,4 @@ asin: B08CPSNWLV
 codigo: B08CPSNWLV
 sem_preco: true
 ---
-Potes Herméticos House Organizer com Vedação e Travas está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Potes herméticos House Organizer com vedação e travas, para guardar grãos, biscoito e restos de comida. Confira no anúncio quantos potes vêm e os tamanhos.

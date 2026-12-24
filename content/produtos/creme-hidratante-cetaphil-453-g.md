@@ -16,4 +16,4 @@ asin: B079VXJK79
 codigo: B079VXJK79
 sem_preco: true
 ---
-Creme Hidratante Cetaphil 453 g está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Creme hidratante Cetaphil no pote grande de 453 g, que rende bastante e serve para rosto e corpo. Marca muito indicada para pele sensível; veja no anúncio a versão exata.

@@ -19,4 +19,4 @@ contras:
 pontos: 70
 feed: true
 ---
-Mouse Sem Fio Recarregável Wireless Bluetooth aparece entre os mais vendidos da categoria e está com desconto hoje. Compare as especificações no anúncio antes de comprar.
+Mouse sem fio recarregável com Bluetooth e luz RGB, que funciona em notebook, PC e tablet. Barato para ter de reserva; não é mouse para jogo competitivo.

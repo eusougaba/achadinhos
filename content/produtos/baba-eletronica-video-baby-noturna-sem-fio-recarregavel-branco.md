@@ -21,4 +21,4 @@ contras:
 pontos: 75
 feed: true
 ---
-Babá Eletrônica Video Baby Noturna Sem Fio é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Modelo sem fio e recarregável, prático para levar o monitor pela casa enquanto o bebê dorme. Vale comparar com a VB603 da mesma loja: as duas têm visão noturna, então decida pelo tamanho da tela e pelo alcance.

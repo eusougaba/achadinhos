@@ -19,4 +19,4 @@ contras:
 pontos: 86
 feed: true
 ---
-Secador De Cabelos Style Azul Tiffany 2000w está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Secador Taiff Style de 2000 W na cor azul tiffany. Mesma família do Style Pro, com cor diferente; confira a voltagem antes de comprar.

@@ -18,4 +18,4 @@ contras:
 pontos: 73
 feed: true
 ---
-Bolsa Feminina Esportiva Transversal Blogueira é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Bolsa transversal pequena para levar celular, chave e cartão na academia ou na caminhada, com as mãos livres. Veja as medidas no anúncio para saber se o seu celular cabe.

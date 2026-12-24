@@ -19,4 +19,4 @@ contras:
 pontos: 74
 feed: true
 ---
-Tênis Feminino Ortopédico Caminhada Academia é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Tênis feminino com palmilha anatômica para caminhada e academia. Opção barata; confira a tabela de medidas e as avaliações sobre o tamanho.

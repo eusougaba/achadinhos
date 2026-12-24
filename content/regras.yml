@@ -66,13 +66,22 @@ textos:
     corpo: "{curto} é popular entre quem treina em casa e custa pouco. Veja as especificações no anúncio."
   casa:
     contras: ["Confira as medidas e a voltagem no anúncio", "Compare o preço final, com frete, em outras lojas"]
-    corpo: "{curto} é um dos itens mais vendidos da categoria e está com desconto hoje. Confira medidas e voltagem."
+    corpo:
+      - "{curto} tem nota {nota} e mais de {vendidos} vendidos. Confira as medidas e a voltagem no anúncio."
+      - "{curto} está entre os mais vendidos de casa, com nota {nota}. Meça o espaço onde ele vai ficar antes de comprar."
+      - "Com nota {nota}, {curto} é um achado para o dia a dia da casa. Veja no anúncio o que vem na caixa."
   beleza:
     contras: ["Confira os ingredientes e a indicação para o seu tipo de pele ou cabelo", "O resultado varia de pessoa para pessoa"]
-    corpo: "{curto} está entre os mais vendidos da categoria. Confira a indicação no anúncio."
+    corpo:
+      - "{curto} tem nota {nota} e mais de {vendidos} vendidos no Mercado Livre. Antes de comprar, confira no anúncio para qual tipo de pele ou cabelo ele é indicado."
+      - "{curto} aparece entre os mais vendidos de beleza, com nota {nota}. Leia a forma de uso e o tamanho da embalagem no anúncio."
+      - "Quem comprou {curto} deu nota {nota}, e já são mais de {vendidos} unidades vendidas. Vale conferir a voltagem ou a indicação de uso antes de fechar a compra."
   moda:
     contras: ["Confira a tabela de medidas antes de escolher o tamanho", "Cores podem variar um pouco da foto"]
-    corpo: "{curto} é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio."
+    corpo:
+      - "{curto} tem nota {nota} com mais de {vendidos} vendidos. Use a tabela de medidas do anúncio para acertar o tamanho."
+      - "{curto} é uma peça bem avaliada (nota {nota}) e com preço de achadinho. Veja as fotos de quem comprou e a tabela de medidas antes de escolher."
+      - "Mais de {vendidos} pessoas já compraram {curto}, que tem nota {nota}. Confira cor, tecido e numeração no anúncio."
   livros:
     contras: ["Confira no anúncio a edição, o formato e o número de páginas", "Capa e estampa podem variar"]
     corpo: "{curto} é uma opção para ler, estudar ou dar de presente. Confira os detalhes no anúncio."

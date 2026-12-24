@@ -16,4 +16,4 @@ asin: B0FY6Y9WZT
 codigo: B0FY6Y9WZT
 sem_preco: true
 ---
-Controle sem fio PlayStation DualSense está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Controle DualSense original do PlayStation 5, com vibração e gatilhos adaptáveis. Boa opção de presente ou de segundo controle; confira a cor antes de comprar.

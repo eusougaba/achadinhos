@@ -18,4 +18,4 @@ contras:
 pontos: 67
 feed: true
 ---
-Chinelo De Dedo Flor De Griffe Feminino Strass é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Chinelo de dedo com flor e strass, que fica arrumado para praia, piscina e passeio. Escolha a numeração pela tabela do anúncio.

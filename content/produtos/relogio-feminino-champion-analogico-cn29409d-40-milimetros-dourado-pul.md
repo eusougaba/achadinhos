@@ -19,4 +19,4 @@ contras:
 pontos: 71
 feed: true
 ---
-Relógio Feminino Champion Analógico CN29409D 40 é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Relógio Champion analógico dourado de 40 mm, que vem em kit com colar e brincos. Bom presente pronto; resiste a respingos e água até 50 m, segundo a marca.

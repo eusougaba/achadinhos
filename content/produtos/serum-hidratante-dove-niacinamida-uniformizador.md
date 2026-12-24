@@ -16,4 +16,4 @@ asin: B0D8RHX3C6
 codigo: B0D8RHX3C6
 sem_preco: true
 ---
-Sérum Hidratante Dove com Niacinamida Uniformizador está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Sérum hidratante Dove com niacinamida, pensado para uniformizar o tom da pele. Opção de farmácia para quem está começando no skincare.

@@ -21,4 +21,4 @@ contras:
 pontos: 83
 feed: true
 ---
-Carregador Portátil 20000 Turbo 22.5w Power aparece entre os mais vendidos da categoria e está com desconto hoje. Compare as especificações no anúncio antes de comprar.
+Power bank de 20.000 mAh com carga rápida de 22,5 W, que dá para várias recargas de celular. Pode ir na bagagem de mão do avião; confira no anúncio as saídas e os cabos que acompanham.

@@ -16,4 +16,4 @@ asin: B072MK7BN2
 codigo: B072MK7BN2
 sem_preco: true
 ---
-La Roche-Posay Cicaplast Multirreparador Calmante está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Cicaplast da La Roche-Posay, multirreparador calmante para pele ressecada ou sensibilizada. Siga a indicação de uso do fabricante.

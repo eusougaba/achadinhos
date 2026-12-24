@@ -20,4 +20,4 @@ contras:
 pontos: 77
 feed: true
 ---
-Chinelo Feminina Moleca Strass Brilhosa Macia é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Papete flat da Moleca com tiras de strass e palmilha macia, entre o chinelo e a sandália. Combina com vestido e calça; confira a numeração no anúncio, porque a Moleca costuma ter forma própria.

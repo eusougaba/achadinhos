@@ -1,10 +1,16 @@
 ---
-titulo: "Kit academia: whey, pré-treino e garrafa térmica"
-descricao: "O básico para quem treina, com preço de achadinho."
+titulo: 'Kit academia feminino: roupa, tênis e acessórios'
+descricao: Top, legging, tênis, bolsa, coqueteleira, whey e balança para quem treina.
 data: 2026-10-17
 produtos:
-  - basic-whey-growth-1kg-morango
-  - pre-treino-prohibido-180g-citrus
-  - garrafa-termica-1000ml-inox-304
+- top-puma-feminino-original-nadador-academia-fitness
+- conjunto-gkd-zero-transparencia-legging-cos-alto-top-duplo
+- tenis-feminino-ortopedico-caminhada-academia-corrida-fitness
+- bolsa-feminina-esportiva-transversal-blogueira-fitness-academia-chavei
+- coqueteleira-shaker-academia-compartimento-600ml-creatina-shaikeira-su
+- basic-whey-growth-1kg-morango
+- balanca-bioimpedancia-bluetooth-180kg
 ---
-Três itens que todo mundo que treina acaba comprando. Somados, saem por menos de R$ 155 nas ofertas de hoje. Suplementos: siga sempre a dose do rótulo.
+Tudo o que ajuda a manter a rotina de treino, da roupa à balança. As peças de roupa têm boa nota e preço baixo, e a legging é do tipo que não fica transparente.
+
+Na roupa e no tênis, use a tabela de medidas do anúncio. Suplementos: siga sempre a dose do rótulo.

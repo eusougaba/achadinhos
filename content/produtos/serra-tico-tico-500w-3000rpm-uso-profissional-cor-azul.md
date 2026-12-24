@@ -21,4 +21,4 @@ pontos: 63
 feed: true
 feed: false
 ---
-Serra Tico Tico 500w 3000rpm Uso Profissional é um dos itens mais vendidos da busca no painel de afiliados. Serve bem para reparos e montagem em casa.
+Serra tico-tico de 500 W que corta MDF, madeira e chapa fina de metal. Para artesanato e pequenas reformas; use óculos de proteção.

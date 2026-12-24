@@ -16,4 +16,4 @@ asin: B0B3PGGKVT
 codigo: B0B3PGGKVT
 sem_preco: true
 ---
-Geladeira Electrolux Multidoor Efficient com AutoSense está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Geladeira Electrolux Multidoor da linha Efficient com AutoSense, que ajusta o frio conforme o uso. Compra grande: meça o espaço da cozinha e confira a voltagem antes.

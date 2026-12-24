@@ -20,4 +20,4 @@ contras:
 pontos: 77
 feed: true
 ---
-Depilador Philco Aqua Deluxe Plus Pdp02r Cor está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Depilador elétrico Philco Aqua Deluxe Plus, que pode ser usado no banho. Arranca o pelo pela raiz, então a primeira vez incomoda mais; veja no anúncio os acessórios que acompanham.

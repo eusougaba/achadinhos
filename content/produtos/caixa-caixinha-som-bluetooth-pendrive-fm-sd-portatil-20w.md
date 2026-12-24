@@ -17,4 +17,4 @@ contras:
 pontos: 58
 feed: true
 ---
-Caixa Caixinha De Som Bluetooth Pendrive Fm Sd aparece entre os mais vendidos da categoria e está com desconto hoje. Compare as especificações no anúncio antes de comprar.
+Caixinha de som portátil de 20 W que toca por Bluetooth, pendrive, cartão SD e rádio FM. Para churrasco e quintal serve bem; veja a duração da bateria no anúncio.

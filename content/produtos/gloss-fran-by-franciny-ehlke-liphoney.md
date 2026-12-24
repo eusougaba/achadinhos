@@ -16,4 +16,4 @@ asin: B0DS692QJR
 codigo: B0DS692QJR
 sem_preco: true
 ---
-Gloss Fran by Franciny Ehlke Liphoney está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Gloss Liphoney da Fran by Franciny Ehlke, de brilho intenso para usar sozinho ou por cima do batom. Confira a cor no anúncio antes de comprar.

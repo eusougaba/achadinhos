@@ -16,4 +16,4 @@ asin: B0GFPHNRW4
 codigo: B0GFPHNRW4
 sem_preco: true
 ---
-Frasqueira Expansível Antifurto com Divisória está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Frasqueira expansível com divisórias e zíper antifurto, para levar maquiagem e itens de higiene em viagem. Veja as medidas no anúncio para saber se cabe na mala de mão.

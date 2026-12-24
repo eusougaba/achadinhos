@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import zlib
 import math
 import re
 import sys
@@ -123,7 +124,10 @@ def escrever(c: dict, pontos: int, marca: str | None, feed: bool) -> str:
     }
     if not fm["preco_antigo"]:
         del fm["preco_antigo"]
-    corpo = tx["corpo"].format(curto=curto(c["t"], 48))
+    modelos = tx["corpo"] if isinstance(tx["corpo"], list) else [tx["corpo"]]
+    # varia o texto entre produtos da mesma categoria, para o Google não ver páginas repetidas
+    corpo = modelos[zlib.crc32(c["t"].encode()) % len(modelos)].format(
+        curto=curto(c["t"], 48), nota=c["nota"], vendidos=mil(c["vend"]), marca=marca or "a marca")
     nome = slug(c["t"])
     (PASTA / f"{nome}.md").write_text(
         "---\n" + yaml.safe_dump(fm, allow_unicode=True, sort_keys=False, width=1000) + "---\n" + corpo + "\n", encoding="utf-8")

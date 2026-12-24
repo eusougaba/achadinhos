@@ -20,4 +20,4 @@ contras:
 pontos: 79
 feed: true
 ---
-Bolsas Maternidade Média E Pequena é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Kit com duas bolsas de maternidade, média e pequena, que podem ser personalizadas com o nome do bebê. Ideia de presente para chá de bebê; confira o prazo de produção da personalização.

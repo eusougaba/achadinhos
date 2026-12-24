@@ -19,4 +19,4 @@ contras:
 pontos: 65
 feed: true
 ---
-Mochila Feminina Bolsa Escolar Reforçada é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Mochila feminina estampada com pompom, reforçada para escola, faculdade ou trabalho. Veja no anúncio se o notebook cabe no compartimento.

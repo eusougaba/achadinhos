@@ -22,4 +22,4 @@ pontos: 79
 feed: true
 feed: false
 ---
-Jogo De Chave Boca E Estrela Combinada 12 Pçs é um dos itens mais vendidos da busca no painel de afiliados. Serve bem para reparos e montagem em casa.
+Jogo com 12 chaves combinadas de boca e estrela, de 6 a 22 mm, da The Black Tools. Cobre a maioria dos parafusos de móvel, bicicleta e carro.

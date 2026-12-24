@@ -21,4 +21,4 @@ contras:
 pontos: 87
 feed: true
 ---
-Secador Taiff Tourmaline Íon 2100W – Alta está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Secador Taiff Tourmaline Íon de 2100 W, o mais potente da lista, com turmalina e íons que a marca indica para reduzir o frizz. Vale para cabelo grosso ou longo.

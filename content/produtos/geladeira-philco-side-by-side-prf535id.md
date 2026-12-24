@@ -16,4 +16,4 @@ asin: B0C9KB44X1
 codigo: B0C9KB44X1
 sem_preco: true
 ---
-Geladeira Philco Side by Side PRF535ID está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Geladeira Philco side by side PRF535ID, de duas portas lado a lado. Precisa de espaço largo na cozinha; confira as medidas e o frete na Amazon.

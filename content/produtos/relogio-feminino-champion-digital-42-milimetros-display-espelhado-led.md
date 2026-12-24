@@ -20,4 +20,4 @@ contras:
 pontos: 73
 feed: true
 ---
-Relógio Feminino Champion Digital 42 Milímetros é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Relógio Champion digital de 42 mm com visor espelhado de LED, calendário e pulseira de aço. Opção moderna para quem não curte os modelos analógicos.

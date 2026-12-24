@@ -16,4 +16,4 @@ asin: B08KSH848L
 codigo: B08KSH848L
 sem_preco: true
 ---
-Condicionador Wella Professionals Nutri-Enrich está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Condicionador da linha Nutri-Enrich da Wella Professionals, feita para cabelo seco. Combina com a máscara da mesma linha, que aparece aqui no site também.

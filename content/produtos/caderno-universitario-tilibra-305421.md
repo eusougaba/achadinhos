@@ -16,4 +16,4 @@ asin: B07VFWFS4P
 codigo: B07VFWFS4P
 sem_preco: true
 ---
-Caderno Universitário Tilibra 305421 está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Caderno universitário da Tilibra para faculdade, cursinho ou trabalho. Confira no anúncio o número de matérias e de folhas antes de escolher.

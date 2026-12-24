@@ -16,4 +16,4 @@ asin: B07JR55K68
 codigo: B07JR55K68
 sem_preco: true
 ---
-Geleia de Vaselina Vasenol está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Geleia de vaselina Vasenol, item curinga para lábios ressecados, cutículas e cotovelos. Pote pequeno que fica na bolsa ou na mesa de cabeceira.

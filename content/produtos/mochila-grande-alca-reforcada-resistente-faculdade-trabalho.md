@@ -20,4 +20,4 @@ contras:
 pontos: 60
 feed: true
 ---
-Mochila Grande Alça Reforçada Resistente é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Mochila grande com alça reforçada, para quem carrega muita coisa no dia. Modelo neutro que serve para qualquer pessoa da casa.

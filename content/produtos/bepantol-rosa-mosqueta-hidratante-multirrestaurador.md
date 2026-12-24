@@ -16,4 +16,4 @@ asin: B0DPB55MCY
 codigo: B0DPB55MCY
 sem_preco: true
 ---
-Bepantol Rosa Mosqueta Hidratante Multirrestaurador está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Hidratante da linha Bepantol com óleo de rosa mosqueta, pensado para pele ressecada do corpo. Leia no anúncio o tamanho da embalagem e a forma de uso indicada pelo fabricante.

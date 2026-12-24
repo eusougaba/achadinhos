@@ -20,4 +20,4 @@ contras:
 pontos: 77
 feed: true
 ---
-Kit Chocalhos e Mordedores Sensoriais para Bebê é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Kit com 8 chocalhos e mordedores de cores e texturas diferentes para a fase em que o bebê leva tudo à boca. Lave antes do primeiro uso e confira a idade indicada.

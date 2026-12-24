@@ -20,4 +20,4 @@ contras:
 pontos: 82
 feed: true
 ---
-Tênis Feminino Olympikus Delta 122 é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Tênis feminino Olympikus Delta 122, leve para caminhada e uso diário. Olympikus costuma ter forma normal, mas confira a tabela de medidas.

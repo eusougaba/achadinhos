@@ -19,4 +19,4 @@ contras:
 pontos: 64
 feed: true
 ---
-Sandália Chinelo Confortável Antiderrapante é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Sandália chinelo Mahayana com solado antiderrapante, macia para usar em casa ou na rua. Confira a numeração, porque o anúncio vende por pares de número.

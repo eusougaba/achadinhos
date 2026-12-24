@@ -19,4 +19,4 @@ contras:
 pontos: 75
 feed: true
 ---
-Baba Eletrônica Baby Monitor Vb603 Visão é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Babá eletrônica com câmera, visão noturna e áudio nos dois sentidos, para ouvir e falar com o bebê de outro cômodo. Antes de comprar, veja no anúncio o alcance do sinal e quanto dura a bateria do monitor.

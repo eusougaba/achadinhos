@@ -20,4 +20,4 @@ contras:
 pontos: 73
 feed: true
 ---
-Kit Relógio Feminino Champion CN27652W 40 é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Kit Champion CN27652W com relógio dourado de 40 mm em aço inoxidável, colar e brincos. Visual mais clássico que o CN29409D; compare os dois pelas fotos.

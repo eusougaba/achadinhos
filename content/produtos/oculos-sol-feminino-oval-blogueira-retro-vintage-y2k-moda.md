@@ -19,4 +19,4 @@ contras:
 pontos: 70
 feed: true
 ---
-Óculos De Sol Feminino Oval Blogueira Retro é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Óculos de sol feminino oval, estilo retrô dos anos 2000, na cor marrom. Acessório barato de moda; confira no anúncio se tem proteção UV.

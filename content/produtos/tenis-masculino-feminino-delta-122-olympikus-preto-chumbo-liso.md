@@ -20,4 +20,4 @@ contras:
 pontos: 84
 feed: true
 ---
-Tênis Masculino E Feminino Delta 122 Olympikus é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Olympikus Delta 122 na cor preto com chumbo, que serve para homem e mulher. Mesmo modelo do feminino, com cor mais discreta.

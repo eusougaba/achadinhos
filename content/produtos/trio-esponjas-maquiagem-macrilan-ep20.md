@@ -16,4 +16,4 @@ asin: B0CC45MM3Y
 codigo: B0CC45MM3Y
 sem_preco: true
 ---
-Trio de Esponjas de Maquiagem Macrilan EP20 está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Trio de esponjas de maquiagem Macrilan, para aplicar base e corretivo. Umedeça antes de usar e lave depois para durar mais.

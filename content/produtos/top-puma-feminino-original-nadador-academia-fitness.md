@@ -19,4 +19,4 @@ contras:
 pontos: 76
 feed: true
 ---
-Top Puma Feminino Original Nadador Academia é popular entre quem treina em casa e custa pouco. Veja as especificações no anúncio.
+Top Puma original com costas nadador, para treino de média intensidade. Confira o tamanho na tabela do anúncio.

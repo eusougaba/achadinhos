@@ -20,4 +20,4 @@ contras:
 pontos: 87
 feed: true
 ---
-Secador De Cabelos Motor Ac Profissional Easy está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Secador Taiff Easy com motor AC, o tipo de motor usado em salão e que costuma durar mais. Tem 1700 W, menos que os outros da lista, e atende bem cabelo curto ou médio.

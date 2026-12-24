@@ -19,4 +19,4 @@ contras:
 pontos: 70
 feed: true
 ---
-Carregador Turbo 40w Para iPhone 11 12 13 14 aparece entre os mais vendidos da categoria e está com desconto hoje. Compare as especificações no anúncio antes de comprar.
+Carregador de tomada de 40 W para iPhone 11 ao 14. Confira no anúncio se o cabo vem junto e qual é a garantia, porque esse tipo de item varia muito de qualidade.

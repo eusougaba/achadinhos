@@ -18,4 +18,4 @@ contras:
 pontos: 74
 feed: true
 ---
-Colar Mordedor Silicone Colorido Bloco Clube de é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Colar de contas de silicone que a mãe usa e o bebê pode morder com segurança durante a amamentação ou no colo. Não deixe o bebê dormir ou ficar sozinho com ele.

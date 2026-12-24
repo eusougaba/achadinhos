@@ -16,4 +16,4 @@ asin: B0BM4RSB3R
 codigo: B0BM4RSB3R
 sem_preco: true
 ---
-Máscara Wella Invigo Nutri-Enrich 500 ml está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Máscara Wella Invigo Nutri-Enrich no tamanho de 500 ml, que rende mais por aplicação. Para cabelo seco; use uma ou duas vezes por semana, como indica a marca.

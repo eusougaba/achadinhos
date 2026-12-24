@@ -19,4 +19,4 @@ contras:
 pontos: 67
 feed: true
 ---
-Conjunto Gkd Zero Transparência Legging Cós é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Conjunto de legging de cós alto e top duplo, com tecido que promete não ficar transparente ao agachar. Para treinar sem preocupação; confira a tabela de medidas e a composição no anúncio.

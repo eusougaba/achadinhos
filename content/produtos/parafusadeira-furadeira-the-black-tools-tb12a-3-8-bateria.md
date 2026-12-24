@@ -20,4 +20,4 @@ contras:
 pontos: 83
 feed: true
 ---
-Parafusadeira Furadeira The Black Tools TB12A é um dos itens mais vendidos da busca no painel de afiliados. Serve bem para reparos e montagem em casa.
+Parafusadeira e furadeira a bateria TB12A da The Black Tools, leve para montar móvel e pendurar quadro. Para concreto e uso pesado, prefira um modelo de impacto.

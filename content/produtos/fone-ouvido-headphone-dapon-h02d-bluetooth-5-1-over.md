@@ -21,4 +21,4 @@ contras:
 pontos: 78
 feed: true
 ---
-Fone De Ouvido Headphone Dapon H02d Bluetooth aparece entre os mais vendidos da categoria e está com desconto hoje. Compare as especificações no anúncio antes de comprar.
+Headphone Bluetooth Dapon na cor bege, com até 22 horas de bateria segundo o fabricante. Fone de entrada para música e chamadas; não tem o isolamento de um modelo premium.

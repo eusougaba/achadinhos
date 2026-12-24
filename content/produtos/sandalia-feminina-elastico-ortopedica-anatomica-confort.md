@@ -20,4 +20,4 @@ contras:
 pontos: 73
 feed: true
 ---
-Sandália Feminina Elástico Ortopédica Anatômica é bem avaliado e custa pouco. Veja a tabela de medidas no anúncio.
+Sandália feminina com elástico e palmilha anatômica, para quem passa o dia em pé. Veja a tabela de medidas no anúncio.

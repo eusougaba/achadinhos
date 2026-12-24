@@ -16,4 +16,4 @@ asin: B01I54ITP0
 codigo: B01I54ITP0
 sem_preco: true
 ---
-Perfume Nautica Voyage Eau de Toilette Masculino está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Nautica Voyage, perfume masculino fresco e aquático, muito escolhido para presente. Confira o tamanho do frasco no anúncio.

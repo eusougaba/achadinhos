@@ -16,4 +16,4 @@ asin: B07SSMCZ7Z
 codigo: B07SSMCZ7Z
 sem_preco: true
 ---
-Eau de Cologne Granado Cardamomo e Gengibre está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Água de colônia Granado de cardamomo e gengibre, uma combinação mais quente e marcante do que as cítricas. Agrada a quem gosta de perfume com um toque de especiaria.

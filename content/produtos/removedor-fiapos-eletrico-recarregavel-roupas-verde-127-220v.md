@@ -19,4 +19,4 @@ contras:
 pontos: 63
 feed: true
 ---
-Removedor De Fiapos Elétrico Recarregável Para é bem avaliado por quem tem pet em casa e custa pouco. Veja as medidas antes de comprar.
+Removedor de fiapos recarregável que tira as bolinhas de blusa, moletom e sofá. Barato e deixa a roupa com cara de nova.

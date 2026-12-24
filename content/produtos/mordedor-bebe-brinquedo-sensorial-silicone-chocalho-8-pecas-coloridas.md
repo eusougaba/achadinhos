@@ -21,4 +21,4 @@ contras:
 pontos: 84
 feed: true
 ---
-Kit Mordedor para Bebê brinquedo Sensorial é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Kit com 8 mordedores e chocalhos de silicone coloridos, para aliviar a fase dos dentes e estimular o bebê. Lave sempre e confira a idade indicada no anúncio.

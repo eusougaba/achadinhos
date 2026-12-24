@@ -16,4 +16,4 @@ asin: B00GSUCEJ6
 codigo: B00GSUCEJ6
 sem_preco: true
 ---
-Máscara de Cílios Essence I Love Extreme Crazy Volume está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Máscara de cílios I Love Extreme Crazy Volume da Essence, famosa pelo preço baixo e pelo volume. Escova grande, que pede um pouco de prática no canto do olho.

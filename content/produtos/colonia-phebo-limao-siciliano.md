@@ -16,4 +16,4 @@ asin: B00TEC00LE
 codigo: B00TEC00LE
 sem_preco: true
 ---
-Colônia Phebo Limão Siciliano está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Colônia Phebo de limão siciliano, cheiro cítrico e leve para usar depois do banho, inclusive no calor. Fragrância clássica, boa também para dar de presente.

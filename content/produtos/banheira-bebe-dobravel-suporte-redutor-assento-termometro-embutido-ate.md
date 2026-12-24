@@ -20,4 +20,4 @@ contras:
 pontos: 68
 feed: true
 ---
-Banheira Bebê Dobrável Com Suporte Redutor é uma opção bem avaliada para quem tem bebê em casa. Confira idade e especificações no anúncio.
+Versão mais completa da banheira dobrável: vem com suporte, redutor de assento e termômetro embutido, e acompanha o bebê até 20 kg. Custa mais, mas dura mais fases; meça o box ou a bancada antes.

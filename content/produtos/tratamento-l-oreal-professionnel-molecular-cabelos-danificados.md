@@ -16,4 +16,4 @@ asin: B0D8JY97Z5
 codigo: B0D8JY97Z5
 sem_preco: true
 ---
-Tratamento L'Oréal Professionnel Molecular para Cabelos… está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Tratamento Molecular da L'Oréal Professionnel, linha de salão para cabelo danificado. Siga o modo de uso da embalagem.

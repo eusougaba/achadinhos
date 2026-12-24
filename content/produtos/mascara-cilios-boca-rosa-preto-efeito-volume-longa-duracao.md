@@ -20,4 +20,4 @@ contras:
 pontos: 63
 feed: true
 ---
-Máscara de Cílios Boca Rosa Preto Efeito Volume está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Máscara de cílios vegana da Boca Rosa, de efeito volume e longa duração. Boa para o dia a dia de quem quer cílios marcados sem gastar muito.

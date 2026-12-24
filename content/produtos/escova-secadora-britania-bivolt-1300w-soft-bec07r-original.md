@@ -21,4 +21,4 @@ contras:
 pontos: 84
 feed: true
 ---
-Escova Secadora Britânia Bivolt 1300w Soft está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Escova secadora Britânia Soft de 1300 W e bivolt, então funciona em qualquer tomada e vai na mala. Para quem quer uma escova simples e barata para o dia a dia.

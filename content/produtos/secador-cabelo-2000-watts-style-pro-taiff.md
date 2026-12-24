@@ -18,4 +18,4 @@ contras:
 pontos: 89
 feed: true
 ---
-Secador De Cabelo 2000 Watts - Style Pro Taiff está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Secador Taiff Style Pro de 2000 W, da linha profissional da marca. Para quem seca cabelo todo dia e quer um aparelho que dure; confira a voltagem.

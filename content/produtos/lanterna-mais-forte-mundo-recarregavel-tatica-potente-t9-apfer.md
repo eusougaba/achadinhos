@@ -20,4 +20,4 @@ pontos: 78
 feed: true
 feed: false
 ---
-Lanterna Mais Forte Do Mundo Recarregável é um dos itens mais vendidos da busca no painel de afiliados. Serve bem para reparos e montagem em casa.
+Lanterna tática recarregável T9 da Apfer, para ter em casa em caso de falta de luz ou para acampar. Veja no anúncio o tipo de bateria e a forma de recarga.

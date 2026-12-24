@@ -16,4 +16,4 @@ asin: B0CTR4FL63
 codigo: B0CTR4FL63
 sem_preco: true
 ---
-Protetor Solar Principia PS-01 FPS 60 está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Protetor solar facial Principia PS-01 FPS 60 vendido pela Amazon. Vale comparar com o kit do Mercado Livre que também está no site.

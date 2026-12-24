@@ -21,4 +21,4 @@ contras:
 pontos: 86
 feed: true
 ---
-Secador de Cabelos Mondial Preto 2000W SCN-01 está entre os mais vendidos da categoria. Confira a indicação no anúncio.
+Secador Mondial SCN-01 de 2000 W, um dos mais baratos com essa potência. Bom para começar ou para deixar de reserva; confira a voltagem no anúncio.

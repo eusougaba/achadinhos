@@ -16,4 +16,4 @@ asin: B00B4NNLVM
 codigo: B00B4NNLVM
 sem_preco: true
 ---
-Calça Lupo Max Core 71053-001 está entre as opções que escolhemos na Amazon. Confira no anúncio as medidas, o que acompanha e as avaliações antes de comprar.
+Calça Lupo da linha Max Core, com tecido que segura bem e serve para treino e para o dia a dia. Use a tabela de medidas do anúncio, porque a modelagem é justa.
