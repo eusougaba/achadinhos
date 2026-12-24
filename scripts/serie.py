@@ -1,6 +1,7 @@
 """Reel diário com gancho, feito para quem ainda não segue a conta (beleza e moda feminina).
 
-Três formatos, cada um buscando um sinal diferente do Instagram:
+Quatro formatos, cada um buscando um sinal diferente do Instagram:
+  dica     "Secador mais potente é sempre melhor?" + 3 passos + 1 achado -> salvar e enviar (dia sim, dia não)
   preco    "3 achados de beleza por até R$ X"   -> salvar
   duelo    "Qual você levaria: 1 ou 2?"          -> comentar
   notas    "3 de beleza com nota 4.8 ou mais"    -> assistir até o fim
@@ -28,7 +29,61 @@ from PIL import Image, ImageDraw  # noqa: E402
 from scripts.instagram import (  # noqa: E402
     APAGADO, AVISO_PRECO, SELO, preco_visto, FUNDO, LARANJA, MARCA, PAPEL, RAIZ, REGISTRO, TINTA, brl, carregar_foto, endereco_curto, fonte, parecido, quebrar)
 
-FORMATOS = ["preco", "duelo", "notas"]
+FORMATOS = ["preco", "duelo", "notas"]   # formatos de lista: saem nos dias em que não sai dica
+
+# Reels de dica: pergunta no começo, 3 passos práticos e um produto do site como exemplo.
+# Os Reels de opinião com pergunta foram os que mais alcançaram gente nova até dez/2026.
+# "busca" escolhe o produto de exemplo pelo título; a dica só sai se houver produto com preço recente.
+DICAS = [
+    {"id": "secador-potencia", "cat": "beleza", "busca": r"secador",
+     "pergunta": "Secador mais potente é sempre melhor?",
+     "passos": ["Para cabelo curto ou fino, menos potência costuma bastar",
+                "Motor AC é o tipo usado em salão e costuma durar mais",
+                "Bivolt facilita a vida em viagem"],
+     "fim": "Manda pra amiga que vai trocar de secador"},
+    {"id": "protetor-fps", "cat": "beleza", "busca": r"protetor solar",
+     "pergunta": "Protetor solar: FPS 30 ou FPS 60?",
+     "passos": ["Mais importante que o número é passar a quantidade certa",
+                "Reaplique ao longo do dia, principalmente no calor",
+                "Escolha a textura que você vai ter vontade de usar todo dia"],
+     "fim": "Salva pra lembrar de reaplicar"},
+    {"id": "escova-ou-secador", "cat": "beleza", "busca": r"escova (secadora|rotativa)",
+     "pergunta": "Escova secadora ou secador com escova?",
+     "passos": ["A escova secadora seca e modela de uma vez só",
+                "O secador dá mais controle e serve para qualquer finalização",
+                "Nos dois casos, confira a voltagem antes de comprar"],
+     "fim": "Comenta qual você usa hoje"},
+    {"id": "mascara-cilios", "cat": "beleza", "busca": r"m[aá]scara de c[ií]lios",
+     "pergunta": "Máscara de cílios cara vale a pena?",
+     "passos": ["Muitas opções baratas entregam um volume parecido",
+                "Tire o excesso da escovinha antes de aplicar",
+                "Troque a máscara a cada 3 meses de uso"],
+     "fim": "Manda pra amiga que só usa máscara cara"},
+    {"id": "prancha-calor", "cat": "beleza", "busca": r"prancha",
+     "pergunta": "Prancha estraga o cabelo?",
+     "passos": ["Use sempre um protetor térmico antes",
+                "Cabelo fino pede temperatura mais baixa",
+                "Mecha fina e uma passada só, sem insistir"],
+     "fim": "Salva pra usar na próxima escova"},
+    {"id": "colonia-ou-perfume", "cat": "beleza", "busca": r"perfume|col[oô]nia|cologne",
+     "pergunta": "Colônia ou perfume: qual dura mais?",
+     "passos": ["Colônia tem menos concentração e é mais leve",
+                "Perfume fixa por mais tempo na pele",
+                "No calor, uma colônia cítrica costuma agradar mais"],
+     "fim": "Comenta qual você prefere"},
+    {"id": "tamanho-online", "cat": "moda", "busca": r"t[eê]nis|sand[aá]lia|chinelo|papete",
+     "pergunta": "Como acertar o tamanho comprando pela internet?",
+     "passos": ["Meça um calçado que você já usa e gosta",
+                "Compare com a tabela de medidas do anúncio",
+                "Leia o que as avaliações dizem sobre o tamanho"],
+     "fim": "Salva antes da próxima compra"},
+    {"id": "legging-transparente", "cat": "moda", "busca": r"legging",
+     "pergunta": "Como saber se a legging fica transparente?",
+     "passos": ["Procure \"zero transparência\" na descrição",
+                "Veja fotos de quem comprou fazendo agachamento",
+                "Tecido mais grosso costuma marcar menos"],
+     "fim": "Manda pra amiga que treina com você"},
+]
 DESEMPENHO = RAIZ / "content" / "analise" / "formatos.json"   # gravado pela análise semanal
 NOMES = {"beleza": "beleza", "moda": "moda"}
 HASHTAGS = {"beleza": "#achadinhos #beleza #skincare #cabelo #achadinhosdebeleza",
@@ -46,7 +101,12 @@ def nota(p: dict) -> float:
 
 
 def formato_do_dia(dia: dt.date) -> str:
-    """Reveza os três. Quando cada um tiver 3 medições ou mais, o melhor sai em metade dos dias."""
+    """Dia sim, dia não sai uma dica; nos outros dias revezam os três formatos de lista.
+    Quando cada formato de lista tiver 3 medições ou mais, o melhor deles sai em metade desses dias.
+    A análise semanal mede a dica junto com os outros, para comparar."""
+    if dia.toordinal() % 2 == 0:
+        return "dica"
+    dia = dt.date.fromordinal(dia.toordinal() // 2 + 1)
     try:
         medidos = json.loads(DESEMPENHO.read_text(encoding="utf-8"))
     except Exception:
@@ -182,6 +242,55 @@ def tela_final(chamada: str, site: dict) -> Image.Image:
     return img
 
 
+def tela_passo(numero: int, total: int, texto: str, pergunta: str) -> Image.Image:
+    img, d = _tela()
+    _centro(d, 250, pergunta, fonte(600, 44), APAGADO, 2)
+    d.ellipse([L // 2 - 110, 520, L // 2 + 110, 740], fill=LARANJA)
+    d.text((L // 2, 630), str(numero), font=fonte(800, 140), fill=PAPEL, anchor="mm")
+    _centro(d, 820, texto, fonte(800, 84), TINTA, 5)
+    d.text((L // 2, 1480), f"{numero} de {total}", font=fonte(600, 40), fill=APAGADO, anchor="mm")
+    return img
+
+
+def escolher_dica(produtos: list[dict], registro: dict, dia: dt.date) -> tuple[dict, dict] | None:
+    """A dica do dia e um produto do site que serve de exemplo."""
+    corte = (dia - dt.timedelta(days=14)).isoformat()
+    recentes = {s for v in registro.values() if v["data"][:10] >= corte for s in v.get("slugs", [])}
+    comeco = (dia.toordinal() // 2) % len(DICAS)
+    for k in range(len(DICAS)):
+        dica = DICAS[(comeco + k) % len(DICAS)]
+        fila = [p for p in produtos if p.get("categoria") == dica["cat"] and not p["sem_preco"] and p.get("preco")
+                and p.get("instagram", True) is not False and (dia - p["visto"]).days <= 7
+                and re.search(dica["busca"], p["titulo"], re.I)]
+        fila.sort(key=lambda p: (p["slug"] in recentes, -(p.get("pontos") or 0), p["slug"]))
+        for p in fila:
+            foto = carregar_foto(p.get("imagem"))
+            if foto is not None:
+                return dica, {**p, "_foto": foto}
+    return None
+
+
+def roteiro_dica(dica: dict, p: dict, site: dict) -> list[tuple[Image.Image, float]]:
+    img, d = _tela(escura=True)
+    y = _centro(d, 420, dica["pergunta"], fonte(800, 110), PAPEL, 5)
+    _centro(d, y + 40, "Pensa antes de ver a resposta", fonte(600, 54), LARANJA, 2)
+    cenas = [(img, 2.4)]
+    n = len(dica["passos"])
+    cenas += [(tela_passo(i, n, t, dica["pergunta"]), 2.6) for i, t in enumerate(dica["passos"], 1)]
+    cenas += [(tela_produto(p, "Um achado que segue a dica", False), 1.1), (tela_produto(p, "Um achado que segue a dica", True), 2.0)]
+    cenas.append((tela_final(dica["fim"], site), 2.4))
+    return cenas
+
+
+def legenda_dica(dica: dict, p: dict) -> str:
+    linhas = [f"{dica['pergunta']}  {SELO}", ""]
+    linhas += [f"{i}️⃣ {t}" for i, t in enumerate(dica["passos"], 1)]
+    linhas += ["", f"Achado do vídeo: {p['titulo']}, {brl(p['preco'])}", "",
+               "💾 Salva essa dica", f"📲 {dica['fim']}", "💬 Comenta QUERO que eu te mando o link no direct", "🔗 Ou no link da bio", "",
+               f"⚠️ {preco_visto(p)}. {AVISO_PRECO}", "", HASHTAGS[dica["cat"]] + " #dicas"]
+    return "\n".join(linhas)
+
+
 # ---------------------------------------------------------------- roteiro
 
 def roteiro(formato: str, cat: str, itens: list[dict], site: dict) -> tuple[str, list[tuple[Image.Image, float]]]:
@@ -246,6 +355,21 @@ def gerar(produtos: list[dict], site: dict, saida: Path, formato: str | None = N
     dia = hoje_br()
     registro = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}
     formato = formato or formato_do_dia(dia)
+    if formato == "dica":
+        achado = escolher_dica(produtos, registro, dia)
+        if achado:
+            dica, p = achado
+            texto = legenda_dica(dica, p)
+            marca = hashlib.sha1((dia.isoformat() + texto).encode()).hexdigest()[:10]
+            if not montar_video(roteiro_dica(dica, p, site), saida / f"serie-{marca}.mp4"):
+                print("Série: não consegui gerar o vídeo.")
+                return None
+            info = {"id": f"serie-{dia.isoformat()}-dica", "dia": dia.isoformat(), "formato": "dica", "categoria": dica["cat"],
+                    "dica": dica["id"], "video": f"reels/serie-{marca}.mp4", "legenda": texto, "slugs": [p["slug"]]}
+            (saida / "serie.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"Série: {dica['pergunta']}")
+            return info
+        formato = FORMATOS[dia.toordinal() % 3]   # sem produto para nenhuma dica: sai um formato de lista
     escolha = escolher(produtos, registro, dia, formato)
     if not escolha:
         print("Série: não há produtos com preço recente para o Reel de hoje.")
