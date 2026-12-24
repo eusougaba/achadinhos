@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_789928-MLA99885017637_112025-O.webp
 preco: 217.28
 link_afiliado: https://meli.la/1mbWjZu
 codigo: EQMTUP-PV9A
-atualizado: '2026-12-23'
+atualizado: '2026-12-24'
 preco_antigo: 999
 data: '2026-10-25'
 resumo: Baba Eletrônica Baby Monitor Vb603 Visão Noturna Dual Audio por R$ 217,28, com nota 4.9 e mais de 10 mil vendidos.

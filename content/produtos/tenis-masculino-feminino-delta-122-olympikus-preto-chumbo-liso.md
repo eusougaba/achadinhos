@@ -7,7 +7,7 @@ preco: 142.18
 preco_antigo: 229.99
 link_afiliado: https://meli.la/1xC3YXf
 codigo: EQMTUP-NJM3
-atualizado: '2026-12-23'
+atualizado: '2026-12-24'
 data: '2026-10-20'
 resumo: Tênis Masculino E Feminino Delta 122 Olympikus Preto/chumbo por R$ 142,18, com nota 4.9 e mais de 100 mil vendidos.
 pros:

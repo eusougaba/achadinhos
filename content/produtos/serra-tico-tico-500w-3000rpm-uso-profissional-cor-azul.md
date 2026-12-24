@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_893122-MLA104481009684_012026-O.webp
 preco: 113
 link_afiliado: https://meli.la/17e3uGs
 codigo: EQMTUP-CK04
-atualizado: '2026-12-23'
+atualizado: '2026-12-24'
 ativo: true
 preco_antigo: 163.35
 data: '2026-10-18'

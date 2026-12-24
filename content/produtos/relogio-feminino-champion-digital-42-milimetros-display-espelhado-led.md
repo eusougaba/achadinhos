@@ -7,7 +7,7 @@ preco: 206
 preco_antigo: 379
 link_afiliado: https://meli.la/1DC6NZ7
 codigo: EQMTUP-8VTT
-atualizado: '2026-12-23'
+atualizado: '2026-12-24'
 data: '2026-12-12'
 resumo: Relógio Feminino Champion Digital 42 Milímetros Display por R$ 206,00, com nota 4.8 e mais de 10 mil vendidos.
 pros:
