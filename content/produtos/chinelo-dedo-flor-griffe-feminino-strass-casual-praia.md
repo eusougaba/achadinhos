@@ -7,7 +7,7 @@ preco: 49.9
 link_afiliado: https://meli.la/1nyD6u3
 codigo: EQMTUP-ZEZ5
 ativo: true
-atualizado: '2026-12-24'
+atualizado: '2026-12-25'
 data: '2026-10-29'
 resumo: Chinelo De Dedo Flor De Griffe Feminino Strass Casual Praia por R$ 49,90, com nota 4.8 e mais de 10 mil vendidos.
 pros:

@@ -7,7 +7,7 @@ preco: 28.9
 preco_antigo: 40
 link_afiliado: https://meli.la/2GnPtMx
 codigo: EQMTUP-28J6
-atualizado: '2026-12-24'
+atualizado: '2026-12-25'
 ativo: true
 data: '2026-10-18'
 resumo: Kit Mordedor para Bebê brinquedo Sensorial Silicone com por R$ 28,90, com nota 4.9 e mais de 5 mil vendidos.

@@ -7,7 +7,7 @@ preco: 78.4
 preco_antigo: 98
 link_afiliado: https://meli.la/1rm7faE
 codigo: EQMTUP-1PQW
-atualizado: '2026-12-24'
+atualizado: '2026-12-25'
 data: '2026-10-26'
 resumo: Principia Kit Protetor Solar Facial Ps-01 Fps60 por R$ 78,40, com nota 4.9 e mais de 10 mil vendidos.
 pros:

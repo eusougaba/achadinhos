@@ -7,7 +7,7 @@ preco: 62.39
 preco_antigo: 129.99
 link_afiliado: https://meli.la/1Nkuqck
 codigo: EQMTUP-VY31
-atualizado: '2026-12-24'
+atualizado: '2026-12-25'
 data: '2026-12-19'
 resumo: Chinelo Feminina Moleca Strass Brilhosa Macia Papete Flat por R$ 62,39, com nota 4.9 e mais de 10 mil vendidos.
 pros:

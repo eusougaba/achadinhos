@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_759290-MLA100085276673_122025-O.webp
 preco: 25.89
 link_afiliado: https://meli.la/2CxsENN
 codigo: EQMTUP-JSVT
-atualizado: '2026-12-24'
+atualizado: '2026-12-25'
 data: '2026-12-12'
 resumo: Colar Mordedor Silicone Colorido Bloco Clube de Mães Casa e por R$ 25,89, com nota 4.8 e mais de 1 mil vendidos.
 pros:

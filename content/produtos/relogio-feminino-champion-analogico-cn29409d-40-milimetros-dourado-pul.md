@@ -7,6 +7,7 @@ preco: 224.5
 preco_antigo: 449
 link_afiliado: https://meli.la/13BcXmp
 codigo: EQMTUP-JXJN
+atualizado: '2026-12-25'
 data: '2026-12-24'
 resumo: Relógio Feminino Champion Analógico CN29409D 40 Milímetros por R$ 224,50, com nota 4.8 e mais de 10 mil vendidos.
 pros:
