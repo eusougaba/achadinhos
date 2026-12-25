@@ -627,5 +627,14 @@
   "2-conjuntos-fitness-feminino-academia-zero-transparencia": {
     "midia": "18146822185713097",
     "data": "2026-12-25 13:34"
+  },
+  "reel:serie-2026-12-25-duelo": {
+    "midia": "18502774960106074",
+    "data": "2026-12-25 21:33",
+    "formato": "duelo",
+    "slugs": [
+      "kit-13-pinceis-maquiagem-roxo",
+      "kit-15-esmaltes-risque"
+    ]
   }
 }
