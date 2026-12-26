@@ -11,7 +11,7 @@ resumo: Protetor Rolinho Rolo Veda Porta Ajustável 90cm Impermeável por R$ 19,
 pros:
 - Nota 4.6 e mais de 10 mil unidades vendidas
 contras:
-- Meça a largura da porta: ele tem 90 cm e é ajustável
+- Meça a largura da porta, porque ele tem 90 cm e é ajustável
 - Compare o preço final, com frete, em outras lojas
 pontos: 44
 feed: false
