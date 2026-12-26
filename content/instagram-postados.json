@@ -644,5 +644,13 @@
   "secador-cabelos-style-azul-tiffany-2000w-taiff-azul": {
     "midia": "18113912882249897",
     "data": "2026-12-26 14:32"
+  },
+  "reel:serie-2026-12-26-dica": {
+    "midia": "18159251989495850",
+    "data": "2026-12-26 21:05",
+    "formato": "dica",
+    "slugs": [
+      "prancha-ceramica-profissional-classic-180-taiff-bivolt-preto"
+    ]
   }
 }
