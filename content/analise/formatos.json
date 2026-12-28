@@ -18,30 +18,39 @@
     "alcance_medio": 3.5
   },
   "duelo": {
-    "posts": 2,
-    "alcance": 2,
+    "posts": 4,
+    "alcance": 40,
     "salvos": 0,
     "envios": 0,
     "comentarios": 0,
-    "segundos": 1.889,
-    "alcance_medio": 1.0
+    "segundos": 3.359,
+    "alcance_medio": 10.0
   },
   "notas": {
-    "posts": 3,
+    "posts": 5,
     "alcance": 1,
     "salvos": 0,
     "envios": 0,
     "comentarios": 0,
     "segundos": 0.695,
-    "alcance_medio": 0.3
+    "alcance_medio": 0.2
   },
   "preco": {
-    "posts": 1,
-    "alcance": 0,
+    "posts": 3,
+    "alcance": 1,
     "salvos": 0,
     "envios": 0,
     "comentarios": 0,
-    "segundos": 0.0,
-    "alcance_medio": 0.0
+    "segundos": 0.723,
+    "alcance_medio": 0.3
+  },
+  "dica": {
+    "posts": 1,
+    "alcance": 3,
+    "salvos": 0,
+    "envios": 0,
+    "comentarios": 0,
+    "segundos": 0.773,
+    "alcance_medio": 3.0
   }
 }
