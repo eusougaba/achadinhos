@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_893122-MLA104481009684_012026-O.webp
 preco: 109.9
 link_afiliado: https://meli.la/17e3uGs
 codigo: EQMTUP-CK04
-atualizado: '2026-12-28'
+atualizado: '2026-12-29'
 ativo: true
 data: '2026-10-18'
 resumo: Serra Tico Tico 500w 3000rpm Uso Profissional Cor Azul por R$ 109,90, com nota 4.7 e mais de 10 mil vendidos.
