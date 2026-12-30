@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_841221-MLB112999309940_072026-O.webp
 preco: 34.99
 link_afiliado: https://meli.la/2fhF3v1
 codigo: EQMTUP-8KTP
-atualizado: '2026-12-29'
+atualizado: '2026-12-30'
 ativo: true
 preco_antigo: 53.99
 data: '2026-10-18'

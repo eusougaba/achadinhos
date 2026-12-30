@@ -3,12 +3,12 @@ titulo: Protetor Rolinho Rolo Veda Porta Ajustável 90cm Impermeável Liso Preto
 categoria: casa
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_650127-MLA113672350957_062026-O.webp
-preco: 19
+preco: 19.99
 link_afiliado: https://meli.la/2imFeLC
 codigo: EQMTUP-8SKY
-atualizado: '2026-12-29'
+atualizado: '2026-12-30'
 data: '2026-12-26'
-resumo: Protetor Rolinho Rolo Veda Porta Ajustável 90cm Impermeável por R$ 19,00, com nota 4.6 e mais de 10 mil vendidos.
+resumo: Protetor Rolinho Rolo Veda Porta Ajustável 90cm Impermeável por R$ 19,99, com nota 4.6 e mais de 10 mil vendidos.
 pros:
 - Nota 4.6 e mais de 10 mil unidades vendidas
 contras:
