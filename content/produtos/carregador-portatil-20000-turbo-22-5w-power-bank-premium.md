@@ -7,7 +7,7 @@ preco: 115.9
 preco_antigo: 159.9
 link_afiliado: https://meli.la/2dDSbcM
 codigo: EQMTUP-YFTX
-atualizado: '2026-12-30'
+atualizado: '2026-12-31'
 data: '2026-10-20'
 resumo: Carregador Portátil 20000 Turbo 22.5w Power Bank Premium por R$ 115,90, com nota 4.8 e mais de 50 mil vendidos.
 pros:

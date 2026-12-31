@@ -7,7 +7,7 @@ preco: 111.83
 preco_antigo: 139.9
 link_afiliado: https://meli.la/2chQ7XE
 codigo: EQMTUP-V1XS
-atualizado: '2026-12-30'
+atualizado: '2026-12-31'
 ativo: true
 data: '2026-10-28'
 resumo: Escova Secadora Britânia Bivolt 1300w Soft Bec07r Original por R$ 111,83, com nota 4.8 e mais de 500 mil vendidos.
