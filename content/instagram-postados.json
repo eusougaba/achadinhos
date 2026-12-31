@@ -707,5 +707,15 @@
   "escova-rotativa-mondial-ceramica-tourmaline-ion-3x1-erb-01": {
     "midia": "18219300565363866",
     "data": "2026-12-31 12:36"
+  },
+  "reel:serie-2026-12-31-notas": {
+    "midia": "17924821653497238",
+    "data": "2026-12-31 20:37",
+    "formato": "notas",
+    "slugs": [
+      "secador-cabelo-2000-watts-style-pro-taiff",
+      "secador-cabelos-motor-ac-profissional-easy-1700w-taiff-preto",
+      "secador-taiff-tourmaline-ion-2100w-alta-performance-preto"
+    ]
   }
 }
