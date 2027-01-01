@@ -721,5 +721,13 @@
   "depilador-philco-aqua-deluxe-plus-pdp02r-cor-branco-rosa": {
     "midia": "18134633677872556",
     "data": "2027-01-01 12:36"
+  },
+  "reel:serie-2027-01-01-dica": {
+    "midia": "18140134409494063",
+    "data": "2027-01-01 20:37",
+    "formato": "dica",
+    "slugs": [
+      "conjunto-gkd-zero-transparencia-legging-cos-alto-top-duplo"
+    ]
   }
 }
