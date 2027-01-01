@@ -3,13 +3,12 @@ titulo: Baba Eletrônica Baby Monitor Vb603 Visão Noturna Dual Audio Cor Branco
 categoria: bebes
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_789928-MLA99885017637_112025-O.webp
-preco: 217.28
+preco: 279
 link_afiliado: https://meli.la/1mbWjZu
 codigo: EQMTUP-PV9A
-atualizado: '2026-12-31'
-preco_antigo: 999
+atualizado: '2027-01-01'
 data: '2026-10-25'
-resumo: Baba Eletrônica Baby Monitor Vb603 Visão Noturna Dual Audio por R$ 217,28, com nota 4.9 e mais de 10 mil vendidos.
+resumo: Baba Eletrônica Baby Monitor Vb603 Visão Noturna Dual Audio por R$ 279,00, com nota 4.9 e mais de 10 mil vendidos.
 pros:
 - Nota 4.9 e mais de 10 mil unidades vendidas
 contras:

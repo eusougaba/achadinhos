@@ -3,13 +3,13 @@ titulo: Colar Mordedor Silicone Colorido Bloco Clube de Mães Casa e Kids
 categoria: bebes
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_759290-MLA100085276673_122025-O.webp
-preco: 23.64
+preco: 19.34
 link_afiliado: https://meli.la/2CxsENN
 codigo: EQMTUP-JSVT
-atualizado: '2026-12-31'
+atualizado: '2027-01-01'
 preco_antigo: 32.17
 data: '2026-12-12'
-resumo: Colar Mordedor Silicone Colorido Bloco Clube de Mães Casa e por R$ 23,64, com nota 4.8 e mais de 1 mil vendidos.
+resumo: Colar Mordedor Silicone Colorido Bloco Clube de Mães Casa e por R$ 19,34, com nota 4.8 e mais de 1 mil vendidos.
 pros:
 - Nota 4.8 e mais de 1 mil unidades vendidas
 - 'Marca conhecida: Mor'

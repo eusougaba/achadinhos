@@ -3,17 +3,15 @@ titulo: Babá Eletrônica Video Baby Noturna Sem Fio Recarregável Branco Estary
 categoria: bebes
 loja: mercadolivre
 imagem: https://http2.mlstatic.com/D_NQ_NP_629788-MLA98079677296_112025-O.webp
-preco: 212.78
-preco_antigo: 999
+preco: 239
 link_afiliado: https://meli.la/2BmCQkU
 codigo: EQMTUP-N98N
-atualizado: '2026-12-31'
+atualizado: '2027-01-01'
 ativo: true
 data: '2026-10-28'
-resumo: Babá Eletrônica Video Baby Noturna Sem Fio Recarregável por R$ 212,78, com nota 4.9 e mais de 10 mil vendidos.
+resumo: Babá Eletrônica Video Baby Noturna Sem Fio Recarregável por R$ 239,00, com nota 4.9 e mais de 10 mil vendidos.
 pros:
 - Nota 4.9 e mais de 10 mil unidades vendidas
-- 78% abaixo do preço de referência do anúncio
 contras:
 - O desconto é sobre o preço de referência do anúncio; compare com outras lojas
 - Confira a faixa de idade e as certificações no anúncio
