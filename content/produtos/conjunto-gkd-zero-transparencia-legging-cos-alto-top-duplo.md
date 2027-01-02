@@ -7,7 +7,7 @@ preco: 79.9
 preco_antigo: 84.99
 link_afiliado: https://meli.la/2xm1vQs
 codigo: EQMTUP-JZU7
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-12-12'
 resumo: Conjunto Gkd Zero Transparência Legging Cós Alto Top Duplo por R$ 79,90, com nota 4.8 e mais de 10 mil vendidos.
 pros:

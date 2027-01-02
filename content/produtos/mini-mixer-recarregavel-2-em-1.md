@@ -7,7 +7,7 @@ preco: 19.99
 preco_antigo: 49.99
 link_afiliado: https://meli.la/1qkvNu6
 codigo: EQMTUP-JC92
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-17'
 resumo: Mini mixer recarregável para bater whey, café, leite e ovos, por menos de R$ 20.
 pros:

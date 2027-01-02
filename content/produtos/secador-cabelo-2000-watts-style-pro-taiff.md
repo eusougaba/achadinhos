@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_889216-MLA99506441392_112025-O.webp
 preco: 196
 link_afiliado: https://meli.la/1mgaWYr
 codigo: EQMTUP-2VL9
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 preco_antigo: 248.9
 data: '2026-10-29'
 resumo: Secador De Cabelo 2000 Watts - Style Pro Taiff por R$ 196,00, com nota 4.9 e mais de 50 mil vendidos.

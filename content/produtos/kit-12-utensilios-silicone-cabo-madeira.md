@@ -7,7 +7,7 @@ preco: 43.67
 preco_antigo: 45.97
 link_afiliado: https://meli.la/16nMwge
 codigo: EQMTUP-27V0
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-17'
 resumo: Kit com 12 utensílios de silicone com cabo de madeira que não riscam as panelas.
 pros:

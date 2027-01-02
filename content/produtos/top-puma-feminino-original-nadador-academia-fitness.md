@@ -7,7 +7,7 @@ preco: 58.9
 preco_antigo: 69.9
 link_afiliado: https://meli.la/1QJFWNF
 codigo: EQMTUP-ED4J
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-27'
 resumo: Top Puma Feminino Original Nadador Academia Fitness por R$ 58,90, com nota 4.9 e mais de 5 mil vendidos.
 pros:

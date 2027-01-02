@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_978802-MLB117061702135_092026-O.webp
 preco: 47.49
 link_afiliado: https://meli.la/2ARRXEu
 codigo: EQMTUP-0N04
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 preco_antigo: 99
 data: '2026-10-17'
 resumo: Fonte de água de 1,5 L com alimentação USB e 127/220 V, para gatos e cães, por cerca de R$ 52.

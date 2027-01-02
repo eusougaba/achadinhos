@@ -7,7 +7,7 @@ preco: 249.9
 preco_antigo: 319.9
 link_afiliado: https://meli.la/2ZmL3aC
 codigo: EQMTUP-PJAZ
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-12-25'
 resumo: Kit 2 Conjuntos Fitness Feminino Academia Zero Transparência por R$ 249,90, com nota 4.9 e mais de 1 mil vendidos.
 pros:

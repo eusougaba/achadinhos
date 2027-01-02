@@ -8,7 +8,7 @@ preco_antigo: 459.9
 link_afiliado: https://meli.la/31ZBdXP
 codigo: EQMTUP-WM6X
 ativo: true
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-29'
 resumo: Secador Taiff Tourmaline Íon 2100W – Alta Performance Preto por R$ 298,93, com nota 4.9 e mais de 50 mil vendidos.
 pros:

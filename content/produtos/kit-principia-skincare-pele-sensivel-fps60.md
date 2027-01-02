@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_761257-MLA108807654621_032026-O.webp
 preco: 137
 link_afiliado: https://meli.la/2zAViBa
 codigo: EQMTUP-5MSN
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-17'
 resumo: Kit de skincare da Principia para pele sensível, com protetor solar FPS 60, na loja oficial da marca.
 pros:

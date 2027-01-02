@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_600328-MLA99626318615_112025-O.webp
 preco: 59.99
 link_afiliado: https://meli.la/2Vcxmqp
 codigo: EQMTUP-JZSN
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 preco_antigo: 89.99
 data: '2026-10-22'
 resumo: Bolsa Feminina Esportiva Transversal Blogueira Fitness Para por R$ 59,99, com nota 4.8 e mais de 10 mil vendidos.

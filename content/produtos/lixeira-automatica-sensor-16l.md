@@ -7,7 +7,7 @@ preco: 61.99
 preco_antigo: 249.98
 link_afiliado: https://meli.la/2ojZwdp
 codigo: EQMTUP-1QAE
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-17'
 resumo: Lixeira que abre sozinha ao aproximar a mão, com bateria recarregável por USB-C, por R$ 61,99
 pros:

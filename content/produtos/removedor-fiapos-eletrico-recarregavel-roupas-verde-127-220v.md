@@ -7,7 +7,7 @@ preco: 29.09
 preco_antigo: 45
 link_afiliado: https://meli.la/1XvT8sS
 codigo: EQMTUP-NDFY
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-10-20'
 resumo: Removedor De Fiapos Elétrico Recarregável Para Roupas Verde por R$ 29,09, com nota 4.8 e mais de 1 mil vendidos.
 pros:

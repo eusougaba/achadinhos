@@ -6,7 +6,7 @@ imagem: https://http2.mlstatic.com/D_NQ_NP_650127-MLA113672350957_062026-O.webp
 preco: 19.99
 link_afiliado: https://meli.la/2imFeLC
 codigo: EQMTUP-8SKY
-atualizado: '2027-01-01'
+atualizado: '2027-01-02'
 data: '2026-12-26'
 resumo: Protetor Rolinho Rolo Veda Porta Ajustável 90cm Impermeável por R$ 19,99, com nota 4.6 e mais de 10 mil vendidos.
 pros:
